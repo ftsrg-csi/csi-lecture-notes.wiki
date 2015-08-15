@@ -1,4 +1,4 @@
-## Syllabi
+# Syllabi
 
 1. [[Java]]
 1. [[Parallel Programming]]

@@ -1,3 +1,5 @@
+## Syllabi
+
 1. [[Java]]
 1. [[Parallel Programming]]
 1. [[Akka]]
@@ -7,4 +9,6 @@
 1. [[R]]
 1. [[Code Generation]]
 
-[[Continuous Integration]]
+## Tutorials
+
+* [[Continuous Integration]]

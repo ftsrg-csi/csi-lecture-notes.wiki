@@ -9,6 +9,6 @@
 1. [[R]]
 1. [[Code Generation]]
 
-## Tutorials
+# Tutorials
 
 * [[Continuous Integration]]

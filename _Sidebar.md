@@ -1,5 +1,7 @@
 # Syllabi
 
+[[Continuous Integration]]
+
 1. [[Java]]
 1. [[Parallel Programming]]
 1. [[Akka]]

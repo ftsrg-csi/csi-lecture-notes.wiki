@@ -12,7 +12,7 @@ As building a large software product is a complex task, all popular programming 
 
 ### Maven
 
-During the course, we will use [Apache Maven](https://maven.apache.org/), a declarative build automation tool. Maven embraces the paradigm of[convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration), which means that typical build processes can be defined with a small amount of code.
+During the course, we will use [Apache Maven](https://maven.apache.org/), a declarative build automation tool. Maven embraces the paradigm of [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration), which means that typical build processes can be defined with a small amount of code.
 
 #### Learning resources
 

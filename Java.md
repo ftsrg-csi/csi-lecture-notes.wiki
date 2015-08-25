@@ -2,18 +2,17 @@
 
 ### Többszálú alkalmazások fejlesztése Java nyelven
 
-Napjainkban az alkalmazások jelentős része több feladat párhuzamosvégrehajtására képes. Ennek oka részben az így elérhető jobbteljesítmény, másrészt így lehet biztosítani, hogy az alkalmazásokgrafikus felhasználói felülete akkor is reagáljon a felhasználónak,amikor egy hosszabb feladatot hajt végre.
+Napjainkban az alkalmazások jelentős része több feladat párhuzamos végrehajtására képes. Ennek oka részben az így elérhető jobb teljesítmény, másrészt így lehet biztosítani, hogy az alkalmazások grafikus felhasználói felülete akkor is reagáljon a felhasználónak, amikor egy hosszabb feladatot hajt végre.
 
-A párhuzamos végrehajtás támogatására a különböző operációs rendszerek,illetve programozási környezetek többféle lehetőséget biztosítanak.Lehetséges ugyanazon alkalmazást több példányban, más néven több*processzben* elindítani, vagy egy alkalmazást több *szál* segítségévelfuttatni.
+A párhuzamos végrehajtás támogatására a különböző operációs rendszerek, illetve programozási környezetek többféle lehetőséget biztosítanak. Lehetséges ugyanazon alkalmazást több példányban, más néven több *processzben* elindítani, vagy egy alkalmazást több *szál* segítségével futtatni.
 
-Az egyes processzek alapvetően önállóak, memóriaterületük és állapotukfüggetlen a többitől, ezért a processzek közötti váltás viszonylag drágaművelet. Processzek közötti információmegosztásra csak dedikáltinterprocessz kommunikációs mechanizmusok használhatóak. Alkalmazásonbelüli párhuzamosításra ezért gyakran szálakat használunk, amelyekmegosztják egymás között a memória címtartományukat, ezáltal lehetővétéve a gyorsabb kommunikációt.
+Az egyes processzek alapvetően önállóak, memóriaterületük és állapotuk független a többitől, ezért a processzek közötti váltás viszonylag drága művelet. Processzek közötti információmegosztásra csak dedikált interprocessz kommunikációs mechanizmusok használhatóak. Alkalmazáson belüli párhuzamosításra ezért gyakran szálakat használunk, amelyek megosztják egymás között a memória címtartományukat, ezáltal lehetővé téve a gyorsabb kommunikációt.
 
 ### Szálak Java környezetben
 
-Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy Runnable interfészen belül kell megírni,
-ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata (nem módosítani akarjuk a `Thread` osztály viselkedését), valamint könnyebb újrahasznosítást tesz lehetővé (pl. használható az `Executor` keretrendszerben is).)
-A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest`
-osztály futtatja a szálat a megadott 143-as paraméterrel.
+Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy Runnable interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
+
+A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest` osztály futtatja a szálat a megadott 143-as paraméterrel.
 
 #### Adatcsere szálak között
 

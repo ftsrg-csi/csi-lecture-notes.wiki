@@ -3,6 +3,17 @@
 Készítette: Salánki Ágnes
 
 ## Data Analysis Basics
+The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).
+
+In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (regarding both the data structures and the algorithms).
+
+The analysis usually consists of two steps:
+1. Exploration of the system -- what is the marginal distribution of the variables? What is the basic relationship between them? In our case: do correlate the input size (e.g. length of the text) and the processing time?
+2. 
+
+The tasks to be finished are the following:
+1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item)
+
 ### EDA vs CDA
 
 ## The R language

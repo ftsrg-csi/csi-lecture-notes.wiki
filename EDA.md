@@ -7,8 +7,13 @@ The goal of data analysis projects is extracting data-based information about an
 
 In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (regarding both the data structures and the algorithms).
 
-The analysis usually consists of two steps:
-1. Exploration of the system -- what is the marginal distribution of the variables? What is the basic relationship between them? In our case: do correlate the input size (e.g. length of the text) and the processing time?
+The analysis usually consists of two steps: exploratory and confirmatory phases.
+
+####Exploratory data analysis (EDA)
+This phase collects the activities related to the exploration of the system. It answers the most basic questions related to the marginal and joint distributions of variables. It tend to explore the marginal distribution of each individual variable and the basic relationships between them. Since one- and two-dimensional visualization techniques are excellent tools for extracting this information, the exploratory phase means plotting of and inspection into many plots in practice.
+
+In our case the individual variables are e.g. the processing time of the factorization task or the length of the text. To explore the relationship between these, an obvious choice can be a simple scatterplot.
+
 2. 
 
 The tasks to be finished are the following:

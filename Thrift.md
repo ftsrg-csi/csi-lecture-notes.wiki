@@ -6,4 +6,6 @@ https://chamibuddhika.wordpress.com/2011/10/02/apache-thrift-quickstart-tutorial
 
 http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynchronous-clients.html
 
+http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html
+
 thrift4eclipse: http://thrift4eclipse.sourceforge.net/updatesite/

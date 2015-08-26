@@ -2,6 +2,25 @@
 
 Készítette: Salánki Ágnes
 
+## Data Analysis Basics
+### EDA vs CDA
+
+## The R language
+### Basic Data Types
+### Advanced plotting: the ggplot2 package
+#### Grammar of Graphics
+Recommended data structure and the data transformation package: reshape2
+#### Grammar of Graphics
+Geoms and aesthetics
+
+## Linear regression
+Disclaimer. what is the non-linear regression and 
+### Math -- the linear algebra behind the method
+### The lm function
+
+## Documentation
+
+
 A mérések egy részén a hallgatók különféle elosztott szolgáltatásintegráció megoldásokkal valósítják meg egy példarendszer üzleti logikáját. Jelen mérés során az egyes lépések késleltetését szimuláljuk és elemezzük majd, a szimuláció bemenetének előállításához és az adott mérés konkrét kiértékeléshez használt módszereket adja meg röviden az alábbi útmutató.
 
 ### Az adatelemzés jellemző lépései

@@ -90,7 +90,7 @@ This second vector has the same magnitude as the previous one. The scalar produc
 * 2*2 (for shingle "a", "n")
 * 2*2 (for shingle "n", "a")
 
-Thus the scalar product evaluates to 9. This makes the cosine similarity equal to _9/sqrt(11 * 11) = 9/11_. Overall, once can say that the two documents "banana" and "ananas" are pretty similar.
+Thus the scalar product evaluates to 9. This makes the cosine similarity equal to _9/sqrt(11 * 11) = 9/11_. Overall, one can say that the two documents "banana" and "ananas" are pretty similar.
 
 ### Programming exercise
 

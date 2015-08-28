@@ -69,15 +69,23 @@ qplot(data = benchmarking.results, x = task.id,
 
 ![](eda/2D_scatter.png)
 
-![](eda/2D_categorical.png)
+![](eda/2d_categorical.png)
 
-To explore the relationship between these, an obvious choice can be a simple scatterplot.
+####Confirmatory data analysis (CDA)
 
-2. 
+At the end of the EDA phase, we already have some ideas, so called hypotheses. E.g., the distribution family of the processing time is a two-modal Gaussian. However, to prove (or publish) these, the ad-hoc ideas are not enough, we need a _statistical representative_ result. This is the main task of the CDA.
+
+Primary tools of this phase are the statistical tests (z-test, chi-square test, etc.). The basic concepts of statistical testing are not covered on this laboratory.
 
 The tasks to be finished are the following:
 
-1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item)
+1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format.
+2. Data exploration -- determination of main individual variable characteristics, looking for performance bottlenecks
+3. Relationship exploration -- determination of theoretical relationships between the input size and the processing time, based on the implementation
+4. Relationship check -- via relationship analysis,  validate theoretical estimations
+5. Fit a linear model between two variables
+6. [] Fit an exponential model
+7. Document your results in the Rmd template.
 
 ### EDA vs CDA
 

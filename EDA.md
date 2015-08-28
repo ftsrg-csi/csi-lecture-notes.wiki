@@ -25,11 +25,35 @@ Most frequently used one- and two-dimensional visualization techniques are:
 
 * [Histograms](https://en.wikipedia.org/wiki/Histogram) and [boxplots](https://en.wikipedia.org/wiki/Box_plot) for one-dimensional [numerical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Barcharts](https://en.wikipedia.org/wiki/Bar_chart) for one-dimensional [categorical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
-* Scatterplots for visualization of two numerical variables;
-* Mosaic plots for visualization of two categorical variables;
+* [Scatterplots](https://en.wikipedia.org/wiki/Scatter_plot) for visualization of two numerical variables;
+* [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
 * Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and numerical variables.
 
-In our case the variables to be analyzed are e.g. the processing time of the factorization task or the length of the text.
+In our case the variables to be analyzed are e.g. the task ID (defining whether it is a character or a word vectorization), the length of the text in characters and the processing time. (As you can see, this data is an artificial data set.)
+
+
+```{r}
+
+library(ggplot2)
+
+benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
+                                               rep("VectorizationChars", times = 100)),
+                                   intput.length = rpois(n = 200, lambda = 100),
+                                   processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
+
+qplot(data = benchmarking.results, task.id, geom = "bar")
+qplot(data = benchmarking.results, x = "length",
+      y = intput.length, geom = "boxplot")
+qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
+
+## 2D
+qplot(data = benchmarking.results, x = intput.length, y = processing.time)
+
+#### 1 categorical, 1 numerical
+qplot(data = benchmarking.results, x = task.id,
+      y = processing.time, geom = "boxplot")
+
+```
 
 
 

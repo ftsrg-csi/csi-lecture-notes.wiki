@@ -116,8 +116,72 @@ Example: we would like to plot the relationship between the input size and the p
 
 First, we declare which data we would like to use. 
 base <- ggplot(benchmarking.results)
+base
 
-At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. _Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, linerange -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_
+At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. Rule of thumb: everything inside the aes() function is data binding, everything else is a global setting.
+
+_Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, linerange -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
+
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base
+
+If we would like to extend our plot with another geom layer, we just concatenate them with a + sign, e.g.:
+
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time))
+base
+
+Inside the aes() function we can set up the color, size, etc. of the points and lines if it depends on the data itself, outside the function we declare global settings.
+
+Compare the difference between
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+                              col = task.id, size = 1.2))
+base
+
+and 
+
+
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+                              col = task.id), size = 1.2)
+base
+
+With the facet_grid functions, we can separate the plots along the values of a column, like this:
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+                              col = task.id), size = 1.2) +
+  facet_grid(. ~ task.id)
+base
+
+We use the scale_ functions to fine-tune everything inside the aes (including axes), e.g.
+
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+                              col = task.id), size = 1.2) +
+  facet_grid(. ~ task.id) +
+  scale_color_brewer(palette = "Set1") +
+  scale_x_continuous(trans = "log2")
+base
+
+We use the theme functions to fine-tune everything outside the aes scope, like background color, font size, etc.
+base <- ggplot(benchmarking.results)
+base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+                              col = task.id), size = 1.2) +
+  facet_grid(. ~ task.id) +
+  scale_color_brewer(palette = "Set1") +
+  scale_x_continuous(trans = "log2") +
+  theme_bw()
+base
+
+For the full list of parameters, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
 ## Linear regression
 Disclaimer. what is the non-linear regression and 

@@ -97,6 +97,6 @@ Thus the scalar product evaluates to 9. This makes the cosine similarity equal t
 The recurring programming task during this lab course will be to implement a software module (part of a hypothetical business-critical recommendation system) that can be invoked to compare two documents using cosine similarity, given the preferred granularity of tokenization and a choice of shingle length (parameter _n_). Students will first create a simple single-machine Java solution to this problem, and then, building upon their initial solution over the course of the semester, progress towards designing and realizing distributed systems of communicating functional modules / services connected by various integration middlewares.
 
 The following image gives an overview of the data flow between the various computation activities.
-![](running-example/Shingling Data Flow.svg)
+![](running-example/shingling_data_flow.png)
 
 Although in practice, a single document usually has to be compared against a repository of reference documents, here we only compare pairs of documents, eliminating the need for persistent storage and information retrieval aspects for the sake of simplicity. Likewise, the criteria given above for splitting the document into blocks and tokens are much simpler than those demanded by real-life applications.

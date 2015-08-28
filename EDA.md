@@ -7,7 +7,7 @@ This short note summarizes the basics of a typical data analysis workflow, a ver
 
 The note may contain definitions, concepts (mostly related previous probabilistic theory studies) you are not familiar with, however, their solid knowledge is a requirement for pass. Thus, you can find links to wikipedia articles or other sources in the text, by these at least a superficial check is highly recommended.
 
-The primary language of this laboratory is R. Since there are enough analysis exercises for the available time, a basic understanding of R syntax is required. Millions of good R getting started tutorials are available, an excellent one is the  by Datacamp. It contains six chapters, 1-2-3 and 5 will cover the material of the test. It is an interactive framework for learning R, thus, no prior installation of R is required.
+The primary language of this laboratory is R. Since there are enough analysis exercises for the available time, a basic understanding of R syntax is required. Millions of good R getting started tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters, 1-2-3 and 5 will cover the material of the test. It is an interactive framework for learning R, thus, no prior installation of R is required.
 
 ## Data Analysis Basics
 The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).

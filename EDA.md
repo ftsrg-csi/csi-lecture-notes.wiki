@@ -40,13 +40,19 @@ benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times =
                                                rep("VectorizationChars", times = 100)),
                                    intput.length = rpois(n = 200, lambda = 100),
                                    processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
-
+## 1-dimensional distributions
 qplot(data = benchmarking.results, task.id, geom = "bar")
+```
+```
 qplot(data = benchmarking.results, x = "length",
       y = intput.length, geom = "boxplot")
-qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
+```
 
-## 2D
+```
+qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
+```
+```
+## 2D distributions
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
 
 #### 1 categorical, 1 numerical

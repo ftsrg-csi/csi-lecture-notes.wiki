@@ -1,1 +1,1 @@
-Welcome to the critlab-lecture-notes wiki!
+Welcome to the Critical Systems Integration Laboratory wiki!

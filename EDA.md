@@ -68,6 +68,7 @@ qplot(data = benchmarking.results, x = task.id,
 ```
 
 ![](eda/2D_scatter.png)
+
 ![](eda/2D_categorical.png)
 
 To explore the relationship between these, an obvious choice can be a simple scatterplot.

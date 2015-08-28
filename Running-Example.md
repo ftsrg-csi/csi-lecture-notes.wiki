@@ -12,6 +12,8 @@ Usually, the entire text of the document is broken down into blocks, and shingle
 
 The core idea of shingling-based document comparison is that two documents can be considered similar if they mostly contain the same shingles, occurring in more of less the same relative proportions. A quantitative measure of such relatedness of documents is given by **cosine similarity**; ranging from 0 to 1, very similar documents will have a cosine similarity close to 1, while the value of 0 indicates complete dissimilarity (no common shingles). The cosine similarity value is the cosine of the angle between the **occurrence vectors** digested from each document. This occurrence vector of the document contains, for each possible shingle, the number of times that shingle was found in the document; so it is a vector embedded in an infinite-dimensional vector space spanned by the shingles as base vectors, hence the name. The cosine value is computed the exact same way it is done in 3-dimensional Euclidean geometry: by dividing the **scalar product** of the two vectors by the **magnitude** of each vector, where the magnitude of a vector is of course the square root of the scalar product of the vector with itself.
 
+Although in practice, a single document usually has to be compared against a repository of reference documents, here we only compare pairs of documents, eliminating the need for persistent storage and information retrieval aspects for the sake of simplicity. Likewise, the criteria given below for splitting the document into blocks and tokens are much simpler than those demanded by real-life applications.
+
 Students interested in text mining and document similarity based techniques can optionally learn more from the [literature on the general theory](http://nlp.stanford.edu/IR-book/html/htmledition/irbook.html) and [off-the-shelf open source implementations](http://lucidworks.com/blog/whats-a-shingle-in-lucene-parlance/). However, such background knowledge will not be required for completing this laboratory course.
 
 ### Documents, blocks, tokens and shingles
@@ -99,4 +101,3 @@ The recurring programming task during this lab course will be to implement a sof
 The following image gives an overview of the data flow between the various computation activities.
 ![](running-example/shingling_data_flow.png)
 
-Although in practice, a single document usually has to be compared against a repository of reference documents, here we only compare pairs of documents, eliminating the need for persistent storage and information retrieval aspects for the sake of simplicity. Likewise, the criteria given above for splitting the document into blocks and tokens are much simpler than those demanded by real-life applications.

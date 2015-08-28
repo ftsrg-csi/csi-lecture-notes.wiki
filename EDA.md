@@ -98,9 +98,14 @@ The tasks to be finished are the following:
 The R language is a popular framework, tailored to statistical analysis and visualization. With its more than 7000 packages, everything can be found from the basic data manipulation until complex machine learning functions.
 
 ### Basic Data Types
-Similarly to MATLAB, R can handle efficiently vectors, lists and matrices. Its biggest advantage is the _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in tables.
+Similarly to MATLAB, R can handle efficiently vectors, lists and matrices. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in tables.
 
-Data frames are 
+Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle the columns of data frames as separate objects, which can cause a much readable and maintainable code.
+
+E.g., the `ggplot2` code snippets above used the same concept: the first parameter of the `qplot` function is the name of the data frame and later only the column names are required:
+`qplot(data = benchmarking.results, x = intput.length, y = processing.time)` or
+`qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
+`qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
 ### Advanced plotting: the ggplot2 package
 #### Grammar of Graphics

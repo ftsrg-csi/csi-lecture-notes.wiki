@@ -107,11 +107,8 @@ E.g., the `ggplot2` code snippets above used the same concept: the first paramet
 `qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
-### Advanced plotting: the ggplot2 package
-#### Grammar of Graphics
-Recommended data structure and the data transformation package: reshape2
-#### Grammar of Graphics
-Geoms and aesthetics
+### Advanced plotting: the `ggplot2` package and the Grammar of graphics
+R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. 
 
 ## Linear regression
 Disclaimer. what is the non-linear regression and 

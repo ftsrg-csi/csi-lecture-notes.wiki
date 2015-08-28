@@ -43,6 +43,8 @@ benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times =
 ## 1-dimensional distributions
 qplot(data = benchmarking.results, task.id, geom = "bar")
 ```
+
+
 ```
 qplot(data = benchmarking.results, x = "length",
       y = intput.length, geom = "boxplot")

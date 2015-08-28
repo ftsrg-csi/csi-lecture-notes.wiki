@@ -7,7 +7,7 @@ This short note summarizes the basics of a typical data analysis workflow, a ver
 
 The note may contain definitions, concepts (mostly related previous probabilistic theory studies) you are not familiar with, however, their solid knowledge is a requirement for pass. Thus, you can find links to wikipedia articles or other sources in the text, by these at least a superficial check is highly recommended.
 
-The primary language of this laboratory is R. Since there are enough analysis exercises for the available time, a basic understanding of R syntax is required. Millions of good R getting started tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters, 1-2-3 and 5 will cover the material of the test. It is an interactive framework for learning R, thus, no prior installation of R is required.
+The primary language of this laboratory is R. Since there are enough analysis exercises for the available time, a basic understanding of R syntax is required. Millions of good R getting started tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours), 1-2-3 and 5 will cover the material of the test. It is an interactive framework for learning R, thus, no prior installation of R is required.
 
 Have fun! :)
 
@@ -19,12 +19,12 @@ In our case, the observed system is the implemented workflow, our goal is to ana
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
 ####Exploratory data analysis (EDA)
-This phase collects the activities related to the exploration of the system. It answers the most basic questions related to the _marginal_ and _joint_ distributions of variables, e.g., the marginal distribution of each individual variable and the basic relationships between them. Since one- and two-dimensional visualization techniques are excellent tools for extracting this information, the exploratory phase means plotting of and inspection into many plots in practice.
+This phase collects the activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and the basic relationships between them. Since one- and two-dimensional visualization techniques are excellent tools for extracting this information, the exploratory phase means plotting of and inspection into many plots in practice.
 
 Most frequently used one- and two-dimensional visualization techniques are:
 
-* Histograms and boxplots for one-dimensional numerical variables;
-* Barcharts for one-dimensional categorical variables;
+* [Histograms](https://en.wikipedia.org/wiki/Histogram) and [boxplots](https://en.wikipedia.org/wiki/Box_plot) for one-dimensional [numerical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
+* [Barcharts](https://en.wikipedia.org/wiki/Bar_chart) for one-dimensional [categorical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * Scatterplots for visualization of two numerical variables;
 * Mosaic plots for visualization of two categorical variables;
 * Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and numerical variables.

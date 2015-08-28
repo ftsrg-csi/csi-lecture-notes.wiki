@@ -11,6 +11,8 @@ The primary language of this laboratory is R. Since there are enough analysis ex
 
 Have fun! :)
 
+---
+
 ## Data Analysis Basics
 The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).
 
@@ -77,6 +79,8 @@ At the end of the EDA phase, we already have some ideas, so called hypotheses. E
 
 Primary tools of this phase are the statistical tests (z-test, chi-square test, etc.). The basic concepts of statistical testing are not covered on this laboratory.
 
+---
+### Outline of the laboratory
 The tasks to be finished are the following:
 
 1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format.
@@ -87,10 +91,17 @@ The tasks to be finished are the following:
 6. [] Fit an exponential model
 7. Document your results in the Rmd template.
 
-### EDA vs CDA
+---
 
 ## The R language
+
+The R language is a popular framework, tailored to statistical analysis and visualization. With its more than 7000 packages, everything can be found from the basic data manipulation until complex machine learning functions.
+
 ### Basic Data Types
+Similarly to MATLAB, R can handle efficiently vectors, lists and matrices. Its biggest advantage is the _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in tables.
+
+Data frames are 
+
 ### Advanced plotting: the ggplot2 package
 #### Grammar of Graphics
 Recommended data structure and the data transformation package: reshape2

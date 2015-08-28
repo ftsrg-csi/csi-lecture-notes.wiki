@@ -47,19 +47,19 @@ qplot(data = benchmarking.results, task.id, geom = "bar")
 ```
 ![](eda/1d_barchart.png)
 
-```
+```{r}
 qplot(data = benchmarking.results, x = "length",
       y = intput.length, geom = "boxplot")
 ```
 ![](eda/1d_boxplot.png)
 
 
-```
+```{r}
 qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 ```
 ![](eda/1d_hist.png)
 
-```
+```{r}
 ## 2D distributions
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
 
@@ -118,6 +118,8 @@ First, we declare which data we would like to use.
 ```{r}
 base <- ggplot(benchmarking.results)
 base
+> Error: No layers in plot
+```
 
 At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. Rule of thumb: everything inside the aes() function is data binding, everything else is a global setting.
 
@@ -128,6 +130,7 @@ base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base
 ```
+![](eda/geom_point.png)
 
 If we would like to extend our plot with another geom layer, we just concatenate them with a + sign, e.g.:
 
@@ -137,6 +140,7 @@ base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time))
 base
 ```
+![](eda/geom_line.png)
 
 Inside the aes() function we can set up the color, size, etc. of the points and lines if it depends on the data itself, outside the function we declare global settings.
 
@@ -149,6 +153,7 @@ base <- base +  geom_line(aes(x = intput.length, y = processing.time,
                               col = task.id, size = 1.2))
 base
 ```
+![](eda/geom_line_param.png)
 
 and 
 
@@ -159,6 +164,7 @@ base <- base +  geom_line(aes(x = intput.length, y = processing.time,
                               col = task.id), size = 1.2)
 base
 ```
+![](eda/geom_line_param2.png)
 
 With the facet_grid functions, we can separate the plots along the values of a column, like this:
 
@@ -170,6 +176,7 @@ base <- base +  geom_line(aes(x = intput.length, y = processing.time,
   facet_grid(. ~ task.id)
 base
 ```
+![](eda/facet.png)
 
 We use the scale_ functions to fine-tune everything inside the aes (including axes), e.g.
 
@@ -183,6 +190,7 @@ base <- base +  geom_line(aes(x = intput.length, y = processing.time,
   scale_x_continuous(trans = "log2")
 base
 ```
+![](eda/scale.png)
 
 We use the theme functions to fine-tune everything outside the aes scope, like background color, font size, etc.
 
@@ -197,8 +205,11 @@ base <- base +  geom_line(aes(x = intput.length, y = processing.time,
   theme_bw()
 base
 ```
+![](eda/theme.png)
 
 For the full list of parameters, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
+
+---
 
 ## Linear regression
 Disclaimer. what is the non-linear regression and 

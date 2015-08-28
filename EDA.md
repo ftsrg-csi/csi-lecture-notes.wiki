@@ -108,7 +108,16 @@ E.g., the `ggplot2` code snippets above used the same concept: the first paramet
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
 ### Advanced plotting: the `ggplot2` package and the Grammar of graphics
-R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. 
+R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publishable charts. Packages lattice and ggplot2 create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarize the main concepts of the later one.
+
+The main concept of the ggplot2 charts is the layered visualization. That means that different layers are connected with a `+` sign, defining the underlying data, the exact binding to it (so called geom layers) and the parameters responsible for the appearance, such background color, fonts, etc.
+
+Example: we would like to plot the relationship between the input size and the processing time of the item, separating the different tasks.
+
+First, we declare which data we would like to use. 
+base <- ggplot(benchmarking.results)
+
+At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. _Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, linerange -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_
 
 ## Linear regression
 Disclaimer. what is the non-linear regression and 

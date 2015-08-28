@@ -43,16 +43,20 @@ benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times =
 ## 1-dimensional distributions
 qplot(data = benchmarking.results, task.id, geom = "bar")
 ```
-
+![](eda/1d_barchart.png)
 
 ```
 qplot(data = benchmarking.results, x = "length",
       y = intput.length, geom = "boxplot")
 ```
+![](eda/1d_boxplot.png)
+
 
 ```
 qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 ```
+![](eda/1d_hist.png)
+
 ```
 ## 2D distributions
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
@@ -63,7 +67,8 @@ qplot(data = benchmarking.results, x = task.id,
 
 ```
 
-
+![](eda/2D_scatter.png)
+![](eda/2D_categorical.png)
 
 To explore the relationship between these, an obvious choice can be a simple scatterplot.
 

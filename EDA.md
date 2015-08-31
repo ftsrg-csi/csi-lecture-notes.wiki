@@ -216,6 +216,7 @@ Regression is one of the most frequently used machine learning method. Its input
 
 Note: to explore whether there is a function relationship between the input and target variables is a human task and is performed in the exploratory phase. The regression gives only a parametrization and the goodness of fitting -- a numeric value indicating how well the function works.
 
+
 Example: there are only two variables, X and Y, plotting their scatterplot we see the following:
 
 ```{r}
@@ -223,10 +224,45 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
 ```
 ![](eda/lin.regr..png)
 
-We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3
+We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3 ((450 - 150) / 100).
 
-### Math -- the linear algebra behind the method
-### The lm function
+With the `lm` (_linear model_) function we can calculate the _most fitting_ line (exact definition below).
+
+```{r}
+> fit <- lm(formula = y ~ x, data = example.data)
+> fit
+
+Call:
+lm(formula = y ~ x, data = example.data)
+
+Coefficients:
+(Intercept)            x  
+    149.173        3.063  
+
+```
+
+![](eda/lin.regr.fitted.png)
+
+The linear model object returns with the a and b coefficients: the slope of the line (a in our formula) is 3.063, while the intercept (b in our formula) is 149.173.
+
+To plot the line with the points, we have to extract the parameters and add another layer to our plot:
+
+```{r}
+a <- fit$coefficients[[2]]
+b <- fit$coefficients[[1]]
+
+example.data$fitted <- a  * example.data$x + b
+
+qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
+  geom_line(data = example.data, aes(x = x, y = fitted), size = 1.2, col = "red")
+```
+
+
+
+## Goodness of fitting
+Considering one-dimensional linear regression, we look for the best (a, b) parametrization assuming a linear relationship between x and y: y = ax + b. After we get the parameters, 
+
+Usually the LSE (Least Square Error: sum(y - f(x))^2) is computed as the error 
 
 ## Documentation
 

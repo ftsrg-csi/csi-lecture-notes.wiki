@@ -218,7 +218,10 @@ Note: to explore whether there is a function relationship between the input and 
 
 Example: there are only two variables, X and Y, plotting their scatterplot we see the following:
 
+```{r}
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
+```
+![](eda/lin.regr..png)
 
 We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3
 

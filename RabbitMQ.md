@@ -1,3 +1,5 @@
+# Megbízható üzenetküldés RabbitMQ alapon
+
 # Bevezető és rövid ismertető
 A mérés célja az üzenetsorokhoz kapcsolódó alapvető ismeretek elsajátítása. A mérés során a hallgatók a korábban elkészített Java alapú munkafolyamatot alakítják át üzenet alapú vezérlésűvé [RabbitMQ](http://www.rabbitmq.com/) használatával, ami egy [Advanced Message Queuing Protocol (AMQP)](https://en.wikipedia.org/wiki/Advanced_Message_Queuing_Protocol) implementáció.
 

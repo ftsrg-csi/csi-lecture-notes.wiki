@@ -68,7 +68,7 @@ Likewise, the document "Join me, and together, we can rule the galaxy as father 
 
 ### Occurrence vectors, scalar products and cosine similarity
 
-For a document _D_ consisting of blocks _Block(D)[k]_, with _k_ spanning _1..._BlockCount(D)_, the occurrence vector is defined as a function that maps string tuples to nonnegative integers, counting the number of occurrences of a shingle in different positions of blocks: _Vector(D) := s -> \#{ k, j | InnerShingle(Block(D)[k])[j] = s } + \#{ k, j | HeadShingle(Block(D)[k])[j] = s } + \#{ k, j | TailShingle(Block(D)[k])[j] = s }_ for any tuple of strings (potential shingle) _s_.
+For a document _D_ consisting of blocks _Block(D)[k]_, with _k_ spanning _1..._BlockCount(D)_, the occurrence vector is defined as a function that maps string tuples to nonnegative integers, counting the number of times a shingle occurs at different positions in any of the blocks (either as inner, head or tail shingle): _Vector(D) := s -> \#{ k, j | InnerShingle(Block(D)[k])[j] = s } + \#{ k, j | HeadShingle(Block(D)[k])[j] = s } + \#{ k, j | TailShingle(Block(D)[k])[j] = s }_ for any tuple of strings (potential shingle) _s_.
 
 For occurrence vectors _U_ and _V_, the scalar product _U\*V_ is defined as the sum of products of individual coordinates at corresponding positions: _U⋅V := Σ U(s)V(s)_ for _s_ ranging over every tuple of strings. 
 

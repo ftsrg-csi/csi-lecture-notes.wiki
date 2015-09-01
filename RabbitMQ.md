@@ -37,9 +37,59 @@ A [Management Plugin](https://www.rabbitmq.com/management.html) a RabbitMQ serve
 ### Termelő
 A Hello World termelő oldali mintapéldája során először kapcsolódunk a RabbitMQ szerverhez és létrehozunk egy kommunikációs csatornát. Ezek után a csatornán deklarálunk egy üzenetsort egy választott névvel. Utána publikálunk egy rövid üzenetet és végezetül lezárjuk a csatornát és a kapcsolatot.
 
+
+##### Kapcsolódás a RabbitMQ-hoz és a csatorna felépítése
 ```{Java}
 ConnectionFactory factory = new ConnectionFactory();
 factory.setHost("localhost");
 Connection connection = factory.newConnection()
 Channel channel = connection.createChannel();
 ```
+Kapcsolódás során először létrehozzuk a kapcsolat felépítő objektumot (ConnectionFactory). Ezek után beállítjuk rajta a RabbitMQ szerver címét, ami a jelen példa esetén „localhost”. Majd létrehozzuk a kapcsolatot (newConnection). Végezetül a kapcsolaton felépítünk egy csatornát.
+
+##### Üzenetsor létrehozása
+```{Java}
+channel.queueDeclare(QUEUE_NAME, false, false, false, null);
+```
+Üzenetsort a csatorna queueDeclare metódusával tudunk létrehozni. A metódus első paramétere a létrehozandó üzenetsor neve, ami majd azonosítani fogja az üzenetsort. Az üzenetsor neve jelen esetben a QUEUE_NAME változó értéke lesz.
+
+##### Üzenet publikálása
+```{Java}
+String message = "Hello World!";
+channel.basicPublish("", QUEUE_NAME, null, message.getBytes());
+```
+Üzenetküldéshez a basicPublish metódust használhatjuk. Címzéshez meg kell adni a csatorna nevét, ami jelen esetben a QUEUE_NAME változó értéke. Az üzenet tartalmát bájt tömbként (byte[]) lehet átadni, így a szerializálásról gondoskodnunk kell (getBytes()).
+
+##### Csatorna és kapcsolat lezárása
+```{Java}
+channel.close();
+connection.close();
+```
+
+### Fogyasztó
+A Hello World fogyasztó oldali mintapéldája során a termelőhöz hasonlóan először kapcsolódunk a RabbitMQ szerverhez és létrehozunk egy kommunikációs csatornát, majd után a csatornán deklarálunk egy üzenetsort a termelővel azonos névvel. Ezek után a csatornához hozzárendelünk egy puffer objektumot, amibe a RabbitMQ aszinkron (callback) kézbesíti az üzeneteket. A puffertől szinkron blokkolva várakozással kapjuk meg az üzeneteket.
+
+##### Kapcsolódás a RabbitMQ-hoz és a csatorna felépítése
+Megegyezik a termelőnél leírtakkal.
+
+##### Üzenetsor létrehozása
+Megegyezik a termelőnél leírtakkal. Fontos, hogy az üzenetsor neve azonos legyen a termelőnél használttal (QUEUE_NAME).
+
+##### Puffer objektum létrehozása
+```{Java}
+QueueingConsumer consumer = new QueueingConsumer(channel);
+channel.basicConsume(QUEUE_NAME, true, consumer);
+```
+Először létrehozzuk a puffer objektumot az adott csatornán. (QueueingConsumer) Után hozzárendeljük a puffer objektumot mint üzenetsor fogyasztót aszinkron üzenetküldési célpontként az üzenetsorunkhoz. (basicConsume) Fontos, hogy a csatorna név megfelelő legyen (QUEUE_NAME).
+
+##### Üzenet fogadása
+```{Java}
+QueueingConsumer.Delivery delivery = consumer.nextDelivery();
+String message = new String(delivery.getBody());
+```
+Az üzenetek szinkron blokkolva fogadásához a puffer objektum nextDelivery metódusa használható. Miután kinyertük az üzenet bájt tömb tartalmát a getBody() metódussal, ezt deszerializálni szükséges a megfelelő objektummá.
+
+##### Csatorna és kapcsolat lezárása
+Megegyezik a termelőnél leírtakkal.
+
+### Konfiguráció elosztott működéshez

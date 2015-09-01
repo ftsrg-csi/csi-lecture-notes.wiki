@@ -13,3 +13,7 @@ Egy alkalmazásnak több bemeneti és több kimeneti sora is lehet, így a terme
 ![](rabbitmq/queues.png)
 
 Az ábrán két, egymással kommunikáló program látható, ahol az egyik kimeneti sora a másik bemeneti sora és fordítva, így a programok mind termelőként és fogyasztóként is viselkednek.  A téglalapok a sorok és programok között a kommunikációs alrendszer interfészeit (API) reprezentálják, amelyeken keresztül a kommunikációs alrendszer és a programok érintkeznek.
+
+## RabbitMQ
+
+![](rabbitmq/amqp.png)

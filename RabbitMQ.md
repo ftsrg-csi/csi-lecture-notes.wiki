@@ -17,3 +17,17 @@ Az ábrán két, egymással kommunikáló program látható, ahol az egyik kimen
 ## RabbitMQ
 
 ![](rabbitmq/amqp.png)
+
+AMQP esetén az üzeneteket az Exchange irányítja (route) az üzenetsorok felé. Egy üzenet több sorba is továbbítható, így az Exchange működése lehet például broadcast, unicast vagy multicast is.
+
+Egy üzenetsorhoz több fogyasztó is tartozhat, ebben az esetben az üzenetsor beállítása határozza meg a kézbesítési logikát, ami lehet például round robin, ami az üzeneteket egyenletesen osztja el a fogyasztók között.
+
+### RabbitMQ eszközök
+
+A [rabbitmqctl](http://www.rabbitmq.com/man/rabbitmqctl.1.man.html) a RabbitMQ legalapvetőbb eszköze. Olyan alapvető parancsokat lehet vele kiadni, mint például indítás, újraindítás, leállítás és a további pluginek engedélyezése.
+
+A [Management Plugin](https://www.rabbitmq.com/management.html) a RabbitMQ server kezelésére és monitorozására szolgál. Három felülettel is rendelkezik, amiket az adott szerveren különböző címeken lehet elérni.
+
+1. **Grafikus webes** (pl. _http://server-name:15672/_)
+2. **HTTP API** (pl. _http://server-name:15672/api/_)
+3. **CLI (Management Command Line Tool)** (pl. _http://server-name:15672/cli/_)

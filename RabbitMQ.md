@@ -37,11 +37,9 @@ A [Management Plugin](https://www.rabbitmq.com/management.html) a RabbitMQ serve
 ### Termelő
 A Hello World termelő oldali mintapéldája során először kapcsolódunk a RabbitMQ szerverhez és létrehozunk egy kommunikációs csatornát. Ezek után a csatornán deklarálunk egy üzenetsort egy választott névvel. Utána publikálunk egy rövid üzenetet és végezetül lezárjuk a csatornát és a kapcsolatot.
 
-> ConnectionFactory factory = new ConnectionFactory();
-
-> factory.setHost("localhost");
-
-> Connection connection = factory.newConnection()
-
-> Channel channel = connection.createChannel();
-
+```{Java}
+ConnectionFactory factory = new ConnectionFactory();
+factory.setHost("localhost");
+Connection connection = factory.newConnection()
+Channel channel = connection.createChannel();
+```

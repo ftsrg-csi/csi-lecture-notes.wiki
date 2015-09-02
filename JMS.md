@@ -49,7 +49,7 @@ Egy üzenetkezelő rendszer esetén két ehetőség van az üzeneteket fogadás�
 
 ![](jms/jndi.gif)
 
-A Java Naming and Directory Interface (JNDI) API egy könyvtár és elnevezési funkcionalitást biztosító interfész Java alkalmazásokhoz. Segítségével az alkalmazások bármilyen típusú objektumot elnevezhetnek és tárolhatnak egy központi könyvtárban (legyen az akár valamilyen adatbázis, címtár vagy akár objektum- és szolgáltatástár). Az objektumokhoz az egyedi neveken felül attribútumok is hozzáadhatók. A JNDI biztosítja az alapvető könyvtárműveleteket, így támogatja a név és attribútumok alapján történő keresést.
+A (Java Naming and Directory Interface)[http://docs.oracle.com/javase/tutorial/jndi/overview/] (JNDI) API egy könyvtár és elnevezési funkcionalitást biztosító interfész Java alkalmazásokhoz. Segítségével az alkalmazások bármilyen típusú objektumot elnevezhetnek és tárolhatnak egy központi könyvtárban (legyen az akár valamilyen adatbázis, címtár vagy akár objektum- és szolgáltatástár). Az objektumokhoz az egyedi neveken felül attribútumok is hozzáadhatók. A JNDI biztosítja az alapvető könyvtárműveleteket, így támogatja a név és attribútumok alapján történő keresést.
 
 Tehát például egy JNDI-t implementáló nagyvállalati rendszer esetén egy szükséges adat lekéréséhez a rendszer szolgáltatásait és adatait tároló komponenstől, jó esetben elég lehet megadni a kívánt adat egyedi névazonosítóját (JNDI nevét).
 
@@ -71,23 +71,23 @@ Az elemek közötti kapcsolatokat ábrázolja az alábbi ábra.
 
 A kapcsolatkezelő (connection factory) olyan adminisztrált objektum, amelynek segítségével a kliensek kapcsolatot teremtenek a szolgáltatóval. A kapcsolatkezelő tartalmazza az adminisztrátor által definiált kapcsolat konfigurációs paraméterek halmazát.
 
+```{Java}
 Context ctx = new InitialContext();
+QueueConnectionFactory queueConnectionFactory = (QueueConnectionFactory) ctx.lookup("QueueConnectionFactory");
+```
 
-QueueConnectionFactory queueConnectionFactory =
+## A mérés elvégzése 
 
-(QueueConnectionFactory) ctx.lookup("QueueConnectionFactory");
+A mérés során a hallgatóknak át kell alakítaniuk az első mérésen készült programjukat olyan formába, hogy a folyamat egyes lépései közötti adatáramlás üzenetsorok segítségével legyen megoldva. Az összes csomópont külön Java folyamat legyen (nem csak thread), amelyek kizárólag a JMS API-n kommunikálnak, nincs központi szinkronizációs komponens.
 
-1.  
+A következő feladatokat kell elvégezni a mérés teljesítéséhez:
+ * Java osztályok átalakítása, a **kommunikáció elkülönítése**. Általában egy _get_ és egy _put_ metódus megvalósítása szükséges, amely magába foglalja a JMS-el való kommunikációt.
+ * Folyamat lépéseinek összekötése a megfelelő **ki- és bemeneti sorok** megadásával.
+ * A **folyamat többször is futtatható legyen** az JMX kezelő program használata nélkül (ne maradjon futást zavaró üzenet a sorokban).
 
-A mérés során a hallgatóknak át kell alakítaniuk az második mérésen készült programjukat olyan formába, hogy a folyamat egyes lépései közötti adatáramlás üzenetsorok segítségével legyen megoldva. Az összes csomópont külön Java folyamat legyen (nem csak thread), amelyek kizárólag a JMS API-n kommunikálnak, nincs központi szinkronizációs komponens. A csomópontok között tényleges adatáramlás legyen, ne csak primitív token átadás.
-
-A következő feladatokat kell elvégezni:
-
--   -   -   -   
-
-A folyamat többször is futtatható legyen az JMX kezelő program használata nélkül (ne maradjon futást zavaró üzenet a sorokban).
-
-1.  
+További feladatok, amelyek közül legalább egy megoldása szükséges a maximális pontszám eléréséhez:
+* Point-to-point összeköttetés helyett a **program átalakítása publisher/subscriber** alapú működésre.
+* Egy **saját MBean megvalósítása**, amelynek legyen olyan operációja, amivel egy új folyamatpéldány indítható az attribútumokban beállított adatokkal.
 
 A mérés után leadott jegyzőkönyvben szerepeljen a mérés elvégzéséhez szükséges lépések leírása megismételhető módon. Legyen benne a megvalósított folyamat rövid leírása, azok a műveletek, amelyeket az JMX felületén el kellet végezni, a létrehozott üzenetsorok és paramétereik. Szerepeljen benne az, hogy hogyan és mennyire kellett az eredeti programot megváltoztatni, hogyan valósították meg az egyes csomópont típusokat. Tartalmazzon megfelelő mennyiségű képernyőképet és útmutatót ahhoz, hogy hogyan kell lefuttatni az elkészült programot.
 

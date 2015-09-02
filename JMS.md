@@ -43,16 +43,13 @@ A leggyakrabban használt megoldások a pont-pont összeköttetés és a hirdet�
 Egy üzenetkezelő rendszer esetén két ehetőség van az üzeneteket fogadására.
 
 * **Szinkron** üzenetfogadás esetén a fogadó explicit módon lekéri az üzenetet egy metódus meghívásával, amelyet az üzenetkezelő alrendszer biztosít (pl. egy _receiveMessage_ metódus hívásával).
-* **Aszinkron** üzenetfogadás esetén a kliens egy _message listenert_ regisztrál be a rendszerbe, amely akkor fut le, ha érkezik egy üzenet. Ennek meghívását tehát az az üzenetkezelő rendszer biztosítja (pl. egy _onMessage_ metódus meghívásál).
--   -   
+* **Aszinkron** üzenetfogadás esetén a kliens egy _message listenert_ regisztrál be a rendszerbe, amely akkor fut le, ha érkezik egy üzenet. Ennek meghívását tehát az az üzenetkezelő rendszer biztosítja (pl. egy _onMessage_ metódus meghívásával).
 
-1.  
+## Java Naming and Directory Interface  
 
-Lehetőség van az üzeneteket szinkron és aszinkron módon fogadni. Szinkron esetben a fogadó explicit módon lekéri az üzenetet egy „receive” metódus segítségével. Aszinkron esetben a kliens egy „message listener”-t regisztrál, amely akkor fut le, ha érkezik egy üzenet. Ilyenkor a JMS szolgáltató meghívja az „onMessage” metódust a regisztrált üzenetkezelőben.
+A Java Naming and Directory Interface (JNDI) API egy könyvtár és elnevezési funkcionalitást biztosító interfész Java alkalmazásokhoz. Segítségével az alkalmazások bármilyen típusú objektumot elnevezhetnek és tárolhatnak egy központi könyvtárban (legyen az akár valamilyen adatbázis, címtár vagy akár objektum- és szolgáltatástár). Az objektumokhoz az egyedi neveken felül attribútumok is hozzáadhatók. A JNDI biztosítja az alapvető könyvtárműveleteket, így támogatja a név és attribútumok alapján történő keresést.
 
-1.  
-
-A Java Naming and Directory Interface (JNDI) API egy könyvtár és elnevezési funkcionalitást szolgáltat Java alkalmazásokhoz.
+Tehát például egy JNDI-t implementáló nagyvállalati rendszer esetén egy szükséges adat lekéréséhez a rendszer szolgáltatásait és adatait tároló komponenstől, jó esetben elég lehet megadni a kívánt adat egyedi névazonosítóját (JNDI nevét).
 
 1.  
 

@@ -87,24 +87,31 @@ A következő feladatokat kell elvégezni a mérés teljesítéséhez:
 
 További feladatok, amelyek közül legalább egy megoldása szükséges a maximális pontszám eléréséhez:
 * Point-to-point összeköttetés helyett a **program átalakítása publisher/subscriber** alapú működésre.
-* Egy **saját MBean megvalósítása**, amelynek legyen olyan operációja, amivel egy új folyamatpéldány indítható az attribútumokban beállított adatokkal.
+* Egy **saját [MBean](http://docs.oracle.com/javase/tutorial/jmx/mbeans/) megvalósítása**, amelynek legyen olyan operációja, amivel egy új folyamatpéldány indítható az attribútumokban beállított adatokkal.
+
+## A mérés értékelése
 
 A mérés után leadott jegyzőkönyvben szerepeljen a mérés elvégzéséhez szükséges lépések leírása megismételhető módon. Legyen benne a megvalósított folyamat rövid leírása, azok a műveletek, amelyeket az JMX felületén el kellet végezni, a létrehozott üzenetsorok és paramétereik. Szerepeljen benne az, hogy hogyan és mennyire kellett az eredeti programot megváltoztatni, hogyan valósították meg az egyes csomópont típusokat. Tartalmazzon megfelelő mennyiségű képernyőképet és útmutatót ahhoz, hogy hogyan kell lefuttatni az elkészült programot.
 
-1.  
+## Ellenőrző kérdések
 
-A beugró kérdések kizárólag ebben a dokumentumban leírtakat fogják visszakérdezni, a négy linkelt leírás a mérés elvégzéséhez szükséges pluszinformációkat tartalmazzák.
+A beugró kérdések kizárólag ebben a dokumentumban leírtakat fogják visszakérdezni (lásd a lenti példakérdéseket), a lenti négy linkelt leírás a mérés elvégzéséhez szükséges pluszinformációkat tartalmazzák.
 
-1.  2.  3.  4.  
+1. Mik a JMS API használatának előnyei a RabbitMQ használatával szemben?
+2. Mi a JNDI rövidítés feloldása és mire használható?
+3. Rajzold fel a JMS API architektúráját!
+4. Mutasd be a JMS API programozási modelljét!
 
-1.  
+## Segédanyagok
 
 Az alábbi segédanyagok egyrészt bővebb elméleti ismereteket tartalmaznak, másrészt hasznosak lehetnek a mérés elvégzése során.
 
-[The JBoss 4 Application Server Guide](https://www.inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/msc-t%C3%A1rgyak/rendszerintegr%C3%A1ci%C3%B3-%C3%A9s-fel%C3%BCgyelet-laborat%C3%B3rium/11/adminguide.pdf) 2.1 fejezet: An introduction to JMX
+[Wildfly 9 Admin Guide - Messaging configuration](https://docs.jboss.org/author/display/WFLY9/Messaging+configuration)
 
-[Java™ Message Service API Tutorial](https://www.inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/msc-t%C3%A1rgyak/rendszerintegr%C3%A1ci%C3%B3-%C3%A9s-fel%C3%BCgyelet-laborat%C3%B3rium/11/jms_tutorial-1_3_1.pdf) 1, 2, 3 fejezetek: Overview, Basic Programming Concepts, The JMS API Programming Model
+[Wildfly 9 Admin Guide - JMX subsystem configuration](https://docs.jboss.org/author/display/WFLY9/JMX+subsystem+configuration)
 
-[Java Naming and Directory Interface™ Application Programming Interface](https://www.inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/msc-t%C3%A1rgyak/rendszerintegr%C3%A1ci%C3%B3-%C3%A9s-fel%C3%BCgyelet-laborat%C3%B3rium/11/jndi.pdf) 3, 4, 5 fejezetek: Overview of the Architecture, Fundamentals, Overview of the Interface
+[Java™ Message Service API Tutorial](http://www.cse.buffalo.edu/gridforce/spring2005/jms_tutorial-1_3_1.pdf) 1, 2, 3 fejezetek: Overview, Basic Programming Concepts, The JMS API Programming Model
+
+[Java Naming and Directory Interface™ Application Programming Interface](http://docs.oracle.com/javase/7/docs/technotes/guides/jndi/) Getting Started
 
 [Java Message Service API](https://www.inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/msc-t%C3%A1rgyak/rendszerintegr%C3%A1ci%C3%B3-%C3%A9s-fel%C3%BCgyelet-laborat%C3%B3rium/11/jms-1_1-fr-spec.pdf) Architecture, JMS Message Model, JMS Common Facilities, JMS Point-to-Point Model, JMS Example Code

@@ -40,7 +40,10 @@ A leggyakrabban használt megoldások a pont-pont összeköttetés és a hirdet�
 
 ### Üzenetfeldolgozás
 
+Egy üzenetkezelő rendszer esetén két ehetőség van az üzeneteket fogadására.
 
+* **Szinkron** üzenetfogadás esetén a fogadó explicit módon lekéri az üzenetet egy metódus meghívásával, amelyet az üzenetkezelő alrendszer biztosít (pl. egy _receiveMessage_ metódus hívásával).
+* **Aszinkron** üzenetfogadás esetén a kliens egy _message listenert_ regisztrál be a rendszerbe, amely akkor fut le, ha érkezik egy üzenet. Ennek meghívását tehát az az üzenetkezelő rendszer biztosítja (pl. egy _onMessage_ metódus meghívásál).
 -   -   
 
 1.  

@@ -53,14 +53,21 @@ A Java Naming and Directory Interface (JNDI) API egy könyvtár és elnevezési 
 
 Tehát például egy JNDI-t implementáló nagyvállalati rendszer esetén egy szükséges adat lekéréséhez a rendszer szolgáltatásait és adatait tároló komponenstől, jó esetben elég lehet megadni a kívánt adat egyedi névazonosítóját (JNDI nevét).
 
-1.  
+## JMS API programozási modell
 
-A JMS alkalmazások alapvető építőelemei a következők: adminisztrált objektumok, kapcsolatok, munkamenetek (session), üzenettermelők (producers), üzenetfogyasztók (consumers), üzenetek. Az elemek közötti kapcsolatokat ábrázolja az alábbi ábra:
+A JMS alkalmazások alapvető építőelemei a következők.
+* Adminisztrált objektumok
+* Kapcsolatok
+* Munkamenetek (session)
+* Üzenettermelők (producers)
+* Üzenetfogyasztók (consumers)
+* Üzenetek
 
+Az elemek közötti kapcsolatokat ábrázolja az alábbi ábra.
 
-2**. ábra JMS API progranozási modell**
+![](jms/jms-programming.gif)
 
-1.  
+### Kapcsolatkezelő
 
 A kapcsolatkezelő (connection factory) olyan adminisztrált objektum, amelynek segítségével a kliensek kapcsolatot teremtenek a szolgáltatóval. A kapcsolatkezelő tartalmazza az adminisztrátor által definiált kapcsolat konfigurációs paraméterek halmazát.
 

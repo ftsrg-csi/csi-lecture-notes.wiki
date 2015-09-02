@@ -209,8 +209,55 @@ base
 
 For the full list of parameters, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
----
+### Data Manipulation in R
+Data representation can be long or wide.
+* Long data frames have as less as possible columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
+* Wide data frames have one ID column and the features appear in separate columns.
 
+Example: we have run three experiments on two different documents, each of them producing two processing time (e.g., one for vectorization and one for tokenization).
+
+The results can stored both in long and wide way:
+
+```{r}
+>processing.times.experiments
+  Document.ID Experiment Processing.Time1 Processing.Time2
+1           A          1              0.5              0.6
+2           A          2              0.6              0.5
+3           A          3              0.7              0.8
+4           B          1              1.3              1.6
+5           B          2              1.2              1.4
+6           B          3              1.6              1.2
+```
+
+```{r}
+>processing.times.long
+   Document.ID Experiment         variable value
+1            A          1 Processing.Time1   0.5
+2            A          2 Processing.Time1   0.6
+3            A          3 Processing.Time1   0.7
+4            B          1 Processing.Time1   1.3
+5            B          2 Processing.Time1   1.2
+6            B          3 Processing.Time1   1.6
+7            A          1 Processing.Time2   0.6
+8            A          2 Processing.Time2   0.5
+9            A          3 Processing.Time2   0.8
+10           B          1 Processing.Time2   1.6
+11           B          2 Processing.Time2   1.4
+12           B          3 Processing.Time2   1.2
+```
+
+```{r}
+>processing.times.wide
+Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processing.Time2
+1           A                0.5                0.6                0.6                0.5
+2           B                1.3                1.6                1.2                1.4
+  3_Processing.Time1 3_Processing.Time2
+1                0.7                0.8
+2                1.6                1.2
+```
+
+
+---
 ## Regression
 Regression is one of the most frequently used machine learning method. Its input is a couple of attributes (_input variables_) and one single numeric attribute (_target variable_). Assuming that there is a specific function relationship between the input and target variables, the main task of the regression is to estimate the parameters of the function.
 

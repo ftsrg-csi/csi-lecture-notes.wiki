@@ -93,3 +93,13 @@ Az üzenetek szinkron blokkolva fogadásához a puffer objektum nextDelivery met
 Megegyezik a termelőnél leírtakkal.
 
 ### Konfiguráció elosztott működéshez
+
+TODO A helloworld mintapéldán keresztül leírva
+
+## Felkészülés a mérésre
+
+Az elméleti felkészüléshez az [AMQP leírása](http://www.rabbitmq.com/tutorials/amqp-concepts.html) használandó, míg a gyakorlati felkészüléshez a [RabbitMQ gyorstalpaló](http://www.rabbitmq.com/getstarted.html).
+
+## Iránymutató az ellenőrző kérdésekhez
+
+TODO A fentiek alapján

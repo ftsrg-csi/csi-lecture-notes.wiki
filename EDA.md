@@ -256,6 +256,12 @@ Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processin
 2                1.6                1.2
 ```
 
+The long format allows us to explore the processing time values together, the wide format is ideal if we would like to compute an aggregate value of every processing time (e.g., the median all of times). Somewhere in between, the processing.times.experiment is good for calculate e.g. the sum of the times or when we would like to analyze only one of the attributes.
+
+We can conclude at this point that there is no "ideal" data format here. There is a special package called reshape2 which allows these transformations between the different formats with two functions: melt and dcast.
+
+Their usage is quite obvious, please, check the parametrization with ?melt and ?dcast.
+
 
 ---
 ## Regression

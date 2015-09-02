@@ -1,21 +1,26 @@
-**Kommunikáció JMS és JMX technológia segítségével**
+# Kommunikáció JMS és JMX technológia segítségével
 
-**Készítette:** Hegedüs Ábel
+**Készítette:** Hegedüs Ábel, Honfi Dávid
+
+## Bevezető és rövid ismertető
 
 A jelen mérés során a hallgatók megismerkednek az üzenetsorok kezelésének szabványos módjával JMS segítségével. Ehhez kapcsolódóan betekintést nyernek a JMX keretrendszerbe, amely segítségével konfigurálhatóak az üzenetsorok és a JNDI címfeloldó technológiával, amellyel egyedi azonosítók alapján lehet referenciát kérni a megfelelő objektumokra (pl. üzenetsorok).
 
-1.  
-
-Az előző mérésen használt Websphere MQ alapú üzenetsorok hátránya, hogy az alkalmazások kizárólag az IBM adott keretrendszerén keresztül tudnak kommunikálni. Ehelyett jó lenne, ha az elkészített alkalmazások tetszőleges üzenetsor kezelő keretrendszer felett futtathatóak lennének. Erre ad lehetőséget a Java Message Service (JMS) szabványos alkalmazásprogramozási felület (API).
+Az előző mérésen használt RabbitMQ alapú üzenetsorok hátránya, hogy az alkalmazások kizárólag az AMQP protokoll segítségével tudnak egymással kommunikálni. Ehelyett jó lenne, ha az elkészített alkalmazások tetszőleges üzenetsor kezelő keretrendszer felett futtathatóak lennének (elfedve a kommunikáció részleteit, például a protokollt). Erre ad lehetőséget a Java Message Service (JMS) szabványos alkalmazásprogramozási felület (API).
 
 A JMS segítségével az alkalmazások képesek üzentek létrehozására, küldésére, fogadására és feldolgozására. A JMS igyekszik maximalizálni az alkalmazások hordozhatóságát különböző JMS szolgáltatók között egy adott üzenetküldő megoldásban. Segítségével megvalósítható az aszinkron és megbízható kommunikáció.
 
-1.  
+### Mikor érdemes JMS API-t használni?
 
 Egy vállalati alkalmazás szolgáltató a következő esetekben szokta az üzenetküldő APIt választani egy szorosan csatolt API helyett, ha:
 
+* A szolgáltató azt szeretné elérni, hogy a komponensek ne függjenek más komponensek interfészeinek információitól (pl. hogyan kommunikál), hogy könnyen kicserélhetők legyenek.
+* A szolgáltató azt szeretné, hogy az alkalmazása futni tudjon akkor is, ha nem minden komponense elérhető.
+* Az alkalmazás üzleti modellje lehetővé teszi, hogy egy komponens információkat küldjön egy másiknak majd folytassa működését anélkül, hogy azonnal választ kapna.
 
-1**. ábra JMS API architektúra**
+### JMS API architektúra
+
+![](jms/jms-architecture.gif)
 
 Egy JMS alkalmazás következő részekből áll, ahogy az ábra is mutatja:
 

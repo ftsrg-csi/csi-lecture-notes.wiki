@@ -24,9 +24,11 @@ Egy vállalati alkalmazás szolgáltató a következő esetekben szokta az üzen
 
 Egy JMS alkalmazás következő részekből áll, ahogy az ábra is mutatja:
 
--   -   -   -   -   
-
-1.  
+* A **JMS szolgáltató** (provider) implementálja a JMS interfészt, továbbá adminisztratív és vezérlési funkciókat tartalmaz.
+* A **JMS kliensek** olyan Java nyelven írt programok vagy komponensek, amelyek üzeneteket termelnek és dolgoznak fel.
+* Az **üzenetek** olyan objektumok, amelyek a kliensek között információkat visznek át.
+* Az **adminisztrált objektumok** olyan előre konfigurált JMS objektumok, amelyeket egy adminisztrátor készített és a kliensek használják. Ilyen például a _célállomás_ (destination) vagy a _kapcsolatokezelő_.
+* A **natív kliensek** olyan programok, amelyek az üzenetküldő alrendszer natív API-ját használják a JMS API helyett (pl. egy Java kliens RabbitMQ alrendszert használva kommunikál egy natív RabbitMQ hozzáférést használó Python alapú klienssel).
 
 A leggyakrabban használt megoldások a pont-pont összeköttetés és a hirdető/feliratkozó módszer.
 

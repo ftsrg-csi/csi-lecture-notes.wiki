@@ -10,6 +10,7 @@ Az előző mérésen használt RabbitMQ alapú üzenetsorok hátránya, hogy az 
 
 A JMS segítségével az alkalmazások képesek üzentek létrehozására, küldésére, fogadására és feldolgozására. A JMS igyekszik maximalizálni az alkalmazások hordozhatóságát különböző JMS szolgáltatók között egy adott üzenetküldő megoldásban. Segítségével megvalósítható az aszinkron és megbízható kommunikáció.
 
+## Java Message Service
 ### Mikor érdemes JMS API-t használni?
 
 Egy vállalati alkalmazás szolgáltató a következő esetekben szokta az üzenetküldő APIt választani egy szorosan csatolt API helyett, ha:
@@ -30,7 +31,15 @@ Egy JMS alkalmazás következő részekből áll, ahogy az ábra is mutatja:
 * Az **adminisztrált objektumok** olyan előre konfigurált JMS objektumok, amelyeket egy adminisztrátor készített és a kliensek használják. Ilyen például a _célállomás_ (destination) vagy a _kapcsolatokezelő_.
 * A **natív kliensek** olyan programok, amelyek az üzenetküldő alrendszer natív API-ját használják a JMS API helyett (pl. egy Java kliens RabbitMQ alrendszert használva kommunikál egy natív RabbitMQ hozzáférést használó Python alapú klienssel).
 
+### Üzenetküldő megoldások
+
 A leggyakrabban használt megoldások a pont-pont összeköttetés és a hirdető/feliratkozó módszer.
+
+* **Pont-pont összeköttetés** (point-to-point) esetén az alkalmazások az üzenetsorok, küldők és fogadók koncepcióira épülnek. Minden üzenetnek egy fogyasztója van, a küldőnek és a fogadónak nincsenek időzítési függései. A fogadó attól függetlenül megkaphatja az üzenetet, hogy a küldés időpontjában futott-e. Amennyiben az üzenet fogadása sikeres volt, akkor a fogadó erről visszajelez a küldőnek.
+* A **hirdető/feliratkozó** (publish/subscribe) esetén a kliensek egy úgynevezett _témára_ küldik az üzeneteket, a feliratkozók pedig ezen témákra iratkoznak fel a rendszerben. Ekkor az üzenetkezelő alrendszer biztosítja, hogy az üzenetek eljutnak az összes, adott témára feliratkozott klienshez. Ezáltal minden üzenetnek több fogyasztója lehet, a küldők és a feliratkozók között pedig időzítési függőség van. A kliens, amely feliratkozik egy témára, csak olyan üzeneteket kap meg, amelyek az után érkeztek, hogy a kliens feliratkozott. A fogyasztóknak ezen kívül aktívnak is kell maradniuk ahhoz, hogy az üzeneteket fogadni tudják.
+
+### Üzenetfeldolgozás
+
 
 -   -   
 

@@ -1,3 +1,5 @@
+**Mérés időpontja: szeptember 14.**
+
 **Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, András Szabolcs Nagy
 
 ### Többszálú alkalmazások fejlesztése Java nyelven
@@ -74,8 +76,6 @@ A mérés elvégzése
 
 Mérési feladatok
 ----------------
-
-A mérés előkészítése során el kell készíteni egy üzleti folyamat modellt, amely munkafolyamatot kell a félév során a különböző bemutatott technikákkal megvalósítani. A folyamat meglétét az első mérés előtt ellenőrizzük.
 
 Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni.
 

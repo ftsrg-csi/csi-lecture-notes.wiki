@@ -1,4 +1,5 @@
-**Mérés időpontja: szeptember 14.**
+* **Tájékoztató mérés: szeptember 7.**
+* **Java mérés: szeptember 14.**
 
 **Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, András Szabolcs Nagy
 

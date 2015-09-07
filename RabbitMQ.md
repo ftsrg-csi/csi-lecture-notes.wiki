@@ -44,7 +44,7 @@ A Hello World termelő oldali mintapéldája során először kapcsolódunk a Ra
 ```{Java}
 ConnectionFactory factory = new ConnectionFactory();
 factory.setHost("localhost");
-Connection connection = factory.newConnection()
+Connection connection = factory.newConnection();
 Channel channel = connection.createChannel();
 ```
 Kapcsolódás során először létrehozzuk a kapcsolat felépítő objektumot (ConnectionFactory). Ezek után beállítjuk rajta a RabbitMQ szerver címét, ami a jelen példa esetén „localhost”. Majd létrehozzuk a kapcsolatot (newConnection). Végezetül a kapcsolaton felépítünk egy csatornát.

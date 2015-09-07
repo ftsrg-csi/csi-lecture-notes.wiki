@@ -17,24 +17,25 @@ Java nyelven a szálak készítésére egy egyszerű API használható: a külö
 
 A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest` osztály futtatja a szálat a megadott 143-as paraméterrel.
 
-```
+```java
 public class PrimeRun implements Runnable {
-long minPrime;
-long[] foundPrimes;
-PrimeRun(long minPrime) {
-this.minPrime = minPrime;
+  long minPrime;
+  long[] foundPrimes;
+  PrimeRun(long minPrime) {
+    this.minPrime = minPrime;
+  }
+  @Override
+  public void run() {
+    // compute primes larger than minPrime
+    // TODO insert code here foundPrimes=...
+  }
 }
-@Override
-public void run() {
-// compute primes larger than minPrime
-// TODO insert code here foundPrimes=...
-}
-}
+
 public class PrimeTest {
-public static void main() {
-Thread thread = new Thread(new PrimeRun(143));
-thread.start();
-}
+  public static void main() {
+    Thread thread = new Thread(new PrimeRun(143));
+    thread.start();
+  }
 }
 ```
 

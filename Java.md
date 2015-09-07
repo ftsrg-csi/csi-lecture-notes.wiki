@@ -17,6 +17,27 @@ Java nyelven a szálak készítésére egy egyszerű API használható: a külö
 
 A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest` osztály futtatja a szálat a megadott 143-as paraméterrel.
 
+```
+public class PrimeRun implements Runnable {
+long minPrime;
+long[] foundPrimes;
+PrimeRun(long minPrime) {
+this.minPrime = minPrime;
+}
+@Override
+public void run() {
+// compute primes larger than minPrime
+// TODO insert code here foundPrimes=...
+}
+}
+public class PrimeTest {
+public static void main() {
+Thread thread = new Thread(new PrimeRun(143));
+thread.start();
+}
+}
+```
+
 #### Adatcsere szálak között
 
 A szálak közötti adatcsere hasonló módon történik, mint szálakon belül: a `Runnable` objektum attribútumai elérhetőek más szálakból is. Amire figyelni kell, hogy a nyelv teljesítményokokból nem biztosít kizárólagos hozzáférést az attribútumokhoz, kivéve, ha a fejlesztő ezt külön megadja. Ezen megkötés nélkül a különböző szálakon futó utasítássorok átlapolódása miatt *inkonzisztens memóriakép* (memory consistency error) alakulhat ki, vagy *zavarás* (thread interference) következhet be.

@@ -1,7 +1,7 @@
 * **Tájékoztató mérés: szeptember 7.**
 * **Java mérés: szeptember 14.**
 
-**Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, András Szabolcs Nagy
+**Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, Nagy András Szabolcs, Semeráth Oszkár
 
 ### Többszálú alkalmazások fejlesztése Java nyelven
 
@@ -13,7 +13,7 @@ Az egyes processzek alapvetően önállóak, memóriaterületük és állapotuk 
 
 ### Szálak Java környezetben
 
-Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy Runnable interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
+Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy `Runnable` interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
 
 A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest` osztály futtatja a szálat a megadott 143-as paraméterrel.
 

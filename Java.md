@@ -51,9 +51,29 @@ A teljesítményen sokat javít a *szinkronizált utasítások* (synchronized st
 
 A következő kódrészlet egy egyszerű példát mutat arra, hogy mikor lehet hasznos több kisebb zárat használni: mivel az egyes változókhoz tartozó inkrementáló utasításnak semmi köze a másik változóhoz, ezért értelmes függetlenül zárolni őket.
 
+```java
+public class MsLunch {
+  private long c1 = 0;
+  private long c2 = 0;
+  private Object lock1 = new Object();
+  private Object lock2 = new Object();
+  public void inc1() {
+    synchronized (lock1) {
+      c1++;
+    }
+  }
+  public void inc2() {
+    synchronized (lock2) {
+      c2++;
+    }
+  }
+}
+```
 További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok elemi írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát, ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak.
 
 #### Párhuzamos kollekciók
+
+Szál
 
 A Java Collections API legnagyobb része egyszálú működésre lett kitalálva. Ha több szál között kell megosztani egy kollekciót, akkor vagy gondoskodni kell a megfelelő szinkronizációról, vagy olyan osztályokat kell választani, amit eleve párhuzamos elérésre terveztek. Ilyen kollekciók a `BlockingQueue` vagy a `ConcurrentMap` interfészek megvalósításai.
 

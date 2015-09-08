@@ -75,7 +75,8 @@ További egyszerű szinkronizációs lehetőséget biztosít az attribútumok me
 
 Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amibe egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
 
-
+A `Future<V>` osztály segítségével időben szétválasztható egy érték kiszámítása és felhasználása úgy, hogy ezeket akár külön szálakból is elvégezhessük. Meghívva a `get()` metódust megkapjuk a kiszámított értéket, de addig blokkolja a hívó szálat amíg a számítást végző szál be nem fejezte munkáját.
+A `CompletableFuture<V>` osztályban a számító szál befejezésére a `complete(V value)` függvény szolgál, azaz a `get` függvény hívása addig vár, amíg a másik szál nem tölti ki a kívánt értéket. Ha egy szálon kívánunk `Future` osztályt használni, arra a `completedFuture(V value)` statikus függvény a legegyszerűbb megoldás, amivel azonnal kitölthetjük az értéket.
 
 A Java Collections API legnagyobb része egyszálú működésre lett kitalálva. Ha több szál között kell megosztani egy kollekciót, akkor vagy gondoskodni kell a megfelelő szinkronizációról, vagy olyan osztályokat kell választani, amit eleve párhuzamos elérésre terveztek. Ilyen kollekciók a `BlockingQueue` vagy a `ConcurrentMap` interfészek megvalósításai.
 

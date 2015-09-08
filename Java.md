@@ -125,7 +125,7 @@ Mérési feladatok
 
 Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni.
 
-Ha az üzleti logika osztályai megvannak, akkor el lehet készíteni minden egyes munkafolyamat csomóponthoz egy ablakot, ami jelzi, hogy a folyamat milyen állapotban van, lehetőséget adva a hibadetektálásra. Minden ablakon legyen egy gomb is, amivel vezérelni lehet a futtatást (pl. következő lépésre ugrás). A későbbi mérések szempontjából lényeges, hogy minden csomópontnak külön ablaka legyen!
+TODO: loggolni
 
 Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópont külön szálon fut, és a folyamat állapota legyen nyomonkövethető. Elfogadható megoldás egy közös vezérlő szál létrehozása, amelyen keresztül kommunikálnak a munkafolyamat elemei.
 

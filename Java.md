@@ -71,9 +71,11 @@ public class MsLunch {
 ```
 További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok elemi írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát, ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak.
 
-#### Párhuzamos kollekciók
+#### Párhuzamos kollekciók és konkurens tervezési minták
 
-Szál
+Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amibe egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
+
+
 
 A Java Collections API legnagyobb része egyszálú működésre lett kitalálva. Ha több szál között kell megosztani egy kollekciót, akkor vagy gondoskodni kell a megfelelő szinkronizációról, vagy olyan osztályokat kell választani, amit eleve párhuzamos elérésre terveztek. Ilyen kollekciók a `BlockingQueue` vagy a `ConcurrentMap` interfészek megvalósításai.
 

@@ -117,6 +117,46 @@ A `SwingWorker` működése kapcsán három szál jut szóhoz:
 
 A következő példa megmutatja, hogyan lehet a `SwingWorker` osztályt felhasználni. A `PrimeNumbersTask` egy olyan szálat hoz létre, amely prímszámok listáját adja vissza, méghozzá annyit belőlük, amennyit a konstruktor paramétereként megkap. Mivel a rendszer meghívja a `publish()` metódust minden egyes kiszámolt számmal, így a process metódusban a számolás során folyamatosan frissül a szövegmező tartalma a kiszámolt értékekkel.
 
+```java
+class PrimeNumbersTask extends SwingWorker<List<Integer>, Integer> {
+  int numbersToFind;
+  PrimeNumbersTask(JTextArea textArea, int numbersToFind) {
+    // initialize
+    this.numbersToFind = numbersToFind;
+  }
+  @Override
+  public List<Integer> doInBackground() {
+    List<Integer> numbers = new ArrayList<>();
+    while (!enough && !isCancelled()) {
+      number = nextPrimeNumber();
+      numbers.add(number);
+      publish(number);
+      setProgress(100 * numbers.size() / numbersToFind);
+    }
+    return numbers;
+  }
+  @Override
+  protected void process(List<Integer> chunks) {
+    for (int number : chunks) {
+      textArea.append(number + "\n");
+    }
+   }
+  }
+  public void runTask() throws InterruptedException, ExecutionException {
+    final JProgressBar progressBar = new JProgressBar(0, 100);
+    PrimeNumbersTask task = new PrimeNumbersTask(textArea, 100);
+    task.addPropertyChangeListener(new PropertyChangeListener() {
+      public void propertyChange(PropertyChangeEvent evt) {
+        if ("progress".equals(evt.getPropertyName())) {
+          progressBar.setValue((Integer) evt.getNewValue());
+        }
+      }
+    });
+    task.execute();
+    System.out.println(task.get()); // prints all prime numbers we have got
+  }
+}
+```
 A mérés elvégzése
 =================
 

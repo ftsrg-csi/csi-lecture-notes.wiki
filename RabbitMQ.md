@@ -104,4 +104,26 @@ Az elméleti felkészüléshez az [AMQP leírása](http://www.rabbitmq.com/tutor
 
 ## Iránymutató az ellenőrző kérdésekhez
 
-TODO A fentiek alapján
+* Mi egy üzenet alapú kommunikációs alrendszer célja?
+* Mik egy üzenet alapú kommunikációs alrendszer feladatai?
+* Miben különbözik az üzenet alapú kommunikáció egy közvetlen hívástól? Milyen következményekkel lehet számolni?
+* Jellemezd az alapfogalmakat (exchange, binding, queue, publisher, consumer, binding key, routing key) az alábbi kérdések megválaszolásával!
+ * Hol helyezkedik el az üzenet alapú kommunikációban?
+ * Milyen részfeladatot lát el?
+ * Milyen más fogalmakkal van kapcsolatban és miért?
+ * Hogyan működik?
+* Hogyan működnek és mire lehet használni a különböző exchange módokat (direct, fanout, topic, headers)?
+* Topic exchange esetén hányszor lesz kézbesítve az az üzenet, ami több mintára is illeszkedik?
+* Topic exchangeből hogyan lehet direct/fanout exchanget csinálni?
+* Hogy lehet direct exchangeből fanouthoz hasonlót csinálni? Mi lesz a különbség?
+* RabbitMQ esetén mi az alapértelmezett exchange típus és hogyan kapcsolódnak hozzá a csatornák?
+* RabbitMQ esetén mi az alapértelmezett csatorna kézbesítési mód, ha több fogyasztó is tartozik egy csatornához? Milyen problémát okozhat ez a mód? Hogyan lehet változtatni a módon?
+* RabbitMQ esetén lehet-e alapértelmezett beállításoknál a RabbitMQ-hoz bárhonnan csatlakozni?
+* Mi ellen véd az ACK üzenet?
+* Mikor történik az üzenetek újraküldés? Mi jelzi a feldolgozó meghibásodását?
+* Mi az auto ACK, mire használható és mire nem?
+* Milyen jelenség várható akkor, ha lemarad a manuális visszajelzés?
+* Mit állít vissza (mit biztosít) a queue durability és a message persistence?
+* Mikor és miért van szükség correlationId-ra? Milyen értékeket célszerű használni?
+* Milyen versenyhelyzet alakulhat ki, ami miatt az ismeretlen correlationID-val rendelkező üzeneteket célszerű eldobni?
+* Mi a Channel lényege? (Mivel takarékoskodik?)

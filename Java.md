@@ -186,7 +186,7 @@ A részletes, pontos referenciák használata szükséges a mérés sikeres telj
 
 * [Java Concurrency Tutorial](http://download.oracle.com/javase/tutorial/essential/concurrency/index.html)
 * [Exploring Java: Chapter 6, Thread](http://oreilly.com/catalog/expjava/excerpt/index.html)
-* [A Visual Guide to Swing Components (Java Look and Feel)](http://download.oracle.com/javase/tutorial/ui/features/components.html)
+* [A Visual Guide to Swing Components (Java Look and Feel)](http://da2i.univ-lille1.fr/doc/tutorial-java/ui/features/components.html)
 * [Using Swing Components Tutorial](http://download.oracle.com/javase/tutorial/uiswing/components/index.html)
 * [Java Concurrency in Swing Tutorial](http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html)
 * Javadocs:

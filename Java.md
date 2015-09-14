@@ -165,9 +165,12 @@ Mérési feladatok
 
 Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni.
 
-TODO: loggolni
-
 Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópont külön szálon fut, és a folyamat állapota legyen nyomonkövethető. Elfogadható megoldás egy közös vezérlő szál létrehozása, amelyen keresztül kommunikálnak a munkafolyamat elemei.
+
+A szálak implementálása során érdemes a folyamat lépéseinek dokumentálására log üzenetek formájában. Így könnyen felderíthetővé válik, mikor melyik szál melyik lépésben akad meg, illetve hol nem párhuzamosodik a feldolgozás. Mivel a későbbi laborok során ezeket a log üzeneteket feldolgozzuk, az alábbi formátum javasolt:
+```
+kind + ","  + name + "," + id + ","+ System.nanoTime()
+```
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 

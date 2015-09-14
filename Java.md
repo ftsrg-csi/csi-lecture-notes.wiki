@@ -171,6 +171,11 @@ A szálak implementálása során érdemes a folyamat lépéseinek dokumentálá
 ```
 kind + ","  + name + "," + id + ","+ System.nanoTime()
 ```
+Ahol
+* Kind: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
+* Name: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri.
+* Id: Annak a feladatnak az azonosítója, amin a szál dolgozik.
+* Használjunk Nanotime-ot, hogy ne legyen 0 hosszú lépésünk.
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 

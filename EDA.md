@@ -107,21 +107,26 @@ The tasks to be performed are the following:
 The R language is a popular framework, tailored to statistical analysis and visualization. With its more than 7000 packages, everything can be found from the basic data manipulation until complex machine learning functions.
 
 ### Basic Data Types
-Similarly to MATLAB, R can handle efficiently vectors, lists and matrices. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in tables.
+Similarly to MATLAB, R can handle vectors, lists and matrices efficiently. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in (actually Excel-like) tables.
 
-Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle the columns of data frames as separate objects, which can cause a much readable and maintainable code.
+Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much readable and maintainable code.
 
 E.g., the `ggplot2` code snippets above used the same concept: the first parameter of the `qplot` function is the name of the data frame and later only the column names are required:
 `qplot(data = benchmarking.results, x = intput.length, y = processing.time)` or
 `qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
-### Advanced plotting: the `ggplot2` package and the Grammar of graphics
-R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publishable charts. Packages lattice and ggplot2 create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarize the main concepts of the later one.
+### Advanced plotting: the `ggplot2` package and the _Grammar of graphics_
+R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
 
-The main concept of the ggplot2 charts is the layered visualization. That means that different layers are connected with a `+` sign, defining the underlying data, the exact binding to it (so called geom layers) and the parameters responsible for the appearance, such background color, fonts, etc.
+The main trick of `ggplot2` charts is the layered visualization. That means that different layers are connected with a `+` sign, defining 
+* the underlying data
+* the exact binding to it (so called geom layers) and
+* the parameters responsible for the appearance (such background color, fonts, etc.).
 
-Example: we would like to plot the relationship between the input size and the processing time of the item, separating the different tasks.
+This is the so called _Grammar of graphics_ concept in information visualization.
+
+Example: we would like to plot the relationship between the input size and processing time, separating the different tasks.
 
 First, we declare which data we would like to use. 
 ```{r}
@@ -130,9 +135,9 @@ base
 > Error: No layers in plot
 ```
 
-At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. Rule of thumb: everything inside the aes() function is data binding, everything else is a global setting.
+At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the `geom_point()` function. Rule of thumb: everything inside the `aes()` function is data binding, everything else is a global setting.
 
-_Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, linerange -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
+_Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, line range -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -141,7 +146,7 @@ base
 ```
 ![](eda/geom_point.png)
 
-If we would like to extend our plot with another geom layer, we just concatenate them with a + sign, e.g.:
+If we would like to extend our plot with another geom layer, we just concatenate them with a `+` sign, e.g.:
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -151,7 +156,7 @@ base
 ```
 ![](eda/geom_line.png)
 
-Inside the aes() function we can set up the color, size, etc. of the points and lines if it depends on the data itself, outside the function we declare global settings.
+Inside the `aes()` function we can set up the color, size, etc. of the points and lines if _it depends on the data itself_. Aesthetic features set up outside the function are valid for every represented data point.
 
 Compare the difference between
 
@@ -175,7 +180,7 @@ base
 ```
 ![](eda/geom_line_param2.png)
 
-With the facet_grid functions, we can separate the plots along the values of a column, like this:
+With the `facet_grid` functions, we can separate the plots along the values of a column, like this:
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -187,7 +192,7 @@ base
 ```
 ![](eda/facet.png)
 
-We use the scale_ functions to fine-tune everything inside the aes (including axes), e.g.
+We use the `scale_*` functions to fine-tune everything inside the `aes` (including axes), e.g.
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -201,7 +206,7 @@ base
 ```
 ![](eda/scale.png)
 
-We use the theme functions to fine-tune everything outside the aes scope, like background color, font size, etc.
+We use the `theme*` functions to fine-tune everything outside the `aes` scope, like background color, font size, etc.
 
 ```{r}
 base <- ggplot(benchmarking.results)

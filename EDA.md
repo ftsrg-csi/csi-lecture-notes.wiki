@@ -362,7 +362,7 @@ Acceptance rules of thumb: the linear model is considered good, if
 Both criteria can be extracted from the output of the `lm` function: residuals are stored in `fit$residuals`, R-square value is presented in the `summary` (call `summary(fit)`).
 
 ## Questions
-1. A linear relationship is suspected between q and w. Estimate the slope and the interception of the line and write R code for (a) store them into local variables a_est and b_est; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
+1. A linear relationship is suspected between q and w. Estimate the slope and the interception of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
 ![](eda/exercise1.png)
 2. We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
 ![](eda/exercise2.png)

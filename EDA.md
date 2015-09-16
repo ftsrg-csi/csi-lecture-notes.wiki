@@ -226,14 +226,14 @@ There are a couple of themes you can use.
 ![](eda/theme_classic.png) ![](eda/theme_economist.png) ![](eda/theme_minimal.png) ![](eda/theme_tufte.png)
 ![](eda/theme_wsj.png) ![](eda/theme_xkcd.png)
 
-For the full list of parameters, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
+For the full list of parameters, visit the _[ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
 ### Data Manipulation in R
-Data representation can be long or wide.
-* Long data frames have as less as possible columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
+Data representation can be _long_ or _wide_.
+* Long data frames have as less as possible number of columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
-Example: we have run three experiments on two different documents, each of them producing two processing time (e.g., one for vectorization and one for tokenization).
+Running example: we have run three experiments on two different documents, each of them producing two processing time (e.g., one for vectorization and one for tokenization).
 
 The results can stored both in long and wide way:
 
@@ -275,15 +275,14 @@ Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processin
 2                1.6                1.2
 ```
 
-The long format allows us to explore the processing time values together, the wide format is ideal if we would like to compute an aggregate value of every processing time (e.g., the median all of times). Somewhere in between, the processing.times.experiment is good for calculate e.g. the sum of the times or when we would like to analyze only one of the attributes.
+The long format allows exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculate e.g. the sum of the times or for analysis of only one attribute.
 
-There is only one conclusion of the example: there is no "ideal" data format, it should adopt to the characteristics of the task and the variables to be emphasized.
-Fortunately, there is a package called `reshape2` which allows these transformations between the long and wide formats with two functions: melt and dcast.
+As a conclusion: there is no "ideal" data format, it should adopt to the characteristics of the task and the variables to be emphasized.
+Fortunately, there is a package called `reshape2` which allows these transformations between the long and wide formats with two functions: `melt` and `dcast`.
 
-Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since usage of these functions could be very intensive,
-it can speed up the analysis and development process extremely.
+Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can speed up the analysis and development process extremely.
 
-Considering that the initial data was stored in a long format, a typical conversion looks like this:
+In our example, considering that the initial data was stored in a long format, a typical conversion looks like this:
 ```{r}
 processing.times.wide <-
 	dcast(processing.times.long, formula = Document.ID ~ Experiment + variable, 

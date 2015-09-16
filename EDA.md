@@ -42,11 +42,9 @@ One- and two-dimensional visualization techniques being used most frequently are
 * [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
 * Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and a numerical variable.
 
-In our case the variables to be analyzed are e.g. the task ID (defining whether it is a character or a word vectorization), the length of the text in characters and the processing time. (As you can see, this data is an artificial data set.)
-
+For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
 
 ```{r}
-
 library(ggplot2)
 
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
@@ -71,13 +69,12 @@ qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 ![](eda/1d_hist.png)
 
 ```{r}
-## 2D distributions
+## 2D distributions: 2 numeric
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
 
-#### 1 categorical, 1 numerical
+## 2D distributions: 1 categorical, 1 numerical
 qplot(data = benchmarking.results, x = task.id,
       y = processing.time, geom = "boxplot")
-
 ```
 
 ![](eda/2D_scatter.png)
@@ -86,21 +83,22 @@ qplot(data = benchmarking.results, x = task.id,
 
 ####Confirmatory data analysis (CDA)
 
-At the end of the EDA phase, we already have some ideas, so called hypotheses. E.g., the distribution family of the processing time is a two-modal Gaussian. However, to prove (or publish) these, the ad-hoc ideas are not enough, we need a _statistical representative_ result. This is the main task of the CDA.
+At the end of the EDA phase, we already have some ideas, so called hypotheses about basic phenomenon in the system. E.g., > the distribution family of the processing time is a two-modal Gaussian> . However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
 
-Primary tools of this phase are the statistical tests (z-test, chi-square test, etc.). The basic concepts of statistical testing are not covered on this laboratory.
+This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 
 ---
 ### Outline of the laboratory
-The tasks to be finished are the following:
+The tasks to be performed are the following:
 
-1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format.
-2. Data exploration -- determination of main individual variable characteristics, looking for performance bottlenecks
-3. Relationship exploration -- determination of theoretical relationships between the input size and the processing time, based on the implementation
-4. Relationship check -- via relationship analysis,  validate theoretical estimations
-5. Fit a linear model between two variables
-6. [] Fit an exponential model
-7. Document your results in the Rmd template.
+1. Data collection -- for each run, the most relevant features of the input data (#characters, domains and codomains of the distribution, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format;
+2. Data exploration -- determination of processing times, looking for performance bottlenecks
+3. Creation of relationship hypotheses -- determination of theoretical relationships between the input size and the processing time of functions (using big O notations), based on the implementation;
+4. Relationship exploration -- with visual analysis, validate theoretical estimations;
+5. Linear model fitting -- create a linear model for at least one variable pair and evaluate the output;
+6. *Exponential model fitting;
+7. Benchmark evaluation -- comparison the results of teams;
+7. Documentation -- document your results in the Rmd template.
 
 ---
 

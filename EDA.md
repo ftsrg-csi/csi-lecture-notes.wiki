@@ -258,10 +258,24 @@ Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processin
 
 The long format allows us to explore the processing time values together, the wide format is ideal if we would like to compute an aggregate value of every processing time (e.g., the median all of times). Somewhere in between, the processing.times.experiment is good for calculate e.g. the sum of the times or when we would like to analyze only one of the attributes.
 
-We can conclude at this point that there is no "ideal" data format here. There is a special package called reshape2 which allows these transformations between the different formats with two functions: melt and dcast.
+There is only one conclusion of the example: there is no "ideal" data format, it should adopt to the characteristics of the task and the variables to be emphasized.
+Fortunately, there is a package called `reshape2` which allows these transformations between the long and wide formats with two functions: melt and dcast.
 
-Their usage is quite obvious, please, check the parametrization with ?melt and ?dcast.
+Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since usage of these functions could be very intensive,
+it can speed up the analysis and development process extremely.
 
+Considering that the initial data was stored in a long format, a typical conversion looks like this:
+```{r}
+processing.times.wide <-
+	dcast(processing.times.long, formula = Document.ID ~ Experiment + variable, 
+                          value.var = "value")
+```
+
+The opposite direction is "melting" the wide(r) format into a long one:
+
+```{r}
+processing.times.long <- melt(processing.times.experiment, id.vars = c("Document.ID", "Experiment"))
+```
 
 ---
 ## Regression
@@ -294,8 +308,6 @@ Coefficients:
 
 ```
 
-![](eda/lin.regr.fitted.png)
-
 The linear model object returns with the a and b coefficients: the slope of the line (a in our formula) is 3.063, while the intercept (b in our formula) is 149.173.
 
 To plot the line with the points, we have to extract the parameters and add another layer to our plot:
@@ -309,8 +321,7 @@ example.data$fitted <- a  * example.data$x + b
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
   geom_line(data = example.data, aes(x = x, y = fitted), size = 1.2, col = "red")
 ```
-
-
+![](eda/lin.regr.fitted.png)
 
 ## Goodness of fitting
 Considering one-dimensional linear regression, we look for the best (a, b) parametrization assuming a linear relationship between x and y: y = ax + b. After we get the parameters, 

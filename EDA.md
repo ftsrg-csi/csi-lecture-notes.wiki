@@ -2,17 +2,17 @@
 
 Author: Ágnes Salánki
 
-#### How to read?
+## How to read?
 This short note summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and some comments about linear regression.
 
 The note may contain definitions and concepts (mostly related to previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
 
-The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
+The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
 
-##### Running example
+## Running example
 A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the similarity metric (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
 
-```{r}
+```r
 set.seed(25)
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
                                                rep("VectorizationChars", times = 100)),
@@ -44,7 +44,7 @@ The most frequently used one- and two-dimensional visualization techniques are:
 
 For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of the R software package `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
 
-```{r}
+```r
 library(ggplot2)
 
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
@@ -56,19 +56,19 @@ qplot(data = benchmarking.results, task.id, geom = "bar")
 ```
 ![](eda/1d_barchart.png)
 
-```{r}
+```r
 qplot(data = benchmarking.results, x = "length",
       y = intput.length, geom = "boxplot")
 ```
 ![](eda/1d_boxplot.png)
 
 
-```{r}
+```r
 qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 ```
 ![](eda/1d_hist.png)
 
-```{r}
+```r
 ## 2D distributions: 2 numeric
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
 
@@ -131,7 +131,7 @@ This is the so called _Grammar of graphics_ concept in information visualization
 Example: we would like to plot the relationship between the input size and processing time, separating the different tasks.
 
 First, we declare which data we would like to use. 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base
 > Error: No layers in plot
@@ -141,7 +141,7 @@ At this point, we cannot plot anything, since no layers are defined. To create a
 
 _Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, line range -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base
@@ -150,7 +150,7 @@ base
 
 If we would like to extend our plot with another geom layer, we just concatenate them with a `+` sign, e.g.:
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time))
@@ -162,7 +162,7 @@ Inside the `aes()` function we can set up the color, size, etc. of the points an
 
 Compare the difference between
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time,
@@ -173,7 +173,7 @@ base
 
 and 
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time,
@@ -184,7 +184,7 @@ base
 
 With the `facet_grid` functions, we can separate the plots along the values of a column, like this:
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time,
@@ -196,7 +196,7 @@ base
 
 We use the `scale_*` functions to fine-tune everything inside the `aes` (including axes), e.g.
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time,
@@ -210,7 +210,7 @@ base
 
 We use the `theme*` functions to fine-tune everything outside the `aes` scope, like background color, font size, etc.
 
-```{r}
+```r
 base <- ggplot(benchmarking.results)
 base <- base + geom_point(aes(x = intput.length, y = processing.time))
 base <- base +  geom_line(aes(x = intput.length, y = processing.time,
@@ -239,7 +239,7 @@ Running example: we have run three experiments on two different documents, each 
 
 The results can stored both in long and wide way:
 
-```{r}
+```r
 >processing.times.experiments
   Document.ID Experiment Processing.Time1 Processing.Time2
 1           A          1              0.5              0.6
@@ -250,7 +250,7 @@ The results can stored both in long and wide way:
 6           B          3              1.6              1.2
 ```
 
-```{r}
+```r
 >processing.times.long
    Document.ID Experiment         variable value
 1            A          1 Processing.Time1   0.5
@@ -267,7 +267,7 @@ The results can stored both in long and wide way:
 12           B          3 Processing.Time2   1.2
 ```
 
-```{r}
+```r
 >processing.times.wide
 Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processing.Time2
 1           A                0.5                0.6                0.6                0.5
@@ -285,7 +285,7 @@ Fortunately, there is a package called `reshape2` which allows these transformat
 Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can speed up the analysis and development process extremely.
 
 In our example, considering that the initial data was stored in a long format, a typical conversion looks like this:
-```{r}
+```r
 processing.times.wide <-
 	dcast(processing.times.long, formula = Document.ID ~ Experiment + variable, 
                           value.var = "value")
@@ -293,7 +293,7 @@ processing.times.wide <-
 
 The opposite direction is "melting" the wide(r) format into a long one:
 
-```{r}
+```r
 processing.times.long <- melt(processing.times.experiment, id.vars = c("Document.ID", "Experiment"))
 ```
 
@@ -310,7 +310,7 @@ Then, what does regression do? It computes:
 
 Example: there are only two variables, `X` and `Y`, inspecting their scatterplot we see the following:
 
-```{r}
+```r
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
 ```
 ![](eda/lin-regr.png)
@@ -319,7 +319,7 @@ We suspect that there is a linear relationship between them. Considering an y = 
 
 With the `lm` (_linear model_) function we can calculate the _most fitting_ line (exact definition below).
 
-```{r}
+```r
 > fit <- lm(formula = y ~ x, data = example.data)
 > fit
 
@@ -335,7 +335,7 @@ The linear model object returns with the `a` and `b` coefficients: the slope of 
 
 To plot the line with the points, we have to extract the parameters and add another layer to our plot:
 
-```{r}
+```r
 a <- fit$coefficients[[2]]
 b <- fit$coefficients[[1]]
 
@@ -367,7 +367,8 @@ Both criteria can be extracted from the output of the `lm` function: residuals a
 * We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
 ![](eda/exercise2.png)
 * We had three two-dimensional data sets, all of them with variables `x` and `y`. We have run a linear model fitting for all of them, these are the inputs:
-```{r}
+
+```r
 summary(fit.A)
 Call:
 lm(formula = y ~ x, data = example.data)
@@ -388,7 +389,7 @@ Multiple R-squared:  0.2055,	Adjusted R-squared:  0.1974
 F-statistic:  25.6 on 1 and 99 DF,  p-value: 1.937e-06
 ```
 
-```{r}
+```r
 > summary(fit.B)
 
 Call:
@@ -411,7 +412,7 @@ F-statistic: 65.92 on 1 and 98 DF,  p-value: 1.411e-12
 ```
 
 
-```{r}
+```r
 > summary(fit.C)
 
 Call:
@@ -440,7 +441,7 @@ Finally we found a scatterplot about the data sets, and we would like to match t
 ![](eda/exercise3-3.png)
 
 * The data frame `cpu.data` consists of three measurements regarding CPU utilization of three hosts in a wide format:
-```{r}
+```r
 > cpu.data
   Timestamp Host CPU.idle CPU.used
 1         1    A       80       20
@@ -450,7 +451,7 @@ Finally we found a scatterplot about the data sets, and we would like to match t
 How does it look in long format? Write an R code snippet for the transformation.
 
 * The data frame `runtimes` contains runtime information for three problem types with two phases in a long format, some of the experiments were run more than once:
-```{r}
+```r
 > runtimes
   Problem.Type Phase Runtime
 1            A  Read       1

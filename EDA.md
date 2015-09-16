@@ -313,7 +313,7 @@ Example: there are only two variables, `X` and `Y`, inspecting their scatterplot
 ```{r}
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
 ```
-![](eda/lin.regr..png)
+![](eda/lin-regr.png)
 
 We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can visually estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3 ((450 - 150) / 100).
 
@@ -344,7 +344,7 @@ example.data$fitted <- a  * example.data$x + b
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
   geom_line(data = example.data, aes(x = x, y = fitted), size = 1.2, col = "red")
 ```
-![](eda/lin.regr.fitted.png)
+![](eda/lin-regr-fitted.png)
 
 ### Details
 The example above is simple enough to give an idea what we can expect while using the `lm` function. Below, there is a brief summary about the basic definitions of linear regression. 
@@ -435,9 +435,9 @@ F-statistic: 930.5 on 1 and 98 DF,  p-value: < 2.2e-16
 
 Finally we found a scatterplot about the data sets, and we would like to match them with the outputs above.
 
-![](eda/exercise3.1.png)
-![](eda/exercise3.2.png)
-![](eda/exercise3.3.png)
+![](eda/exercise3-1.png)
+![](eda/exercise3-2.png)
+![](eda/exercise3-3.png)
 
 * The data frame `cpu.data` consists of three measurements regarding CPU utilization of three hosts in a wide format:
 ```{r}

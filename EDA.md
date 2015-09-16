@@ -1,4 +1,4 @@
-**Data Analysis Techniques for Benchmark Evaluation**
+# Data Analysis Techniques for Benchmark Evaluation
 
 Author: Ágnes Salánki
 

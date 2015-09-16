@@ -73,7 +73,7 @@ $if(graphics)$
 \else\Gin@nat@width\fi}
 \makeatother
 \let\Oldincludegraphics\includegraphics
-%\renewcommand{\includegraphics}[1]{\Oldincludegraphics[scale=1.0]{#1}}
+%\renewcommand{\includegraphics}[1]{\Oldincludegraphics[scale=0.8]{#1}}
 \renewcommand{\includegraphics}[1]{
 \begin{adjustbox}{max size={\textwidth}{\textheight}}
     \Oldincludegraphics[scale=0.6]{#1}%

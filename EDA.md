@@ -433,6 +433,12 @@ Multiple R-squared:  0.9047,	Adjusted R-squared:  0.9037
 F-statistic: 930.5 on 1 and 98 DF,  p-value: < 2.2e-16
 ```
 
+Finally we found a scatterplot about the data sets, and we would like to match them with the outputs above.
+
+![](eda/exercise3.1png)
+![](eda/exercise3.2png)
+![](eda/exercise3.3png)
+
 4. egy dcast transzformáció
 5. egy melt transzformáció
 6. egy táblázat leírása, ehhez kell vizualizációs javaslatokat tenni (mi numerikus, mi kategorikus)

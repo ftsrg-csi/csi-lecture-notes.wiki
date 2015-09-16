@@ -221,6 +221,11 @@ base
 ```
 ![](eda/theme.png)
 
+There are a couple of themes you can use.
+
+![](eda/theme_classic.png) ![](eda/theme_economist.png) ![](eda/theme_minimal.png) ![](eda/theme_tufte.png)
+![](eda/theme_wsj.png) ![](eda/theme_xkcd.png)
+
 For the full list of parameters, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
 ### Data Manipulation in R

@@ -16,20 +16,20 @@ Have fun! :)
 ## Data Analysis Basics
 The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).
 
-In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (regarding both the data structures and the algorithms).
+In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (both data structures and algorithms).
 
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
 ####Exploratory data analysis (EDA)
-This phase collects the activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and the basic relationships between them. Since one- and two-dimensional visualization techniques are excellent tools for extracting this information, the exploratory phase means plotting of and inspection into many plots in practice.
+This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e. intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practive means plotting of and inspection into many plots.
 
-Most frequently used one- and two-dimensional visualization techniques are:
+One- and two-dimensional visualization techniques being used most frequently are:
 
 * [Histograms](https://en.wikipedia.org/wiki/Histogram) and [boxplots](https://en.wikipedia.org/wiki/Box_plot) for one-dimensional [numerical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Barcharts](https://en.wikipedia.org/wiki/Bar_chart) for one-dimensional [categorical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Scatterplots](https://en.wikipedia.org/wiki/Scatter_plot) for visualization of two numerical variables;
 * [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
-* Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and numerical variables.
+* Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and a numerical variable.
 
 In our case the variables to be analyzed are e.g. the task ID (defining whether it is a character or a word vectorization), the length of the text in characters and the processing time. (As you can see, this data is an artificial data set.)
 

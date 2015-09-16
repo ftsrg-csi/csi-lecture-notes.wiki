@@ -1,13 +1,24 @@
-**Kísérlettervezési alapok és mérési eredmények kiértékelése**
+**Data Analysis Techniques for Benchmark Evaluation**
 
-Készítette: Salánki Ágnes
+Author: Ágnes Salánki
 
 #### How to read?
 This short note summarizes the basics of a typical data analysis workflow, a very high-level overview of the R language and some comments about linear regression.
 
-The note may contain definitions, concepts (mostly related previous probabilistic theory studies) you are not familiar with, however, their solid knowledge is a requirement for pass. Thus, you can find links to wikipedia articles or other sources in the text, by these at least a superficial check is highly recommended.
+The note may contain definitions, concepts (mostly related previous probabilistic theory studies) you are not familiar with, however, their solid knowledge _is a requirement for pass_. You can find links to wikipedia articles or other sources in the text by these concepts, their at least superficial check is highly recommended.
 
-The primary language of this laboratory is R. Since there are enough analysis exercises for the available time, a basic understanding of R syntax is required. Millions of good R getting started tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours), 1-2-3 and 5 will cover the material of the test. It is an interactive framework for learning R, thus, no prior installation of R is required.
+The primary language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, a basic understanding of R syntax is required. Millions of good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
+
+##### Running example
+There is a three-dimensional data set appearing frequently  in the code snippets below simulating the results of a performance test. The variables to be analyzed are thy type of the function (defining whether it is a character or a word vectorization), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
+
+```{r}
+set.seed(25)
+benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
+                                               rep("VectorizationChars", times = 100)),
+                                   intput.length = rpois(n = 200, lambda = 100),
+                                   processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
+```
 
 Have fun! :)
 
@@ -16,26 +27,24 @@ Have fun! :)
 ## Data Analysis Basics
 The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).
 
-In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (regarding both the data structures and the algorithms).
+In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (both data structures and algorithms).
 
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
 ####Exploratory data analysis (EDA)
-This phase collects the activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and the basic relationships between them. Since one- and two-dimensional visualization techniques are excellent tools for extracting this information, the exploratory phase means plotting of and inspection into many plots in practice.
+This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e. intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practive means plotting of and inspection into many plots.
 
-Most frequently used one- and two-dimensional visualization techniques are:
+One- and two-dimensional visualization techniques being used most frequently are:
 
 * [Histograms](https://en.wikipedia.org/wiki/Histogram) and [boxplots](https://en.wikipedia.org/wiki/Box_plot) for one-dimensional [numerical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Barcharts](https://en.wikipedia.org/wiki/Bar_chart) for one-dimensional [categorical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Scatterplots](https://en.wikipedia.org/wiki/Scatter_plot) for visualization of two numerical variables;
 * [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
-* Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and numerical variables.
+* Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and a numerical variable.
 
-In our case the variables to be analyzed are e.g. the task ID (defining whether it is a character or a word vectorization), the length of the text in characters and the processing time. (As you can see, this data is an artificial data set.)
-
+For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
 
 ```{r}
-
 library(ggplot2)
 
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
@@ -60,13 +69,12 @@ qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 ![](eda/1d_hist.png)
 
 ```{r}
-## 2D distributions
+## 2D distributions: 2 numeric
 qplot(data = benchmarking.results, x = intput.length, y = processing.time)
 
-#### 1 categorical, 1 numerical
+## 2D distributions: 1 categorical, 1 numerical
 qplot(data = benchmarking.results, x = task.id,
       y = processing.time, geom = "boxplot")
-
 ```
 
 ![](eda/2D_scatter.png)
@@ -75,21 +83,22 @@ qplot(data = benchmarking.results, x = task.id,
 
 ####Confirmatory data analysis (CDA)
 
-At the end of the EDA phase, we already have some ideas, so called hypotheses. E.g., the distribution family of the processing time is a two-modal Gaussian. However, to prove (or publish) these, the ad-hoc ideas are not enough, we need a _statistical representative_ result. This is the main task of the CDA.
+At the end of the EDA phase, we already have some ideas, so called hypotheses about basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
 
-Primary tools of this phase are the statistical tests (z-test, chi-square test, etc.). The basic concepts of statistical testing are not covered on this laboratory.
+This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 
 ---
 ### Outline of the laboratory
-The tasks to be finished are the following:
+The tasks to be performed are the following:
 
-1. Data collection -- for each run, the most relevant features of the input data (#characters, length of the text, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format.
-2. Data exploration -- determination of main individual variable characteristics, looking for performance bottlenecks
-3. Relationship exploration -- determination of theoretical relationships between the input size and the processing time, based on the implementation
-4. Relationship check -- via relationship analysis,  validate theoretical estimations
-5. Fit a linear model between two variables
-6. [] Fit an exponential model
-7. Document your results in the Rmd template.
+1. Data collection -- for each run, the most relevant features of the input data (#characters, domains and codomains of the distribution, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format;
+2. Data exploration -- determination of processing times, looking for performance bottlenecks
+3. Creation of relationship hypotheses -- determination of theoretical relationships between the input size and the processing time of functions (using big O notations), based on the implementation;
+4. Relationship exploration -- with visual analysis, validate theoretical estimations;
+5. Linear model fitting -- create a linear model for at least one variable pair and evaluate the output;
+6. *Exponential model fitting;
+7. Benchmark evaluation -- comparison the results of teams;
+7. Documentation -- document your results in the Rmd template.
 
 ---
 
@@ -98,21 +107,26 @@ The tasks to be finished are the following:
 The R language is a popular framework, tailored to statistical analysis and visualization. With its more than 7000 packages, everything can be found from the basic data manipulation until complex machine learning functions.
 
 ### Basic Data Types
-Similarly to MATLAB, R can handle efficiently vectors, lists and matrices. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in tables.
+Similarly to MATLAB, R can handle vectors, lists and matrices efficiently. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in (actually Excel-like) tables.
 
-Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle the columns of data frames as separate objects, which can cause a much readable and maintainable code.
+Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much readable and maintainable code.
 
 E.g., the `ggplot2` code snippets above used the same concept: the first parameter of the `qplot` function is the name of the data frame and later only the column names are required:
 `qplot(data = benchmarking.results, x = intput.length, y = processing.time)` or
 `qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
-### Advanced plotting: the `ggplot2` package and the Grammar of graphics
-R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publishable charts. Packages lattice and ggplot2 create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarize the main concepts of the later one.
+### Advanced plotting: the `ggplot2` package and the _Grammar of graphics_
+R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
 
-The main concept of the ggplot2 charts is the layered visualization. That means that different layers are connected with a `+` sign, defining the underlying data, the exact binding to it (so called geom layers) and the parameters responsible for the appearance, such background color, fonts, etc.
+The main trick of `ggplot2` charts is the layered visualization. That means that different layers are connected with a `+` sign, defining 
+* the underlying data
+* the exact binding to it (so called geom layers) and
+* the parameters responsible for the appearance (such background color, fonts, etc.).
 
-Example: we would like to plot the relationship between the input size and the processing time of the item, separating the different tasks.
+This is the so called _Grammar of graphics_ concept in information visualization.
+
+Example: we would like to plot the relationship between the input size and processing time, separating the different tasks.
 
 First, we declare which data we would like to use. 
 ```{r}
@@ -121,9 +135,9 @@ base
 > Error: No layers in plot
 ```
 
-At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the geom_point() function. Rule of thumb: everything inside the aes() function is data binding, everything else is a global setting.
+At this point, we cannot plot anything, since no layers are defined. To create a simple scatterplot, we add a point layer with the `geom_point()` function. Rule of thumb: everything inside the `aes()` function is data binding, everything else is a global setting.
 
-_Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, linerange -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
+_Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, line range -- are available, for the full list, visit the [ggplot2 documentation](http://docs.ggplot2.org/current/)_.
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -132,7 +146,7 @@ base
 ```
 ![](eda/geom_point.png)
 
-If we would like to extend our plot with another geom layer, we just concatenate them with a + sign, e.g.:
+If we would like to extend our plot with another geom layer, we just concatenate them with a `+` sign, e.g.:
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -142,7 +156,7 @@ base
 ```
 ![](eda/geom_line.png)
 
-Inside the aes() function we can set up the color, size, etc. of the points and lines if it depends on the data itself, outside the function we declare global settings.
+Inside the `aes()` function we can set up the color, size, etc. of the points and lines if _it depends on the data itself_. Aesthetic features set up outside the function are valid for every represented data point.
 
 Compare the difference between
 
@@ -166,7 +180,7 @@ base
 ```
 ![](eda/geom_line_param2.png)
 
-With the facet_grid functions, we can separate the plots along the values of a column, like this:
+With the `facet_grid` functions, we can separate the plots along the values of a column, like this:
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -178,7 +192,7 @@ base
 ```
 ![](eda/facet.png)
 
-We use the scale_ functions to fine-tune everything inside the aes (including axes), e.g.
+We use the `scale_*` functions to fine-tune everything inside the `aes` (including axes), e.g.
 
 ```{r}
 base <- ggplot(benchmarking.results)
@@ -192,7 +206,7 @@ base
 ```
 ![](eda/scale.png)
 
-We use the theme functions to fine-tune everything outside the aes scope, like background color, font size, etc.
+We use the `theme*` functions to fine-tune everything outside the `aes` scope, like background color, font size, etc.
 
 ```{r}
 base <- ggplot(benchmarking.results)

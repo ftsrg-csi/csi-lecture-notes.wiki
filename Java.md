@@ -1,7 +1,7 @@
 * **Tájékoztató mérés: szeptember 7.**
 * **Java mérés: szeptember 14.**
 
-**Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, András Szabolcs Nagy
+**Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, Nagy András Szabolcs, Semeráth Oszkár
 
 ### Többszálú alkalmazások fejlesztése Java nyelven
 
@@ -13,9 +13,31 @@ Az egyes processzek alapvetően önállóak, memóriaterületük és állapotuk 
 
 ### Szálak Java környezetben
 
-Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy Runnable interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
+Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy `Runnable` interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
 
 A következő kódrészlet egy egyszerű szál futtatását mutatja be. A `PrimeRun` osztály prímszámok számítására használható, míg a `PrimeTest` osztály futtatja a szálat a megadott 143-as paraméterrel.
+
+```java
+public class PrimeRun implements Runnable {
+  long minPrime;
+  long[] foundPrimes;
+  PrimeRun(long minPrime) {
+    this.minPrime = minPrime;
+  }
+  @Override
+  public void run() {
+    // compute primes larger than minPrime
+    // TODO insert code here foundPrimes=...
+  }
+}
+
+public class PrimeTest {
+  public static void main() {
+    Thread thread = new Thread(new PrimeRun(143));
+    thread.start();
+  }
+}
+```
 
 #### Adatcsere szálak között
 
@@ -29,9 +51,32 @@ A teljesítményen sokat javít a *szinkronizált utasítások* (synchronized st
 
 A következő kódrészlet egy egyszerű példát mutat arra, hogy mikor lehet hasznos több kisebb zárat használni: mivel az egyes változókhoz tartozó inkrementáló utasításnak semmi köze a másik változóhoz, ezért értelmes függetlenül zárolni őket.
 
+```java
+public class MsLunch {
+  private long c1 = 0;
+  private long c2 = 0;
+  private Object lock1 = new Object();
+  private Object lock2 = new Object();
+  public void inc1() {
+    synchronized (lock1) {
+      c1++;
+    }
+  }
+  public void inc2() {
+    synchronized (lock2) {
+      c2++;
+    }
+  }
+}
+```
 További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok elemi írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát, ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak.
 
-#### Párhuzamos kollekciók
+#### Párhuzamos kollekciók és konkurens tervezési minták
+
+Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amibe egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
+
+A `Future<V>` osztály segítségével időben szétválasztható egy érték kiszámítása és felhasználása úgy, hogy ezeket akár külön szálakból is elvégezhessük. Meghívva a `get()` metódust megkapjuk a kiszámított értéket, de addig blokkolja a hívó szálat amíg a számítást végző szál be nem fejezte munkáját.
+A `CompletableFuture<V>` osztályban a számító szál befejezésére a `complete(V value)` függvény szolgál, azaz a `get` függvény hívása addig vár, amíg a másik szál nem tölti ki a kívánt értéket. Ha egy szálon kívánunk `Future` osztályt használni, arra a `completedFuture(V value)` statikus függvény a legegyszerűbb megoldás, amivel azonnal kitölthetjük az értéket.
 
 A Java Collections API legnagyobb része egyszálú működésre lett kitalálva. Ha több szál között kell megosztani egy kollekciót, akkor vagy gondoskodni kell a megfelelő szinkronizációról, vagy olyan osztályokat kell választani, amit eleve párhuzamos elérésre terveztek. Ilyen kollekciók a `BlockingQueue` vagy a `ConcurrentMap` interfészek megvalósításai.
 
@@ -72,17 +117,67 @@ A `SwingWorker` működése kapcsán három szál jut szóhoz:
 
 A következő példa megmutatja, hogyan lehet a `SwingWorker` osztályt felhasználni. A `PrimeNumbersTask` egy olyan szálat hoz létre, amely prímszámok listáját adja vissza, méghozzá annyit belőlük, amennyit a konstruktor paramétereként megkap. Mivel a rendszer meghívja a `publish()` metódust minden egyes kiszámolt számmal, így a process metódusban a számolás során folyamatosan frissül a szövegmező tartalma a kiszámolt értékekkel.
 
+```java
+class PrimeNumbersTask extends SwingWorker<List<Integer>, Integer> {
+  int numbersToFind;
+  PrimeNumbersTask(JTextArea textArea, int numbersToFind) {
+    // initialize
+    this.numbersToFind = numbersToFind;
+  }
+  @Override
+  public List<Integer> doInBackground() {
+    List<Integer> numbers = new ArrayList<>();
+    while (!enough && !isCancelled()) {
+      number = nextPrimeNumber();
+      numbers.add(number);
+      publish(number);
+      setProgress(100 * numbers.size() / numbersToFind);
+    }
+    return numbers;
+  }
+  @Override
+  protected void process(List<Integer> chunks) {
+    for (int number : chunks) {
+      textArea.append(number + "\n");
+    }
+   }
+  }
+  public void runTask() throws InterruptedException, ExecutionException {
+    final JProgressBar progressBar = new JProgressBar(0, 100);
+    PrimeNumbersTask task = new PrimeNumbersTask(textArea, 100);
+    task.addPropertyChangeListener(new PropertyChangeListener() {
+      public void propertyChange(PropertyChangeEvent evt) {
+        if ("progress".equals(evt.getPropertyName())) {
+          progressBar.setValue((Integer) evt.getNewValue());
+        }
+      }
+    });
+    task.execute();
+    System.out.println(task.get()); // prints all prime numbers we have got
+  }
+}
+```
 A mérés elvégzése
 =================
 
 Mérési feladatok
 ----------------
 
-Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni.
+Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton végezhetünk apró módosításokat, például összevonhatunk két lépést.)
 
-Ha az üzleti logika osztályai megvannak, akkor el lehet készíteni minden egyes munkafolyamat csomóponthoz egy ablakot, ami jelzi, hogy a folyamat milyen állapotban van, lehetőséget adva a hibadetektálásra. Minden ablakon legyen egy gomb is, amivel vezérelni lehet a futtatást (pl. következő lépésre ugrás). A későbbi mérések szempontjából lényeges, hogy minden csomópontnak külön ablaka legyen!
+![Shingling data flow](running-example/shingling_data_flow.png)
 
 Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópont külön szálon fut, és a folyamat állapota legyen nyomonkövethető. Elfogadható megoldás egy közös vezérlő szál létrehozása, amelyen keresztül kommunikálnak a munkafolyamat elemei.
+
+A szálak implementálása során érdemes a folyamat lépéseinek dokumentálására log üzenetek formájában. Így könnyen felderíthetővé válik, mikor melyik szál melyik lépésben akad meg, illetve hol nem párhuzamosodik a feldolgozás. Mivel a későbbi laborok során ezeket a log üzeneteket feldolgozzuk, az alábbi formátum javasolt:
+```
+kind + ","  + name + "," + id + ","+ System.nanoTime()
+```
+Ahol
+* Kind: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
+* Name: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri.
+* Id: Annak a feladatnak az azonosítója, amin a szál dolgozik.
+* Használjunk Nanotime-ot, hogy ne legyen 0 hosszú lépésünk.
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 
@@ -101,7 +196,7 @@ A részletes, pontos referenciák használata szükséges a mérés sikeres telj
 
 * [Java Concurrency Tutorial](http://download.oracle.com/javase/tutorial/essential/concurrency/index.html)
 * [Exploring Java: Chapter 6, Thread](http://oreilly.com/catalog/expjava/excerpt/index.html)
-* [A Visual Guide to Swing Components (Java Look and Feel)](http://download.oracle.com/javase/tutorial/ui/features/components.html)
+* [A Visual Guide to Swing Components (Java Look and Feel)](http://da2i.univ-lille1.fr/doc/tutorial-java/ui/features/components.html)
 * [Using Swing Components Tutorial](http://download.oracle.com/javase/tutorial/uiswing/components/index.html)
 * [Java Concurrency in Swing Tutorial](http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html)
 * Javadocs:

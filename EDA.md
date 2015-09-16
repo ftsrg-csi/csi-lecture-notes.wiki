@@ -83,7 +83,7 @@ qplot(data = benchmarking.results, x = task.id,
 
 ####Confirmatory data analysis (CDA)
 
-At the end of the EDA phase, we already have some ideas, so called hypotheses about basic phenomenon in the system. E.g., > the distribution family of the processing time is a two-modal Gaussian> . However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
+At the end of the EDA phase, we already have some ideas, so called hypotheses about basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
 
 This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 

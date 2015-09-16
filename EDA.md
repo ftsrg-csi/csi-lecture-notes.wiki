@@ -349,10 +349,10 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
 ### Details
 The example above is simple enough to give an idea what we can expect while using the `lm` function. Below, there is a brief summary about the basic definitions of linear regression. 
 
-Assuming linear relationship between two numeric variables X and Y, we are searching for the best (a, b) parametrization of the line Y = aX + b. X and Y are variables with (x_i, y_i) data points in pairs. After we computed the a and b coefficients, we can calculate a target f(x_i) value for each x_i data point.
+Assuming linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed the `a` and `b` coefficients, we can calculate a target `f(x_i)` value for each `x_i` data point.
 
-* **Residual** -- the difference between estimated f(x) and actual y value for a single x_i data point.
-* **LSE** -- Least Square Error is computed as the sum of residual squares: LSE = sum(y - f(x))^2)
+* **Residual** -- the difference between estimated `f(x)` and actual `y` value for a single `x_i` data point.
+* **LSE** -- Least Square Error is computed as the sum of residual squares: `LSE = sum(y - f(x))^2)`
 * **R-square values** -- it is a good indicator how strong the established relationship is: it determines _how the variance of the target variable can be explained by variance of input variables_. In case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
 
 Acceptance rules of thumb: the linear model is considered good, if

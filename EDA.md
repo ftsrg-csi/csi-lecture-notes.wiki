@@ -3,14 +3,14 @@
 Author: Ágnes Salánki
 
 #### How to read?
-This short note summarizes the basics of a typical data analysis workflow, a very high-level overview of the R language and some comments about linear regression.
+This short note summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and some comments about linear regression.
 
-The note may contain definitions, concepts (mostly related previous probabilistic theory studies) you are not familiar with, however, their solid knowledge _is a requirement for pass_. You can find links to wikipedia articles or other sources in the text by these concepts, their at least superficial check is highly recommended.
+The note may contain definitions, concepts (mostly related previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
 
-The primary language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, a basic understanding of R syntax is required. Millions of good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
+The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
 
 ##### Running example
-There is a three-dimensional data set appearing frequently  in the code snippets below simulating the results of a performance test. The variables to be analyzed are thy type of the function (defining whether it is a character or a word vectorization), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
+A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the similarity metric (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
 
 ```{r}
 set.seed(25)
@@ -32,9 +32,9 @@ In our case, the observed system is the implemented workflow, our goal is to ana
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
 ####Exploratory data analysis (EDA)
-This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e. intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practive means plotting of and inspection into many plots.
+This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e. intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practice means the plotting of, and inspection into, many graphical plots.
 
-One- and two-dimensional visualization techniques being used most frequently are:
+The most frequently used one- and two-dimensional visualization techniques are:
 
 * [Histograms](https://en.wikipedia.org/wiki/Histogram) and [boxplots](https://en.wikipedia.org/wiki/Box_plot) for one-dimensional [numerical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
 * [Barcharts](https://en.wikipedia.org/wiki/Bar_chart) for one-dimensional [categorical](http://www-ist.massey.ac.nz/dstirlin/CAST/CAST/Hstructures/structures_c2.html) variables;
@@ -42,7 +42,7 @@ One- and two-dimensional visualization techniques being used most frequently are
 * [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
 * Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and a numerical variable.
 
-For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
+For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of the R software package `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
 
 ```{r}
 library(ggplot2)
@@ -109,7 +109,9 @@ The R language is a popular framework, tailored to statistical analysis and visu
 ### Basic Data Types
 Similarly to MATLAB, R can handle vectors, lists and matrices efficiently. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in (actually Excel-like) tables.
 
-Data frames are tables, where each column represents a vector of values with the same type. Moreover, they can be referred by name  using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much readable and maintainable code.
+Data frames are tables, where each column represents a vector of values of a single type, and all column vectors have the same length. For example, data frames are suitable for representing measurement results, with columns representing dimensions (statistical variables) and each row of the data frame corresponding to a data point.
+
+In R, data frame columns can be referred by name using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much readable and maintainable code.
 
 E.g., the `ggplot2` code snippets above used the same concept: the first parameter of the `qplot` function is the name of the data frame and later only the column names are required:
 `qplot(data = benchmarking.results, x = intput.length, y = processing.time)` or
@@ -117,7 +119,7 @@ E.g., the `ggplot2` code snippets above used the same concept: the first paramet
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
 ### Advanced plotting: the `ggplot2` package
-R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
+R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploring the data set. However, there are packages for much more sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
 
 The main trick of `ggplot2` charts is the layered visualization. That means that different layers are connected with a `+` sign, defining 
 * the underlying data
@@ -230,7 +232,7 @@ For the full list of parameters, visit the _[ggplot2 documentation](http://docs.
 
 ### Data Manipulation in R
 Data representation can be _long_ or _wide_.
-* Long data frames have as less as possible number of columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
+* Long data frames have as few as possible number of columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
 Running example: we have run three experiments on two different documents, each of them producing two processing time (e.g., one for vectorization and one for tokenization).
@@ -297,7 +299,7 @@ processing.times.long <- melt(processing.times.experiment, id.vars = c("Document
 
 ---
 ## Regression
-Regression is one of the most frequently used machine learning method searching for a function relationship between _input variables_ and a single numeric _target variable_ we want to predict. The main task of regression is to predict the parameters of a function assuming that the function family (linear, exponential, etc.) has been already chosen.
+Regression is one of the most frequently used machine learning methods; the goal is to find a function that estimates a single numeric _target variable_ we want to predict, based on given _input variables_, so that the estimate is as good as possible. The main task of regression is to predict the parameters of a function assuming that the function family (linear, exponential, etc.) has been already chosen.
 
 Note: choosing a function family is not in the scope of regression, it has to be performed in another way. In this example it is going to be a human task and detection will be made by visualization.
 
@@ -313,7 +315,7 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
 ```
 ![](eda/lin.regr..png)
 
-We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3 ((450 - 150) / 100).
+We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can visually estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3 ((450 - 150) / 100).
 
 With the `lm` (_linear model_) function we can calculate the _most fitting_ line (exact definition below).
 
@@ -351,7 +353,7 @@ Assuming linear relationship between two numeric variables X and Y, we are searc
 
 * **Residual** -- the difference between estimated f(x) and actual y value for a single x_i data point.
 * **LSE** -- Least Square Error is computed as the sum of residual squares: LSE = sum(y - f(x))^2)
-* **R-square values** -- it is a good indicator how strong our relationship is, it determines _how the variance of the target variable can be explained by variance of input variables_. In linear regression, it is simply the correlation between Y and the vector containing the predicted values.
+* **R-square values** -- it is a good indicator how strong the established relationship is: it determines _how the variance of the target variable can be explained by variance of input variables_. In case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
 
 Acceptance rules of thumb: the linear model is considered good, if
 * the R-square value is high enough and

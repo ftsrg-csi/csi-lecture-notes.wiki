@@ -362,11 +362,11 @@ Acceptance rules of thumb: the linear model is considered good, if
 Both criteria can be extracted from the output of the `lm` function: residuals are stored in `fit$residuals`, R-square value is presented in the `summary` (call `summary(fit)`).
 
 ## Questions
-1. A linear relationship is suspected between q and w. Estimate the slope and the interception of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
+* A linear relationship is suspected between `q` and `w`. Estimate the slope and the interception of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
 ![](eda/exercise1.png)
-2. We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
+* We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
 ![](eda/exercise2.png)
-3. We had three two-dimensional data sets, all of them with variables `x` and `y`. We have run a linear model fitting for all of them, these are the inputs:
+* We had three two-dimensional data sets, all of them with variables `x` and `y`. We have run a linear model fitting for all of them, these are the inputs:
 ```{r}
 summary(fit.A)
 Call:
@@ -439,7 +439,7 @@ Finally we found a scatterplot about the data sets, and we would like to match t
 ![](eda/exercise3.2.png)
 ![](eda/exercise3.3.png)
 
-4. The data frame `cpu.data` consists of three measurements regarding CPU utilization of three hosts in a wide format:
+* The data frame `cpu.data` consists of three measurements regarding CPU utilization of three hosts in a wide format:
 ```{r}
 > cpu.data
   Timestamp Host CPU.idle CPU.used
@@ -449,7 +449,7 @@ Finally we found a scatterplot about the data sets, and we would like to match t
 ```
 How does it look in long format? Write an R code snippet for the transformation.
 
-5. The data frame `runtimes` contains runtime information for three problem types with two phases in a long format, some of the experiments were run more than once:
+* The data frame `runtimes` contains runtime information for three problem types with two phases in a long format, some of the experiments were run more than once:
 ```{r}
 > runtimes
   Problem.Type Phase Runtime
@@ -460,4 +460,4 @@ How does it look in long format? Write an R code snippet for the transformation.
 5            C  Edit       5
 ```
 We would like to transform it into a wide format indexed by problem type keeping only the median for each problem type-phase pair. How does the wide format look? (Hint: there are three columns in it) Write an R code snippet for the transformation.
-6. We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time. How would you visualize the one-dimensional distributions for each variable?
+* We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time. How would you visualize the one-dimensional distributions for each variable?

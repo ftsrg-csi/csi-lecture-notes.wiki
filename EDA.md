@@ -9,6 +9,17 @@ The note may contain definitions, concepts (mostly related previous probabilisti
 
 The primary language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, a basic understanding of R syntax is required. Millions of good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
 
+##### Running example
+There is a three-dimensional data set appearing frequently  in the code snippets below simulating the results of a performance test. The variables to be analyzed are thy type of the function (defining whether it is a character or a word vectorization), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
+
+```{r}
+set.seed(25)
+benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
+                                               rep("VectorizationChars", times = 100)),
+                                   intput.length = rpois(n = 200, lambda = 100),
+                                   processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
+```
+
 Have fun! :)
 
 ---

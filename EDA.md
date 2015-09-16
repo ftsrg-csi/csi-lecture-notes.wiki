@@ -116,7 +116,7 @@ E.g., the `ggplot2` code snippets above used the same concept: the first paramet
 `qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
 `qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
 
-### Advanced plotting: the `ggplot2` package and the _Grammar of graphics_
+### Advanced plotting: the `ggplot2` package
 R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploration of the data set. However, there are packages for much sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
 
 The main trick of `ggplot2` charts is the layered visualization. That means that different layers are connected with a `+` sign, defining 
@@ -358,3 +358,10 @@ Acceptance rules of thumb: the linear model is considered good, if
 * the distribution of residuals is Gaussian.
 
 ## Questions
+1. lineáris kapcsolat, paraméterbecslés
+2. exponenciális kapcsolat, paraméterbecslés
+3. egy output érelmezés
+4. egy dcast transzformáció
+5. egy melt transzformáció
+6. egy táblázat leírása, ehhez kell vizualizációs javaslatokat tenni (mi numerikus, mi kategorikus)
+7. 

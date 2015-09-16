@@ -439,7 +439,25 @@ Finally we found a scatterplot about the data sets, and we would like to match t
 ![](eda/exercise3.2.png)
 ![](eda/exercise3.3.png)
 
-4. egy dcast transzformáció
-5. egy melt transzformáció
-6. egy táblázat leírása, ehhez kell vizualizációs javaslatokat tenni (mi numerikus, mi kategorikus)
-7. 
+4. The data frame `cpu.data` consists of three measurements regarding CPU utilization of three hosts in a wide format:
+```{r}
+> cpu.data
+  Timestamp Host CPU.idle CPU.used
+1         1    A       80       20
+2         1    B       80       20
+3         2    C       10       90
+```
+How does it look in long format? Write an R code snippet for the transformation.
+
+5. The data frame `runtimes` contains runtime information for three problem types with two phases in a long format, some of the experiments were run more than once:
+```{r}
+> runtimes
+  Problem.Type Phase Runtime
+1            A  Read       1
+2            A  Read       2
+3            B  Edit       3
+4            B  Read       4
+5            C  Edit       5
+```
+We would like to transform it into a wide format indexed by problem type keeping only the median for each problem type-phase pair. How does the wide format look? (Hint: there are three columns in it) Write an R code snippet for the transformation.
+6. We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time. How would you visualize the one-dimensional distributions for each variable?

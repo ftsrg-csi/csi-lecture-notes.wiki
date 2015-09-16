@@ -345,9 +345,11 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
 ![](eda/lin.regr.fitted.png)
 
 ### Details
-The example above is simple enough to give an idea what we can expect while using the lm function. Below, there is a brief summary about the basic definitions of linear regression.
+The example above is simple enough to give an idea what we can expect while using the lm function. Below, there is a brief summary about the basic definitions of linear regression. 
 
-Residual
+Assuming linear relationship between two numeric variables X and Y, we are searching for the best (a, b) parametrization of the line Y = aX + b. X and Y are variables with (x_i, y_i) data points in pairs.
+
+Residual -- 
 
 #### LSE
 Least Square Error is computed

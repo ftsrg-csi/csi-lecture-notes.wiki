@@ -5,7 +5,7 @@ Author: Ágnes Salánki
 #### How to read?
 This short note summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and some comments about linear regression.
 
-The note may contain definitions, concepts (mostly related previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
+The note may contain definitions and concepts (mostly related to previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
 
 The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introducation to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
 

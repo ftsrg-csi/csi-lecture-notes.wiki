@@ -345,7 +345,7 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
 ![](eda/lin.regr.fitted.png)
 
 ### Details
-The example above is simple enough to give an idea what we can expect while using the lm function. Below, there is a brief summary about the basic definitions of linear regression. 
+The example above is simple enough to give an idea what we can expect while using the `lm` function. Below, there is a brief summary about the basic definitions of linear regression. 
 
 Assuming linear relationship between two numeric variables X and Y, we are searching for the best (a, b) parametrization of the line Y = aX + b. X and Y are variables with (x_i, y_i) data points in pairs. After we computed the a and b coefficients, we can calculate a target f(x_i) value for each x_i data point.
 
@@ -357,9 +357,13 @@ Acceptance rules of thumb: the linear model is considered good, if
 * the R-square value is high enough and
 * the distribution of residuals is Gaussian.
 
+Both criteria can be extracted from the output of the `lm` function: residuals are stored in `fit$residuals`, R-square value is presented in the `summary` (call `summary(fit)`).
+
 ## Questions
-1. lineáris kapcsolat, paraméterbecslés
-2. exponenciális kapcsolat, paraméterbecslés
+1. A linear relationship is suspected between q and w. Estimate the slope and the interception of the line and write R code for (a) store them into local variables a_est and b_est; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
+![](eda/exercise1.png)
+2. We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
+![](eda/exercise2.png)
 3. egy output érelmezés
 4. egy dcast transzformáció
 5. egy melt transzformáció

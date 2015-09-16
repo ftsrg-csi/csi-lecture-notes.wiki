@@ -297,12 +297,16 @@ processing.times.long <- melt(processing.times.experiment, id.vars = c("Document
 
 ---
 ## Regression
-Regression is one of the most frequently used machine learning method. Its input is a couple of attributes (_input variables_) and one single numeric attribute (_target variable_). Assuming that there is a specific function relationship between the input and target variables, the main task of the regression is to estimate the parameters of the function.
+Regression is one of the most frequently used machine learning method searching for a function relationship between _input variables_ and a single numeric _target variable_ we want to predict. The main task of regression is to predict the parameters of a function assuming that the function family (linear, exponential, etc.) has been already chosen.
 
-Note: to explore whether there is a function relationship between the input and target variables is a human task and is performed in the exploratory phase. The regression gives only a parametrization and the goodness of fitting -- a numeric value indicating how well the function works.
+Note: choosing a function family is not in the scope of regression, it has to be performed in another way. In this example it is going to be a human task and detection will be made by visualization.
 
+Then, what does regression do? It computes:
+* the best parametrization minimizing estimation error, 
+* the residuals for given data points and
+* the goodness of fitting -- a numeric value indicating how well the function works.
 
-Example: there are only two variables, X and Y, plotting their scatterplot we see the following:
+Example: there are only two variables, `X` and `Y`, inspecting their scatterplot we see the following:
 
 ```{r}
 qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
@@ -325,8 +329,7 @@ Coefficients:
     149.173        3.063  
 
 ```
-
-The linear model object returns with the a and b coefficients: the slope of the line (a in our formula) is 3.063, while the intercept (b in our formula) is 149.173.
+The linear model object returns with the `a` and `b` coefficients: the slope of the line (in our formula `a` ) is 3.063, while the intercept (in our formula `b`) is 149.173.
 
 To plot the line with the points, we have to extract the parameters and add another layer to our plot:
 
@@ -341,7 +344,14 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
 ```
 ![](eda/lin.regr.fitted.png)
 
-## Goodness of fitting
+### Details
+The example above is simple enough to give an idea what we can expect while using the lm function. Below, there is a brief summary about the basic definitions of linear regression.
+
+Residual
+
+#### LSE
+Least Square Error is computed
+#### Goodness of fitting
 Considering one-dimensional linear regression, we look for the best (a, b) parametrization assuming a linear relationship between x and y: y = ax + b. After we get the parameters, 
 
 Usually the LSE (Least Square Error: sum(y - f(x))^2) is computed as the error 

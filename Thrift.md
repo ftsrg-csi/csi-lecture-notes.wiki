@@ -9,3 +9,10 @@ http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynch
 http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html
 
 thrift4eclipse: http://thrift4eclipse.sourceforge.net/updatesite/
+
+Related work:
+ * Protocol Buffers
+ * Flat Buffers https://google.github.io/flatbuffers/
+ * Cpn Proto
+ * XML, RDF (crosslinks possible)
+ * JSON, YAML, etc. (crosslinks impossible, no schema)

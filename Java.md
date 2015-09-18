@@ -43,7 +43,7 @@ public class PrimeTest {
 
 A szálak közötti adatcsere hasonló módon történik, mint szálakon belül: a `Runnable` objektum attribútumai elérhetőek más szálakból is. Amire figyelni kell, hogy a nyelv teljesítményokokból nem biztosít kizárólagos hozzáférést az attribútumokhoz, kivéve, ha a fejlesztő ezt külön megadja. Ezen megkötés nélkül a különböző szálakon futó utasítássorok átlapolódása miatt *inkonzisztens memóriakép* (memory consistency error) alakulhat ki, vagy *zavarás* (thread interference) következhet be.
 
-Zavaró szálak esetén nem konzisztens módon lehetséges, hogy bizonyos utasítások hatása teljesen figyelmen kívül marad (vagy esetleg tökéletesen működik). Például ha ugyanarra a változóra két szál meghívja a `d++`, ill. `d--` utasításokat, az olvasások és írások átlapolódása miatt lehetséges, hogy a `d` változó értéke változatlan marad (helyes viselkedés), eggyel csökken (növelés "nem hajtódik végre" [Ténylegesen végrehajtódik, csak az eredményt a párhuzamos végrehajtás miatt elveszíti a rendszer.]) vagy eggyel nő (csökkentés "nem hajtódik végre" .
+Zavaró szálak esetén nem konzisztens módon lehetséges, hogy bizonyos utasítások hatása teljesen figyelmen kívül marad (vagy esetleg tökéletesen működik). Például ha ugyanarra a változóra két szál meghívja a `d++`, ill. `d--` utasításokat, az olvasások és írások átlapolódása miatt lehetséges, hogy a `d` változó értéke változatlan marad (helyes viselkedés), eggyel csökken (növelés "nem hajtódik végre" [Ténylegesen végrehajtódik, csak az eredményt a párhuzamos végrehajtás miatt elveszíti a rendszer.]) vagy eggyel nő (csökkentés "nem hajtódik végre").
 
 A metódusok szinkronizációja lehetővé tesz egy egyszerű szinkronizációs stratégiát: ha minden írási és olvasási művelet szinkronizált metóduson (`synchronized` kulcsszó) keresztül történik, akkor sem inkonzisztens memóriakép, sem zavarás nem alakulhat ki. Ugyanakkor gondokat okozhat az élőség kapcsán, másrészt teljesítményszempontból sem optimális, sokszor felesleges várakozásokat iktat a rendszerbe.
 
@@ -185,7 +185,7 @@ Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzle
 
 A mérés után szükséges, hogy bemutassuk a munkafolyamatot futás közben, valamint egy mérési jegyzőkönyv készítése.
 
-A mérési jegyzőkönyvnek tartalmaznia kell a munkafolyamat leírását (képpel), megvalósításának magas szintű, architekturális leírását, valamint a lényeges implementációs részeket kiemelve. A forráskódot exportált Eclipse projektként kell mellékelni, a jegyzőkönyvben legfeljebb csak a különösen érdekes részeket kell kiemelni.
+A mérési jegyzőkönyvnek tartalmaznia kell a munkafolyamat leírását (képpel), megvalósításának magas szintű, architekturális leírását, valamint a lényeges implementációs részeket kiemelve.
 
 Az értékelés részben a kódminőség, részben a jegyzőkönyv alapján történik. A kódminőséghez hozzátartozik a megfelelő hibakezelés (a kivételek kiírása a normál kimenetre nem számít hibakezelésnek), a forráskód olvashatóság (beleértve tördelést is – ajánlott az automatikus
 kódtördelés használata).

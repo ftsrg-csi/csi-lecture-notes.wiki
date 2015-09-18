@@ -1,22 +1,22 @@
 # Data Analysis Techniques for Benchmark Evaluation
 
-Author: Ágnes Salánki
+**Author:** Ágnes Salánki
 
-## How to read?
-This short note summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and some comments about linear regression.
+## How to read this document
+This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and briefly introduces the concept of linear regression.
 
-The note may contain definitions and concepts (mostly related to previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
+The note may contain definitions and concepts (mostly related to previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to Wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
 
 The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
 
 ## Running example
-A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the similarity metric (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
+A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the _similarity metric_ (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
 
 ```r
 set.seed(25)
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
                                                rep("VectorizationChars", times = 100)),
-                                   intput.length = rpois(n = 200, lambda = 100),
+                                   input.length = rpois(n = 200, lambda = 100),
                                    processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
 ```
 
@@ -25,14 +25,14 @@ Have fun! :)
 ---
 
 ## Data Analysis Basics
-The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In ideal case, at the end of the project we have deeper insight how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening in this way?).
+The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In an ideal case, at the end of the project we have a deeper insight of how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
 
 In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (both data structures and algorithms).
 
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
 ####Exploratory data analysis (EDA)
-This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e. intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practice means the plotting of, and inspection into, many graphical plots.
+This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e., intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practice means the plotting of, and inspection into, many graphical plots.
 
 The most frequently used one- and two-dimensional visualization techniques are:
 
@@ -42,14 +42,14 @@ The most frequently used one- and two-dimensional visualization techniques are:
 * [Mosaic plots](https://en.wikipedia.org/wiki/Mosaic_plot) for visualization of two categorical variables;
 * Colored/grouped one-dimensional plots (either histograms and boxplots) for visualization of the relationship between a categorical and a numerical variable.
 
-For visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of the R software package `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
+For the visualization of our one- and two-dimensional distributions, we use the `qplot` (quick plot) function of the R software package `ggplot2`. For an introduction into more sophisticated visualizations, see the _Grammar of graphics_ part.
 
 ```r
 library(ggplot2)
 
 benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times = 100),
                                                rep("VectorizationChars", times = 100)),
-                                   intput.length = rpois(n = 200, lambda = 100),
+                                   input.length = rpois(n = 200, lambda = 100),
                                    processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
 ## 1-dimensional distributions
 qplot(data = benchmarking.results, task.id, geom = "bar")
@@ -58,7 +58,7 @@ qplot(data = benchmarking.results, task.id, geom = "bar")
 
 ```r
 qplot(data = benchmarking.results, x = "length",
-      y = intput.length, geom = "boxplot")
+      y = input.length, geom = "boxplot")
 ```
 ![](eda/1d_boxplot.png)
 
@@ -70,7 +70,7 @@ qplot(data = benchmarking.results, x = processing.time, geom = "histogram")
 
 ```r
 ## 2D distributions: 2 numeric
-qplot(data = benchmarking.results, x = intput.length, y = processing.time)
+qplot(data = benchmarking.results, x = input.length, y = processing.time)
 
 ## 2D distributions: 1 categorical, 1 numerical
 qplot(data = benchmarking.results, x = task.id,
@@ -83,7 +83,7 @@ qplot(data = benchmarking.results, x = task.id,
 
 ####Confirmatory data analysis (CDA)
 
-At the end of the EDA phase, we already have some ideas, so called hypotheses about basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
+At the end of the EDA phase, we already have some ideas, so-called hypotheses about the basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
 
 This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 
@@ -96,27 +96,27 @@ The tasks to be performed are the following:
 3. Creation of relationship hypotheses -- determination of theoretical relationships between the input size and the processing time of functions (using big O notations), based on the implementation;
 4. Relationship exploration -- with visual analysis, validate theoretical estimations;
 5. Linear model fitting -- create a linear model for at least one variable pair and evaluate the output;
-6. *Exponential model fitting;
-7. Benchmark evaluation -- comparison the results of teams;
+6. *Non-linear model fitting;
+7. Benchmark evaluation -- comparison of the results of teams;
 7. Documentation -- document your results in the Rmd template.
 
 ---
 
-## The R language
+## The R Language
 
-The R language is a popular framework, tailored to statistical analysis and visualization. With its more than 7000 packages, everything can be found from the basic data manipulation until complex machine learning functions.
+The R language is a popular framework, tailored to statistical analysis and visualization. With more than 7000 packages, everything can be found from the basic data manipulation to complex machine learning functions.
 
 ### Basic Data Types
 Similarly to MATLAB, R can handle vectors, lists and matrices efficiently. Its biggest advantage is its _data frame concept_, which allows collection of values with identical data types into a separate column and thus, to make it easier for developers to think in (actually Excel-like) tables.
 
 Data frames are tables, where each column represents a vector of values of a single type, and all column vectors have the same length. For example, data frames are suitable for representing measurement results, with columns representing dimensions (statistical variables) and each row of the data frame corresponding to a data point.
 
-In R, data frame columns can be referred by name using the `$` operator and not only with indexes as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much readable and maintainable code.
+In R, data frame columns can be referred by name using the `$` operator and not only with indices as we get used to it in other languages. Several packages are able to handle columns of data frames as separate objects, which can cause a much more readable and maintainable code.
 
 E.g., the `ggplot2` code snippets above used the same concept: the first parameter of the `qplot` function is the name of the data frame and later only the column names are required:
-`qplot(data = benchmarking.results, x = intput.length, y = processing.time)` or
-`qplot(x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)` and not
-`qplot(data = benchmarking.results, x = benchmarking.results$intput.length, y = benchmarking.results$processing.time)`
+`qplot(data = benchmarking.results, x = input.length, y = processing.time)` or
+`qplot(x = benchmarking.results$input.length, y = benchmarking.results$processing.time)` and not
+`qplot(data = benchmarking.results, x = benchmarking.results$input.length, y = benchmarking.results$processing.time)`
 
 ### Advanced plotting: the `ggplot2` package
 R has several built-in visualization functions (see `?hist()`, `?boxplot()`, `?plot()` and `?mosaicplot()` for help) and they are excellent tools for exploring the data set. However, there are packages for much more sophisticated, publication-ready charts. Packages `lattice` and `ggplot2` create static charts with many customizing functions for colors, sizes, etc. The short paragraphs below summarizes the main concepts of `ggplot2`.
@@ -128,7 +128,7 @@ The main trick of `ggplot2` charts is the layered visualization. That means that
 
 This is the so called _Grammar of graphics_ concept in information visualization.
 
-Example: we would like to plot the relationship between the input size and processing time, separating the different tasks.
+**Example:** we would like to plot the relationship between the input size and processing time, separating the different tasks.
 
 First, we declare which data we would like to use. 
 ```r
@@ -143,7 +143,7 @@ _Note: several layers -- e.g. points, lines, boxplot, histogram, area, density, 
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
+base <- base + geom_point(aes(x = input.length, y = processing.time))
 base
 ```
 ![](eda/geom_point.png)
@@ -152,8 +152,8 @@ If we would like to extend our plot with another geom layer, we just concatenate
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time))
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time))
 base
 ```
 ![](eda/geom_line.png)
@@ -164,8 +164,8 @@ Compare the difference between
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time,
                               col = task.id, size = 1.2))
 base
 ```
@@ -175,8 +175,8 @@ and
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time,
                               col = task.id), size = 1.2)
 base
 ```
@@ -186,8 +186,8 @@ With the `facet_grid` functions, we can separate the plots along the values of a
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time,
                               col = task.id), size = 1.2) +
   facet_grid(. ~ task.id)
 base
@@ -198,8 +198,8 @@ We use the `scale_*` functions to fine-tune everything inside the `aes` (includi
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time,
                               col = task.id), size = 1.2) +
   facet_grid(. ~ task.id) +
   scale_color_brewer(palette = "Set1") +
@@ -212,8 +212,8 @@ We use the `theme*` functions to fine-tune everything outside the `aes` scope, l
 
 ```r
 base <- ggplot(benchmarking.results)
-base <- base + geom_point(aes(x = intput.length, y = processing.time))
-base <- base +  geom_line(aes(x = intput.length, y = processing.time,
+base <- base + geom_point(aes(x = input.length, y = processing.time))
+base <- base +  geom_line(aes(x = input.length, y = processing.time,
                               col = task.id), size = 1.2) +
   facet_grid(. ~ task.id) +
   scale_color_brewer(palette = "Set1") +
@@ -232,12 +232,12 @@ For the full list of parameters, visit the _[ggplot2 documentation](http://docs.
 
 ### Data Manipulation in R
 Data representation can be _long_ or _wide_.
-* Long data frames have as few as possible number of columns, minimally three: ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
+* Long data frames have as few as possible columns, minimally three: the ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
-Running example: we have run three experiments on two different documents, each of them producing two processing time (e.g., one for vectorization and one for tokenization).
+**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for vectorization and one for tokenization).
 
-The results can stored both in long and wide way:
+The results can be stored in both long and wide way:
 
 ```r
 >processing.times.experiments
@@ -277,12 +277,12 @@ Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processin
 2                1.6                1.2
 ```
 
-The long format allows exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculate e.g. the sum of the times or for analysis of only one attribute.
+The long format allows the exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculating e.g. the sum of the times or for the analysis of only one attribute.
 
-As a conclusion: there is no "ideal" data format, it should adopt to the characteristics of the task and the variables to be emphasized.
+As a conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
 Fortunately, there is a package called `reshape2` which allows these transformations between the long and wide formats with two functions: `melt` and `dcast`.
 
-Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can speed up the analysis and development process extremely.
+Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can extremely speed up the analysis and development process.
 
 In our example, considering that the initial data was stored in a long format, a typical conversion looks like this:
 ```r
@@ -301,7 +301,7 @@ processing.times.long <- melt(processing.times.experiment, id.vars = c("Document
 ## Regression
 Regression is one of the most frequently used machine learning methods; the goal is to find a function that estimates a single numeric _target variable_ we want to predict, based on given _input variables_, so that the estimate is as good as possible. Assuming that a function family (linear, exponential, etc.) has already been chosen, the main task of regression is to choose the parameters of the function (that identify a single member of the family) so that the function fits the data (estimates/predicts the target variable) as well as possible (minimizing some measure of error).
 
-Note: choosing a function family is not in the scope of regression, it has to be performed in another way. In this example it is going to be a human task and detection will be made by visualization.
+**Note:** choosing a function family is not in the scope of regression, it has to be performed in another way. In this example it is going to be a human task and detection will be made by visualization.
 
 Then, what does regression do? It computes:
 * the best parametrization minimizing estimation error, 
@@ -315,7 +315,7 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y")
 ```
 ![](eda/lin-regr.png)
 
-We suspect that there is a linear relationship between them. Considering an y = ax + b relationship, we can visually estimate even the parameters: b ~ 150 (intersection of the curve and the axis y), a ~ 3 ((450 - 150) / 100).
+We suspect that there is a linear relationship between them. Considering an `y = ax + b` relationship, we can visually estimate even the parameters: `b ~ 150` (intersection of the curve and the axis `y`), `a ~ 3 ((450 - 150) / 100)`.
 
 With the `lm` (_linear model_) function we can calculate the _most fitting_ line (exact definition below).
 
@@ -349,13 +349,13 @@ qplot(example.data$x, example.data$y, xlab = "X", ylab = "Y") +
 ### Details
 The example above is simple enough to give an idea what we can expect while using the `lm` function. Below, there is a brief summary about the basic definitions of linear regression. 
 
-Assuming linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed the `a` and `b` coefficients, we can calculate a target `f(x_i)` value for each `x_i` data point.
+Assuming linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed coefficients `a` and `b`, we can calculate a target `f(x_i)` value for each `x_i` data point.
 
 * **Residual** -- the difference between estimated `f(x)` and actual `y` value for a single `x_i` data point.
 * **LSE** -- Least Square Error is computed as the sum of residual squares: `LSE = sum(y - f(x))^2)`
-* **R-square values** -- it is a good indicator how strong the established relationship is: it determines _how the variance of the target variable can be explained by variance of input variables_. In case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
+* **R-square values** -- it is a good indicator how strong the established relationship is: it determines _how the variance of the target variable can be explained by the variance of input variables_. In case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
 
-Acceptance rules of thumb: the linear model is considered good, if
+**Acceptance rules of thumb:** the linear model is considered good, if
 * the R-square value is high enough and
 * the distribution of residuals is Gaussian.
 

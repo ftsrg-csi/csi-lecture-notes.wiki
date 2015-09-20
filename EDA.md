@@ -472,8 +472,8 @@ We would like to transform it into a wide format indexed by problem type keeping
 2. Run the comparative workflow _five times_ and store the overall duration times in a csv file tagged with the name of the team, containing the features of _input.ID_, _experiment.ID_, _processing.time_ (in ms) and _team.name_. Upload the 91 row-long file (1 header + 5 times 15 input pairs) into the shared folder. (30 min / 2 points)
 3. Analyze the processing times and fit a linear model for one workflow item. Evaluate the output and document the conclusion. (30 min / 2 points)
 4. Compare your implementation with others' (~ benchmarking), visualize the results and document the conclusion. (60 min / 3 points)
-5  * Fit a nonlinear model for one workflow item (consider the [non-linear](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) and in parameters linear regression)
-6.  * Visualize and analyze the results of your text comparison.
+5.  *Fit a nonlinear model for one workflow item (consider the [non-linear](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) and in parameters linear regression)
+6.  *Visualize and analyze the results of your text comparison.
 7. Document the results, upload the temporal files and the .Rmd report containing necessary source code snippets, plots and conclusion. (30 min / 1 point)
 
 The team with the best benchmark visualization gets 1 bonus point.

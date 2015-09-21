@@ -469,7 +469,7 @@ We would like to transform it into a wide format indexed by problem type keeping
 
 ## Exercises
 1. There are **6** documents in the folder https://github.com/FTSRG-CSI-2015/csi-base/tree/master/input-sources-for-benchmarking-lab. Run the comparative workflow (character, 3-grams) _five times_ for each pair and store the processing times (start and end time stamps are appropriate as well) in a csv file, tagging them with the experiment ID, name of processing item and the input characteristics. (30 min / 2 points)
-2. Run the comparative workflow _five times_ and store the overall duration times in a csv file tagged with the name of the team, containing the features of _document.ID.1_, _document.ID.2_, _experiment.ID_, _processing.time_ (in ms) and _team.name_. Upload the 91 row-long file (1 header + 5 times 15 input pairs) into the shared folder. (30 min / 2 points)
+2. Run the comparative workflow _five times_ and store the overall duration times in a csv file tagged with the name of the team, containing the features of _document.ID.1_, _document.ID.2_, _experiment.ID_, _processing.time_ (in ms) and _team.name_. Upload the 76 row-long file (1 header + 5 times 15 input pairs) into the shared folder. (30 min / 2 points)
 3. Analyze the processing times and fit a linear model for one workflow item. Evaluate the output and document the conclusion. (30 min / 2 points)
 4. Compare your implementation with others' (~ benchmarking), visualize the results and document the conclusion. (60 min / 3 points)
 5.  *Fit a nonlinear model for one workflow item (consider the [non-linear](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) and in parameters linear regression)

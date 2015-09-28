@@ -106,10 +106,6 @@ A beugró kérdések kizárólag ebben a dokumentumban leírtakat fogják vissza
 
 Az alábbi segédanyagok egyrészt bővebb elméleti ismereteket tartalmaznak, másrészt hasznosak lehetnek a mérés elvégzése során.
 
-[Wildfly 9 Admin Guide - Messaging configuration](https://docs.jboss.org/author/display/WFLY9/Messaging+configuration)
-
-[Wildfly 9 Admin Guide - JMX subsystem configuration](https://docs.jboss.org/author/display/WFLY9/JMX+subsystem+configuration)
-
 [Java™ Message Service API Tutorial](http://www.cse.buffalo.edu/gridforce/spring2005/jms_tutorial-1_3_1.pdf) 1, 2, 3 fejezetek: Overview, Basic Programming Concepts, The JMS API Programming Model
 
 [Java Naming and Directory Interface™ Application Programming Interface](http://docs.oracle.com/javase/7/docs/technotes/guides/jndi/) Getting Started

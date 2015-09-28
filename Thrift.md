@@ -16,7 +16,7 @@ Integrating services hosted across a network is often facilitated by Remote Proc
  * producing service code is a matter of filling in business logic in the handler method.
 * is capable of operating under several different setups, such as synchronous and asynchronous network calls or file-based transfer; various protocols; various server-side workload distribution models (thread pools, non-blocking I/O, etc).
 
-The goal of the laboratory exercise is to implement the running example problem as a collection of communicating Thrift services. To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
+The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
 
 ## Service descriptions
 

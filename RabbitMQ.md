@@ -98,6 +98,23 @@ Megegyezik a termelőnél leírtakkal.
 
 Az elméleti felkészüléshez az [AMQP leírása](http://www.rabbitmq.com/tutorials/amqp-concepts.html) használandó, míg a gyakorlati felkészüléshez a [RabbitMQ gyorstalpaló](http://www.rabbitmq.com/getstarted.html).
 
+
+## Labor során vetített útmutató
+### RabbitMQ Management felület engedélyezése
+`sudo rabbitmq-plugins enable rabbitmq_management`
+
+### Management felület elérése
+`127.0.0.1:15672` - belépés: guest, guest
+
+### Jar képzése libekkel Maven segítségével
+http://1drv.ms/1jnEeEu1d vagy https://goo.gl/ftKnMy
+
+### Elosztott működéshez távoli csatlakozás engedélyezése
+`/etc/rabbitmq/rabbitmq.config` -> `[{ rabbit , [{ loopback_users , [ ] } ] } ] .`    (figyelj a pontra a végén!)
+
+### Megoldás bemutatására jelentkezés
+http://goo.gl/fLduZ6
+
 ## Iránymutató az ellenőrző kérdésekhez
 
 * Mi egy üzenet alapú kommunikációs alrendszer célja?

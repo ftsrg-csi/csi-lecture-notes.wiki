@@ -34,6 +34,8 @@ This level of compatibility requires a unique identifier assigned to each field 
 
 Thrift offers set, map, and list containers as parametrizable types. The code generator will map them to appropriate collection types in each supported target language. Thus `map<X,Y>` should usually be preferred to using `set<Z>` (where `Z` is a struct formed of an `X` and a `Y` field), since the resulting map in the generated code will be immediately useable for key-based lookups.
 
+TODO typedefs.
+
 ### Data Structures as Graphs
 
 data structures

@@ -20,17 +20,29 @@ The goal of the laboratory exercise is to implement the [running example problem
 
 ## Interface Description Language (IDL)
 
-The first step in learning the Thrift language should be to read [tutorial.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/tutorial.thrift) (see also the referenced [shared.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/shared.thrift)), a comprehensive example file (from to the [official thrift tutorial](http://thrift.apache.org/tutorial/)) that showcases various language features. After familiarizing yourself with the basic idea of the language, you can learn more by inspecting the [grammar](http://thrift.apache.org/docs/idl).
+The first step in learning the Thrift language should be to read [tutorial.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/tutorial.thrift) (see also the referenced [shared.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/shared.thrift)), a comprehensive example file (from to the [official thrift tutorial](http://thrift.apache.org/tutorial/)) that showcases various language features. After familiarizing yourself with the basic idea of the language, you can learn more by reading the [Thrift Types overview page](http://thrift.apache.org/docs/types), and inspecting the [grammar](http://thrift.apache.org/docs/idl). Some important points are emphasized below.
 
-procedure calls
+### Support for Evolution
+
+Thrift, like several other IDL languages, is designed with the eventual evolution of the interface in mind. The general wisdom is that most struct fields should be marked as `optional` (with the possible exception of some absolutely mandatory ID fields); among other benefits (such as being able to dump partially constructed data objects to files), this enables future versions of the service to introduce new fields to the struct and deprecate older, obsolete ones; all the while retaining wire **compatibility** with older version clients and read compatibility with files serialized from previous versions of the struct. 
+
+This level of compatibility requires a unique identifier assigned to each field of the struct to achieve serialization and deserialization compatibility across different versions of the .thrift file. Thrift employs **numerical ID**s (directly specified in the language) instead of simply using the field names as serialization identifiers; this has a number of benefits including a more concise wire format, and resilience to renaming / typo fixing. This is why it is common practice for Thrift IDL files to explicitly specify such numerical IDs as field identifiers and in other places (e.g. method parameters). It is conventional to use a consecutive sequence of ascending natural numbers; but there are use cases where non-consecutive numbers (e.g. hash values or revision codes) are preferred for various reasons.
+
+### Collections and Type Synonyms
+
+Thrift offers set, map, and list containers as parametrizable types. The code generator will map them to appropriate collection types in each supported target language. Thus `map<X,Y>` should usually be preferred to using `set<Z>` (where `Z` is a struct formed of an `X` and a `Y` field), since the resulting map in the generated code will be immediately useable for key-based lookups.
+
+### Data Structures as Graphs
 
 data structures
 
 serialization troubles
 
-numbered for evolution
-
 ## Invocation modes
+
+protocol and transport
+
+oneway procedure calls vs symmetry
 
 ## Other advice
 
@@ -60,8 +72,8 @@ thrift4eclipse: http://thrift4eclipse.sourceforge.net/updatesite/
  * What are the most important elements specified in a .thrift file?
  * For what purpose does Thrift include typedefs, and how do they work?
  * Why are struct fields numbered in Thrift?
+ * How does Thrift support the evolution of interfaces (especially data structures) over time?
  * Can Thrift Types represent arbitrary graph structures?
  * Build a Thrift Type describing a file system hierarchy (named, nested folders containing named files).
  * What is a one-way method? How is the signature of such methods constrained?
  * What is the difference between one-way methods and asynchronous method invocation?  
-

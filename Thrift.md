@@ -20,7 +20,9 @@ The goal of the laboratory exercise is to implement the [running example problem
 
 ## Interface Description Language (IDL)
 
-The first step in learning the Thrift language should be to read [tutorial.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/tutorial.thrift) (see also the referenced [shared.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/shared.thrift)), a comprehensive example file (from to the [official thrift tutorial](http://thrift.apache.org/tutorial/)) that showcases various language features. After familiarizing yourself with the basic idea of the language, you can learn more by reading the [Thrift Types overview page](http://thrift.apache.org/docs/types), and inspecting the [grammar](http://thrift.apache.org/docs/idl). Some important points are emphasized below.
+The first step in learning the Thrift language should be to read [tutorial.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/tutorial.thrift) (see also the referenced [shared.thrift](https://git-wip-us.apache.org/repos/asf?p=thrift.git;a=blob_plain;f=tutorial/shared.thrift)), a comprehensive example file (from to the [official thrift tutorial](http://thrift.apache.org/tutorial/)) that showcases various language features. After familiarizing yourself with the basic idea of the language, you can learn more by reading the [Thrift Types overview page](http://thrift.apache.org/docs/types), and inspecting the [grammar](http://thrift.apache.org/docs/idl). 
+
+Some important points are emphasized below.
 
 ### Support for Evolution
 

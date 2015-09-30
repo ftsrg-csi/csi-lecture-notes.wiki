@@ -11,7 +11,7 @@ Integrating services hosted across a network is often facilitated by Remote Proc
  * rich data structures describing information usable as method arguments, return values or exceptions
  * numerical identifiers to facilitate the evolution of interfaces over time while retaining compatibility. 
 * provides server-side and client-side libraries on multiple platforms that serve as communication middleware for RMI.
-* code generators for these platforms that derive service skeletons and client stubs from the .thrift description, so that 
+* code generators for these platforms that derive server stubs and client stubs from the .thrift description, so that 
  * the generated thrift protocol data structures behave as native data structures in each supported programming language,
  * method invocation on the client side is as easy and similar to simple local method invocation as possible,
  * producing service code is a matter of filling in business logic in the handler method.
@@ -53,9 +53,11 @@ To extend a struct type with new fields, once can simply define a new type that 
 
 Structs can contain other structs as fields. Such **composition** allows the creation of rich data structures. Note that if an optional field of an object is not set, no value will be stored in memory, and the field will not appear in serialized form. This saves bandwidth in the wire format, and also enables **recursive data structures**, where a struct type can directly or indirectly contain objects of the same type.
 
-Objects and their contained objects form a strict **containment hierarchy**. This means that cross-references are not supported; the data structures that can be described by Thrift objects are trees (forests) as opposed to arbitrary graphs. This is a very common property of various serialization protocols beyond Thrift (see also [JSON](http://www.json.org/), [YAML](http://yaml.org/)). 
+Objects and their contained objects form a strict **containment hierarchy**. This means that cross-references are not supported; the data structures that can be described by Thrift objects are trees (forests) as opposed to arbitrary graphs. One way for representing cross-links would be to use a "foreign key" attribute value at the point of reference that contains some kind of unique identifier of the referenced object; the Thrift framework, however, provides no support for the resolution of such links. 
 
-### Invocation modes
+The strict containment hierarchy is a very common property of various serialization protocols beyond Thrift (see also [JSON](http://www.json.org/), [YAML](http://yaml.org/)). There are alternatives such as [XMI](https://en.wikipedia.org/wiki/XML_Metadata_Interchange) and [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) that offer out-of-the-box support for representing graph-like data with cross-links.
+
+### Runtime
 
 protocol and transport
 

@@ -59,6 +59,16 @@ The strict containment hierarchy is a very common property of various serializat
 
 ### Runtime
 
+#### The Thrift Stack
+As explained [here](http://thrift.apache.org/docs/concepts), the communication model of Thrift has numerous customizable layers.
+
+The **TTransport** layer is responsible for transporting the byte stream representations of Thrift messages from the source to the target (client to server or vice versa). One common choice is TCP socket-based transport (e.g. `TSocket` on the client side and `TServerSocket` on the server side); alternative implementations include wrapping the communication in an HTTP connection.
+
+FRAMED, FileTransport
+
+The **TProtocol** layer is responsible for serializing Thrift data structures into byte streams (which are, in turn, delivered using the TTransport), or deserializing the same data structures back from the byte streams. The most commonly used implementation is `TBinaryProtocol`, which transmits data in a binary format, to save on bandwidth and processing time. For purposes of debugging, it may be beneficial to serialize the data structures into a human-readable format instead, using one of the JSON-based TProtocols.
+
+
 protocol and transport
 
 oneway procedure calls vs symmetry

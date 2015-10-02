@@ -1,3 +1,11 @@
+<!--
+TODO 
+ * Maven, 
+ * asych call from server thread, 
+ * question: what is protocol/transport and what are its most important implementations?
+ * question: what components does the client/server have? Are they provided as library or generated code?
+ * question: draw a process diagram about the handling of a method invocation by the server components.
+-->
 
 ## Overview
 

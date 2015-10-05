@@ -84,14 +84,14 @@ The client stub is generated from the IDL for each target platform, and can be i
 
 The role of the generated client is to serialize method arguments using the protocol layer, enclose them in a method invocation message, and have the transport layer delivered the message to the server. When the transport layer fetches the response of the server, the return value / exception is deserialized by the protocol layer, and the client stub can return it to the call site.
 
-See the [Java tutorial](http://thrift.apache.org/tutorial/java) on how to assemble a Thrift client from these parts.
+See the [official Java tutorial](http://thrift.apache.org/tutorial/java) on how to assemble a Thrift client from these parts.
 
 #### The Thrift Server
 The role of the Thrift server is to ask the transport layer to listen for incoming messages, decode the byte stream of the message as a method invocation, deserialize method arguments using the protocol layer, invoke the business logic for the method, and then use the protocol layer again to serialize the return value / exception into a byte stream to be sent back using the transport. 
 
 The above workflow is performed by generic **TServer** implementations that must be provided with the knowledge specific to the individual service (such as the signature of methods); this knowledge is contained in a **Processor** class, which is generated from the IDL. The generated Processor can be instantiated using a **Handler**, which provides the actual business logic for the method. The Handler has to be written manually on a case-by-case basis, implementing the platform-specific interface / abstract superclass generated from the IDL. 
 
-One can choose from several `TServer` architectures (different thread management, etc.) according to the performance needs. See a [blog post here](http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html) comparing the various alternative Java implementations. See also the [Java tutorial](http://thrift.apache.org/tutorial/java) once again on how to assemble a Thrift server.
+One can choose from several `TServer` architectures (different thread management, etc.) according to the performance needs. See a [blog post here](http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html) comparing the various alternative Java implementations. See also the [official Java tutorial](http://thrift.apache.org/tutorial/java) once again on how to assemble a Thrift server.
 
 #### Asynchronous and One-way Method Invocation
 
@@ -202,9 +202,7 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 		</dependency>
 	</dependencies>
 
-For further reading and "hello world" examples, see the following blog posts:
- * <http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/>
- * <http://amilamanoj.blogspot.hu/2012/02/using-apache-thrift-with-maven.html>
+For a "hello world" example with Thrift and Maven, see [this blog post](http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/) (note that the post is older and uses an obsolete version of the Maven plug-in).
 
 ## Related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift

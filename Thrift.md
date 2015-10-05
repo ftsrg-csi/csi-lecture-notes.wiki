@@ -204,7 +204,7 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 
 For further reading and "hello world" examples, see the following blog posts:
  * <http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/>
- * <using-apache-thrift-with-maven.html>
+ * <http://amilamanoj.blogspot.hu/2012/02/using-apache-thrift-with-maven.html>
 
 ## Related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift

@@ -26,7 +26,9 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 
 **Additional requirements for full marks**:
  * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
- * A reasonable amount of effort should be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate client-side invocation modes and server-side threading configurations.
+
+**Not required even for full marks**:
+ * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading.
 
 ### Lab Environment
 

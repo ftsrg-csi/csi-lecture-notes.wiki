@@ -28,7 +28,7 @@ Integrating services hosted across a network is often facilitated by Remote Proc
  * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
 
 **Not required even for full marks**:
- * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading.
+ * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading. However, simple server implementations and synchronous client interfaces are considered sufficient for the current lab exercise.
 
 ### Lab Environment
 
@@ -77,9 +77,9 @@ The strict containment hierarchy is a very common property of various serializat
 #### The Thrift Stack
 As explained [here](http://thrift.apache.org/docs/concepts), the communication model of Thrift has two important customizable layers.
 
-The **TTransport** layer is responsible for transporting the byte stream representations of Thrift messages from the source to the target (client to server or vice versa). One common choice is TCP socket-based transport (e.g. `TSocket` on the client side and `TServerSocket` on the server side). Alternatives include wrapping the byte stream in an HTTP connection. Network transports can be wrapped into a `TFramedTransport` that frames messages with a length indicator (this is required in some configurations). Apart from traditional networking setups, it is also possible to use special transport layers; e.g. `TFileTransport` writes to / reads from files. 
+The **TTransport** layer is responsible for transporting the byte stream representations of Thrift messages from the source to the target (client to server or vice versa).  One common choice is TCP socket-based transport (e.g. `TSocket` on the client side and `TServerSocket` on the server side). Alternatives include wrapping the byte stream in an HTTP connection. Network transports can be wrapped into a `TFramedTransport` that frames messages with a length indicator (this is required in some configurations). Apart from traditional networking setups, it is also possible to use special transport layers; e.g. `TFileTransport` writes to / reads from files. Successful connection requires that the client and the server are both configured for the same transport mechanism; this does not mean the same TTransport class though - client and server transport ends are distinguished from each other. 
 
-The **TProtocol** layer is responsible for serializing Thrift data structures into byte streams (which are, in turn, delivered using the TTransport), or deserializing the same data structures back from the byte streams. The most commonly used implementation is `TBinaryProtocol`, which transmits data in a binary format, to save on bandwidth and processing time. For purposes of debugging, it may be beneficial to serialize the data structures into a human-readable format instead, using one of the JSON-based TProtocols.
+The **TProtocol** layer is responsible for serializing Thrift data structures into byte streams (which are, in turn, delivered using the TTransport), or deserializing the same data structures back from the byte streams. The most commonly used implementation is `TBinaryProtocol`, which transmits data in a binary format, to save on bandwidth and processing time. For purposes of debugging, it may be beneficial to serialize the data structures into a human-readable format instead, using one of the JSON-based TProtocols. The choice of TProtocol is determined by the configuration of the client - the server is not configured with a specific protocol, but adapts itself to each client instead.
 
 #### The Thrift Client
 The client stub is generated from the IDL for each target platform, and can be instantiated by specifying the transport layer and the protocol. After instantiation, the methods exposed by the service can be invoked on the client, as if it was a local method call. 
@@ -89,23 +89,32 @@ The role of the generated client is to serialize method arguments using the prot
 See the [official Java tutorial](http://thrift.apache.org/tutorial/java) on how to assemble a Thrift client from these parts.
 
 #### The Thrift Server
-The role of the Thrift server is to ask the transport layer to listen for incoming messages, decode the byte stream of the message as a method invocation, deserialize method arguments using the protocol layer, invoke the business logic for the method, and then use the protocol layer again to serialize the return value / exception into a byte stream to be sent back using the transport. 
+The role of the Thrift server is to ask the transport layer to listen for incoming messages, decode the byte stream of the message as a method invocation, deserialize method arguments using the protocol layer, invoke the business logic for the method, and then use the protocol layer again to serialize the return value / exception into a byte stream that is sent back using the transport. 
 
-The above workflow is performed by generic **TServer** implementations that must be provided with the knowledge specific to the individual service (such as the signature of methods); this knowledge is contained in a **Processor** class, which is generated from the IDL. The generated Processor can be instantiated using a **Handler**, which provides the actual business logic for the method. The Handler has to be written manually on a case-by-case basis, implementing the platform-specific interface / abstract superclass generated from the IDL. 
+The above workflow is performed by generic **TServer** implementations that must be provided with the knowledge specific to the individual service (such as the signature of methods); this knowledge is contained in a **Processor** class, which is generated from the IDL. The generated Processor can be instantiated using a **Handler**, which provides the actual business logic for the method. The Handler has to be written manually on a case-by-case basis, implementing the platform-specific interface / abstract superclass generated from the IDL (in Java, this is an `Iface` interface for each service defined in the IDL). 
 
-One can choose from several `TServer` architectures (different thread management, etc.) according to the performance needs. See a [blog post here](http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html) comparing the various alternative Java implementations. See also the [official Java tutorial](http://thrift.apache.org/tutorial/java) once again on how to assemble a Thrift server.
+One can choose from several `TServer` architectures (different thread management strategies) according to the performance needs. See a [blog post here](http://mmalithh.blogspot.hu/2012/10/comparison-of-apache-thrift-java-servers.html) comparing the various alternative Java implementations. See also the [official Java tutorial](http://thrift.apache.org/tutorial/java) once again on how to assemble a basic Thrift server.
 
 #### Asynchronous and One-way Method Invocation
 
-Since the server may take a long time to respond, it is possible to use an **asynchronous client**. In this case, the client stub does not block the client thread on method invocation; a callback provided to the client stub as an additional argument will be invoked later, when the response from the server is received at last. Even for service methods returning `void`, the callback can be used to learn when the server has finished executing the operation.  Using such non-blocking invocation is beneficial in any scenario where the client thread has other business to tend to; especially if the client itself is a Thrift server that needs to serve a large number of concurrent requests, but has a small thread pool so that it cannot afford to block these threads. See this [3rd party tutorial](https://chamibuddhika.wordpress.com/2011/10/02/apache-thrift-quickstart-tutorial/) with code samples explaining the usage of asynchronous client stubs. Note that asynchronous clients have [some caveats](http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynchronous-clients.html). 
+Since the server may take a long time to respond, it is possible to use an **asynchronous client**. In this case, the client stub does not block the client thread on method invocation; a callback provided to the client stub as an additional argument will be invoked later, when the response from the server is received at last. Even for service methods returning `void`, the callback can be used to learn when the server has finished executing the operation.  Using such non-blocking invocation is beneficial in any scenario where the client thread has other business to tend to; especially if the client itself is a Thrift server that needs to serve a large number of concurrent requests, but has a small thread pool so that it cannot afford to block these threads. See this [3rd party tutorial](https://chamibuddhika.wordpress.com/2011/10/02/apache-thrift-quickstart-tutorial/) with code samples explaining the usage of asynchronous client stubs. Note that asynchronous clients have [some caveats](http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynchronous-clients.html), in that they can only work with a narrow set of servers due to transport layer incompatibility. 
 
 The asynchronous invocation feature of Thrift clients is not to be confused with **one-way** methods (declared in the IDL as returning `oneway void`). When such methods are invoked, the server will not even send a response to the client upon completing the operation; neither asynchronous nor synchronous client stubs will block the thread to wait for a response in this case.
 
-### Code Generation
+### Development Time
 
+#### Code Generation
 Thrift ships with the command-line tool `thrift`, which is responsible for generating platform-specific code from the IDL files. See `thrift -help` for the command line syntax.
 
-This code generation step can be considered as a stage in the build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Maven integration is described below.
+#### Generated Java Code
+For Java, one public class is generated from each Thrift type (ignoring primitive types, predefined collections and typedefs). This includes data structures (structs, enums, unions) and services as well. 
+
+The classes generated from structs will have constructors for setting their fields, as well as the usual accessor methods. 
+
+A class generated from a service essentially acts as a namespace to contain all related generated classes; it defines the `.Iface` service interface (to be implemented by the server-side handler, but also directly provided by the synchronous client) as well as its asynchronous version `.AsyncIface`; client stubs `.Client` and `.AsyncClient`; server-side processor classes `.Processor` and `.AsyncProcessor`; and finally classes for each service method to represent its arguments and invocation results.
+
+#### Maven and Eclipse Integration
+The code generation step can be considered as a stage in a build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Maven integration is described below.
 
 In order to use Thrift in a Maven-based Java build, one has to indicate that the `maven-thrift-plugin` is to be used, the phases of the build lifecycle at which Maven should invoke it, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Maven seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `target/generated-sources/thrift`. 
 
@@ -223,7 +232,7 @@ For a "hello world" example with Thrift and Maven, see [this blog post](http://w
  * Build a Thrift Type describing a file system hierarchy (named, nested folders containing named files).
  * What is a one-way method? How is the signature of such methods constrained?
  * What is the difference between void-typed methods, one-way methods and asynchronous method invocation?  
- * What considerations should be made when a Thrift server handler code acts as a (synchronous) Thrift client?
+ * What are the performance consequences when Thrift services call each other, i.e. the handler code of a Thrift server acts as a (synchronous) Thrift client?
  * What is the purpose of the TTransport layer? Name at least two different transport methods supported by Thrift.
  * What is the purpose of the TProtocol layer? Name at least two different protocol methods supported by Thrift.
  * What components are necessary to assemble a Thrift server? Are they provided by the Thrift library, generated from the IDL, or written manually case by case?

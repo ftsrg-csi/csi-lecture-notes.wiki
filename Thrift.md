@@ -1,13 +1,6 @@
-<!--
-TODO 
- * Maven, 
- * asych call from server thread, 
- * question: what is protocol/transport and what are its most important implementations?
- * question: what components does the client/server have? Are they provided as library or generated code?
- * question: draw a process diagram about the handling of a method invocation by the server components.
--->
-
 ## Overview
+
+### Introduction to Apache Thrift
 
 Integrating services hosted across a network is often facilitated by Remote Procedure Call or Remote Method Invocation ([RPC / RMI](https://en.wikipedia.org/wiki/Remote_procedure_call)) middleware frameworks. Such frameworks take care of lower-level networking duties, serializing data structures across the wire, and employing a performant and reliable messaging protocol. Thus the part of client and server-side application code that actually needs to be written on a case-by-case basis can focus on application business logic instead, and implement it almost with the ease of a native procedure call within a single program. 
 
@@ -25,7 +18,19 @@ Integrating services hosted across a network is often facilitated by Remote Proc
  * producing service code is a matter of filling in business logic in the handler method.
 * is capable of operating under several different setups, such as synchronous and asynchronous network calls or file-based transfer; various protocols; various server-side workload distribution models (thread pools, non-blocking I/O, etc).
 
-The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
+
+### Lab Exercise
+
+**Minimum requirements**:
+* The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
+
+**Additional requirements for full marks**:
+ * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
+ * A reasonable amount of effort should be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate client-side invocation modes and server-side threading configurations.
+
+### Lab Environment
+
+The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Maven is provided for building your code.
 
 ## Features of Apache Thrift
 
@@ -68,7 +73,7 @@ The strict containment hierarchy is a very common property of various serializat
 ### Runtime
 
 #### The Thrift Stack
-As explained [here](http://thrift.apache.org/docs/concepts), the communication model of Thrift has numerous customizable layers.
+As explained [here](http://thrift.apache.org/docs/concepts), the communication model of Thrift has two important customizable layers.
 
 The **TTransport** layer is responsible for transporting the byte stream representations of Thrift messages from the source to the target (client to server or vice versa). One common choice is TCP socket-based transport (e.g. `TSocket` on the client side and `TServerSocket` on the server side). Alternatives include wrapping the byte stream in an HTTP connection. Network transports can be wrapped into a `TFramedTransport` that frames messages with a length indicator (this is required in some configurations). Apart from traditional networking setups, it is also possible to use special transport layers; e.g. `TFileTransport` writes to / reads from files. 
 
@@ -90,28 +95,121 @@ One can choose from several `TServer` architectures (different thread management
 
 #### Asynchronous and One-way Method Invocation
 
-Since the server may take a long time to respond, it is possible to use an **asynchronous client**. In this case, the client stub does not block the client thread on method invocation; a callback provided to the client stub as an additional argument will be invoked later, when the response from the server is received at last. Even for service methods returning `void`, the callback can be used to learn when the server has finished executing the operation.  See this [3rd party tutorial](https://chamibuddhika.wordpress.com/2011/10/02/apache-thrift-quickstart-tutorial/) with code samples explaining the usage of asynchronous client stubs. Note that asynchronous clients have [some caveats](http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynchronous-clients.html).
+Since the server may take a long time to respond, it is possible to use an **asynchronous client**. In this case, the client stub does not block the client thread on method invocation; a callback provided to the client stub as an additional argument will be invoked later, when the response from the server is received at last. Even for service methods returning `void`, the callback can be used to learn when the server has finished executing the operation.  Using such non-blocking invocation is beneficial in any scenario where the client thread has other business to tend to; especially if the client itself is a Thrift server that needs to serve a large number of concurrent requests, but has a small thread pool so that it cannot afford to block these threads. See this [3rd party tutorial](https://chamibuddhika.wordpress.com/2011/10/02/apache-thrift-quickstart-tutorial/) with code samples explaining the usage of asynchronous client stubs. Note that asynchronous clients have [some caveats](http://blog.matthewrathbone.com/2011/04/19/a-warning-about-apache-thrifts-asynchronous-clients.html). 
 
 The asynchronous invocation feature of Thrift clients is not to be confused with **one-way** methods (declared in the IDL as returning `oneway void`). When such methods are invoked, the server will not even send a response to the client upon completing the operation; neither asynchronous nor synchronous client stubs will block the thread to wait for a response in this case.
 
-### Development Time
+### Code Generation
 
-#### Editing Thrift IDL files
-thrift4eclipse: http://thrift4eclipse.sourceforge.net/updatesite/
+Thrift ships with the command-line tool `thrift`, which is responsible for generating platform-specific code from the IDL files. See `thrift -help` for the command line syntax.
 
-#### Code Generation
-Maven integration
+This code generation step can be considered as a stage in the build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Maven integration is described below.
 
-http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/
+In order to use Thrift in a Maven-based Java build, one has to indicate that the `maven-thrift-plugin` is to be used, the phases of the build lifecycle at which Maven should invoke it, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Maven seeks `.thrift` files for code generation in the source folder `src/main/thrift`, and puts the resulting code into `target/generated-sources/thrift`. 
 
-http://amilamanoj.blogspot.hu/2012/02/using-apache-thrift-with-maven.html
+To support development using m2e in Eclipse, the Thrift-related project lifecycle phases of Eclipse and Maven should be harmonized as well. 
 
-## See also
+The following `pom.xml` snippet is a working Maven/m2e setup for developing and building Java Thrift projects:
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.thrift.tools</groupId>
+				<artifactId>maven-thrift-plugin</artifactId>
+				<version>0.1.11</version>
+
+				<executions>
+					<execution>
+						<id>thrift-sources</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>thrift-test-sources</id>
+						<phase>generate-test-sources</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+					</execution>
+				</executions>
+
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<!--This plugin's configuration is used to store Eclipse m2e settings 
+					only. It has no influence on the Maven build itself. -->
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.apache.thrift.tools
+										</groupId>
+										<artifactId>
+											maven-thrift-plugin
+										</artifactId>
+										<versionRange>
+											[0.1.11,)
+										</versionRange>
+										<goals>
+											<goal>compile</goal>
+											<goal>testCompile</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<execute>
+											<runOnIncremental>true</runOnIncremental>
+										</execute>
+									</action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.apache.thrift</groupId>
+			<artifactId>libthrift</artifactId>
+			<version>0.9.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-log4j12</artifactId>
+			<version>1.5.8</version>
+		</dependency>
+		<dependency>
+		    <groupId>com.google.guava</groupId>
+		    <artifactId>guava</artifactId>
+		    <version>18.0</version>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.12</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+For further reading and "hello world" examples, see the following blog posts:
+ * <http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/>
+ * <using-apache-thrift-with-maven.html>
+
+## Related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift
  * [Flat Buffers](https://google.github.io/flatbuffers/) 
  * [Cap’n Proto](https://capnproto.org/)
- * XML, RDF (crosslinks possible)
- * JSON, YAML, etc. (crosslinks not supported by default, no schema)
 
 ## Self-evaluation questions
 
@@ -124,4 +222,9 @@ http://amilamanoj.blogspot.hu/2012/02/using-apache-thrift-with-maven.html
  * Can Thrift Types represent arbitrary graph structures?
  * Build a Thrift Type describing a file system hierarchy (named, nested folders containing named files).
  * What is a one-way method? How is the signature of such methods constrained?
- * What is the difference between one-way methods and asynchronous method invocation?  
+ * What is the difference between void-typed methods, one-way methods and asynchronous method invocation?  
+ * What considerations should be made when a Thrift server handler code acts as a (synchronous) Thrift client?
+ * What is the purpose of the TTransport layer? Name at least two different transport methods supported by Thrift.
+ * What is the purpose of the TProtocol layer? Name at least two different protocol methods supported by Thrift.
+ * What components are necessary to assemble a Thrift server? Are they provided by the Thrift library, generated from the IDL, or written manually case by case?
+ * How does the Thrift server process a request, and which component is responsible for which step? Draw a process model! You can use UML Activity Diagram or any similar process modeling language.

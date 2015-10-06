@@ -6,13 +6,13 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 
 [Apache Thrift](https://thrift.apache.org/) is an open-source multi-platform RMI framework that:
 
-* provides a standard textual file format **.thrift** for the declarative description of services, including
+* provides a standard textual file format `.thrift` for the declarative description of services, including
  * named service interfaces,
  * method signatures provided by each interface,
  * rich data structures describing information usable as method arguments, return values or exceptions
  * numerical identifiers to facilitate the evolution of interfaces over time while retaining compatibility. 
 * provides server-side and client-side libraries on multiple platforms that serve as communication middleware for RMI.
-* code generators for these platforms that derive server stubs and client stubs from the .thrift description, so that 
+* code generators for these platforms that derive server stubs and client stubs from the `.thrift` description, so that 
  * the generated thrift protocol data structures behave as native data structures in each supported programming language,
  * method invocation on the client side is as easy and similar to simple local method invocation as possible,
  * producing service code is a matter of filling in business logic in the handler method.
@@ -56,7 +56,7 @@ For example, `map<string,i64>` can be used as a parameter / field / return value
 
 Thrift, like several other IDL languages, is designed with the eventual evolution of the interface in mind. The general wisdom is that most struct fields should be marked as `optional` (with the possible exception of some absolutely mandatory ID fields); among other benefits (such as being able to dump partially constructed data objects to files), this enables future versions of the service to introduce new fields to the struct and deprecate older, obsolete ones; all the while retaining wire **compatibility** with older version clients and read compatibility with files serialized from previous versions of the struct. 
 
-This level of compatibility requires a unique identifier assigned to each field of the struct to achieve serialization and deserialization compatibility across different versions of the .thrift file. Thrift employs **numerical ID**s (directly specified in the language) instead of simply using the field names as serialization identifiers; this has a number of benefits including a more concise wire format, and resilience to renaming / typo fixing. This is why it is common practice for Thrift IDL files to explicitly specify such numerical IDs as field identifiers and in other places (e.g. method parameters). It is conventional to use a consecutive sequence of ascending natural numbers; but there are use cases where non-consecutive numbers (e.g. hash values or revision codes) are preferred for various reasons.
+This level of compatibility requires a unique identifier assigned to each field of the struct to achieve serialization and deserialization compatibility across different versions of the `.thrift` file. Thrift employs **numerical ID**s (directly specified in the language) instead of simply using the field names as serialization identifiers; this has a number of benefits including a more concise wire format, and resilience to renaming / typo fixing. This is why it is common practice for Thrift IDL files to explicitly specify such numerical IDs as field identifiers and in other places (e.g. method parameters). It is conventional to use a consecutive sequence of ascending natural numbers; but there are use cases where non-consecutive numbers (e.g. hash values or revision codes) are preferred for various reasons.
 
 #### Inheritance and Polymorphism
 
@@ -122,6 +122,7 @@ To support development using m2e in Eclipse, the Thrift-related project lifecycl
 
 The following `pom.xml` snippet is a working Maven/m2e setup for developing and building Java Thrift projects:
 
+```xml
 	<build>
 		<plugins>
 			<plugin>
@@ -212,6 +213,7 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
+```
 
 For a "hello world" example with Thrift and Maven, see [this blog post](http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/) (note that the post is older and uses an obsolete version of the Maven plug-in).
 
@@ -224,7 +226,7 @@ For a "hello world" example with Thrift and Maven, see [this blog post](http://w
 
  * What is the purpose of RPC/RMI frameworks?
  * What elements/features does Thrift have to provide separately for each supported platform?
- * What are the most important elements specified in a .thrift file?
+ * What are the most important elements specified in a `.thrift` file?
  * For what purpose does Thrift include typedefs, and how do they work?
  * Why are struct fields numbered in Thrift?
  * How does Thrift support the evolution of interfaces (especially data structures) over time?

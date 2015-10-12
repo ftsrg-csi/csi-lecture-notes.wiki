@@ -235,7 +235,7 @@ For a "hello world" example with Thrift and Maven, see [this blog post](http://w
  * What is a one-way method? How is the signature of such methods constrained?
  * What is the difference between void-typed methods, one-way methods and asynchronous method invocation?  
  * What are the performance consequences when Thrift services call each other, i.e. the handler code of a Thrift server acts as a (synchronous) Thrift client?
- * What is the purpose of the TTransport layer? Name at least two different transport methods supported by Thrift.
- * What is the purpose of the TProtocol layer? Name at least two different protocol methods supported by Thrift.
+ * What is the purpose of the TTransport layer? Name at least two different transport layer alternatives supported by Thrift.
+ * What is the purpose of the TProtocol layer? Name at least two different protocol layer alternatives supported by Thrift.
  * What components are necessary to assemble a Thrift server? Are they provided by the Thrift library, generated from the IDL, or written manually case by case?
  * How does the Thrift server process a request, and which component is responsible for which step? Draw a process model! You can use UML Activity Diagram or any similar process modeling language.

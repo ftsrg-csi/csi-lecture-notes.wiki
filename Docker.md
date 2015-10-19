@@ -17,14 +17,14 @@ There are many types and subtypes of virtualization, from which the most common 
 Platform level virtualization runs a whole operating system on a virtualization software as shown on figure 1.
 Just think about VMware Player, Oracle VirtualBox, DOSBox or any hyper-visors (operating system for running virtual machines) such as VMware ESXi or Hyper-V to name the most popular technologies.
 
-![Platform level virtualization](docker/vm)
+![Platform level virtualization](docker/vm.png)
 [source](https://www.docker.com/whatisdocker)
 
 Operating-system-level virtualization *uses the same kernel* as the host operating system as shown on figure 2.
 These operating systems, which share the same kernel are called (software) containers.
 Applications can be installed and can be run in the same way as on a full operating system.
 
-![Operating system level virtualization](docker/container)
+![Operating system level virtualization](docker/container.png)
 [source](https://www.docker.com/whatisdocker)
 
 Advantages of OS level virtualization:
@@ -39,7 +39,7 @@ Disadvantages
 
 # Docker
 
-![Docker logo](docker/docker-logo)
+![Docker logo](docker/docker-logo.png)
 
 [Docker](http://docker.com) is an emerging, [open-source](https://github.com/docker) OS level virtualization technology primarly for Unix systems and is written in the Go programming language.
 Installing it needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). 

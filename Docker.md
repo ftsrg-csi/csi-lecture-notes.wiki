@@ -137,14 +137,14 @@ In the previous laboratory, you created a distributed version of the running exa
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 
-_To finish the laboratory_ you have to commit your Dockerfile(s) to you Github repository (don't push it to the public Docker Hub) and write a documentation in a wiki page.
+**To finish the laboratory** you have to commit your Dockerfile(s) to you Github repository (don't push it to the public Docker Hub) and write a documentation in a wiki page.
 Please provide some details on what was the main steps you took in finishing the laboratory and what were the difficulties you had to face.
 Also provide brief comments where needed in the Dockerfile.
 We will try out your docker images, hence make sure it works perfectly.
 
-_To get a full grade_, you have to separate you service into at least two container.
+**To get a full grade**, you have to separate you service into at least two container.
 
-_Not required for full grade_: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
+**Not required for full grade**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
 
 # Related technologies
 
@@ -167,12 +167,12 @@ Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology),
 
 # Questions
 
-1) What is the difference between the platform and OS level virtualization?
-1) In what language Docker is written?
-1) What is the difference between a container and an image?
-1) List 3 Docker commands and tell what they do!
-1) What is the Dockerfile?
-1) What is the purpose of the ADD and EXPOSE commands?
-1) What is Docker Hub?
-1) What are microservices?
-1) Where you can use Docker effectively?
+1. What is the difference between the platform and OS level virtualization?
+1. In what language Docker is written?
+1. What is the difference between a container and an image?
+1. List 3 Docker commands and tell what they do!
+1. What is the Dockerfile?
+1. What is the purpose of the ADD and EXPOSE commands?
+1. What is Docker Hub?
+1. What are microservices?
+1. Where you can use Docker effectively?

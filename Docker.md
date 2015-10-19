@@ -6,10 +6,10 @@ Author: András Szabolcs Nagy
 # Introduction
 
 In this course, we will learn:
-1) what is operating-system-level virtualization or container-based virtualization,
-1) what are the currently available OS level virtualization technologies,
-1) how recent technologies can be used in software development,
-1) the docker technology.
+1. what is operating-system-level virtualization or container-based virtualization,
+1. what are the currently available OS level virtualization technologies,
+1. how recent technologies can be used in software development,
+1. the docker technology.
 
 # Operating-system-level virtualization
 

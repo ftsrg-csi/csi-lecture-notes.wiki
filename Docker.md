@@ -142,7 +142,7 @@ Please provide some details on what was the main steps you took in finishing the
 Also provide brief comments where needed in the Dockerfile.
 We will try out your docker images, hence make sure it works perfectly.
 
-**To get a full grade**, you have to separate you service into at least two container.
+**To get a full grade**, you have to separate your services into at least two container.
 
 **Not required for full grade**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
 

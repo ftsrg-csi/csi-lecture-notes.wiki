@@ -39,7 +39,7 @@ Disadvantages
 
 # Docker
 
-![Docker logo](docker/docker-logo.png)
+![Docker logo](docker/Docker-logo.png)
 
 [Docker](http://docker.com) is an emerging, [open-source](https://github.com/docker) OS level virtualization technology primarly for Unix systems and is written in the Go programming language.
 Installing it needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). 

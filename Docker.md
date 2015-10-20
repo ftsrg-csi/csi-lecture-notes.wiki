@@ -63,7 +63,7 @@ For more details look at the [documentation](https://docs.docker.com/installatio
 * A container will preserve the changes made to it if the container is stopped and started again.
 * Images can be preconfigured and shared via a text file called **Dockerfile**.
 * Images are built on top of each other, called **layers**.
-* Each image and container has a unique hexadecimal ID
+* Each image and container has a unique hexadecimal ID.
 
 Please also go through [this getting started tutorial](https://docs.docker.com/linux/started/).
 If you can, do the instructions and try out Docker.
@@ -72,10 +72,7 @@ If you can, do the instructions and try out Docker.
 
 ## Configure a Docker image
 
-A Docker image can be created with a configuration file called _Dockerfile_.
-When you create and start a new container (virtual machine), the docker framework 
-
-[A simple Dockerfile tutorial.](https://docs.docker.com/linux/step_four/)
+A Docker image can be created with a configuration file called _Dockerfile_. Please read [this tutorial](https://docs.docker.com/linux/step_four/) to understand its structure, if haven't already done so.
 
 You can find the full reference [here](https://docs.docker.com/reference/builder/).
 You may need it through out the laboratory.
@@ -85,7 +82,7 @@ Also you may want to check the [best practices](https://docs.docker.com/articles
 ## Docker Hub
 
 At [Docker Hub](https://hub.docker.com) you can share these configuration files with others.
-It worths to explore a bit what images are available publicly.
+It's worth to explore a bit what images are available publicly.
 For example there are images for a simple Ubuntu with only Java installed or even complette LAMP servers.
 Also you can check their _Dockerfiles_ on-line and learn from them.
 
@@ -94,9 +91,9 @@ Also you can check their _Dockerfiles_ on-line and learn from them.
 
 # Why use these technologies
 
-The followings are from [this](http://martinfowler.com/articles/microservices.html) post. It worths reading at least the titles.
+The followings are from [this](http://martinfowler.com/articles/microservices.html) post. It's worth reading at least the titles.
 
-In short, the **microservice** architectural style is an approach to develope a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP API.
+In short, the **microservice** architectural style is an approach to develop a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP API.
 These services are built around business capabilities and independently deployable by fully automated deployment machinery.
 There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
@@ -119,7 +116,7 @@ Docker-like frameworks make a microservices architecture easy to deploy and main
 
 * Development environment: developers may only need to execute a docker command to get a full development environment of a project or to get a test data base up and running on their machine.
 * Test environment for integration test. 
-* Production environment: after integration test, the images can be deployed in production environment.
+* Production environment: after integration test, the images can be deployed in production environment with the same process.
 
 
 ![Docker in test then production environment](docker/docker-in-production.png)

@@ -58,7 +58,7 @@ For more details look at the [documentation](https://docs.docker.com/installatio
 * Multiple **containers** can run from the same **image**.
 * `docker images` lists the available images.
 * `docker ps [-a]` lists the containers and their status.
-* You can `pull` images from the Docker Hub repository, e.g. `docker pull ununtu` will download an image called ubuntu.
+* You can `pull` images from the Docker Hub repository, e.g. `docker pull ubuntu` will download an image called ubuntu.
 * `docker run [image-name]` will `create` and `start` a new container (also pulls the image if not present).
 * A container will preserve the changes made to it if the container is stopped and started again.
 * Images can be preconfigured and shared via a text file called **Dockerfile**.
@@ -101,10 +101,7 @@ These services are built around business capabilities and independently deployab
 There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
 
 Advantages over a monolithic architecture
-* Flexibility: services (components) are independently 
-** deployable, 
-** replaceable and 
-** upgradeable.
+* Flexibility: services (components) are independently deployable, replaceable and upgradeable.
 * Services organized around business capability. Consequently the teams are cross-functional, including the full range of skills required for the development (e.g. user-experience, database, and project management).
 * Services are more like products rather than projects.
 * Better fault tolerance if services designed to tolerate the failure of other services.
@@ -162,7 +159,7 @@ Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology),
 
 ## Other
 
-[Vagrant](https://www.vagrantup.com/) has very similar services you have learnt in docker but it works with platform level virtualization (by default with Virtual box, but can work with VMware too with commercial plugins).
+[Vagrant](https://www.vagrantup.com/) has very similar services you have learnt in Docker but it works with platform level virtualization (by default with Virtual box, but can work with VMware too with commercial plugins).
 
 
 # Questions
@@ -175,4 +172,4 @@ Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology),
 1. What is the purpose of the ADD and EXPOSE commands?
 1. What is Docker Hub?
 1. What are microservices?
-1. Where you can use Docker effectively?
+1. Where can you use Docker effectively?

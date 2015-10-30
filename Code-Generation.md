@@ -15,6 +15,7 @@ Data-flow diagram
 =================
 Todo: DFD tutorial
 
+![Data-flow Diagram of the Document Similarity Estimation](code-generation/DFD.png)
 
 Multithread java workflow
 =================

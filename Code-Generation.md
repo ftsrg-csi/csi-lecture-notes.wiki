@@ -75,7 +75,22 @@ Todo with linked tutorials
 
 Template-based code generation in Xtend
 =================
-Todo with linked tutorials
+Xtend is a java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files, while java expressions between the guillemot characters (```« »```) are evaluated as strings and concatenated to the output. Therefore, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string.
+
+```java
+def someHTML(WorkerNode worker) '''
+public class Worker_«worker.name» extends WorkerNode{
+  xxx
+}
+'''
+```
+
+There are several construct in Xtend to create complex templates:
+* Conditionally included parts can be specified in ```«IF condition» xxx «ENDIF»``` structures
+* Lists can be generated with loop expressions ```«FOR i : Collection SEPARATOR ", "» xxx «ENDFOR»```
+
+For the complete documentation, please read the following short section about template expressions in XTend:
+http://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates
 
 Exercises
 =================
@@ -87,9 +102,5 @@ Exercises
 1. Run the tests.
 
 Questions
-=================
-Todo
-
-References
 =================
 Todo

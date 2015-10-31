@@ -26,9 +26,37 @@ A DFD consists of the following elements:
 
 For more information read the following tutorial slides: https://inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/bsc-t%C3%A1rgyak/rendszermodellez%C3%A9s/13/Adatfolyamhalok.pdf
 
-Multithread java workflow
+Overview of the template based code generation
 =================
-Todo: intro
+A generic code generation scenario is illustrated in the following diagram. Dependency relation are denoted by dotted line, the double lined arrow shows the workflow of the code generation process.
+![Overview of the code generation](code-generation/overview.png)
+
+* **Platform Independent Model (PIM):** A generic model, that is independent of the specific technological platform used to implement it. In our case, this model should consist of only data-flow specific concepts.
+
+* **Generator Model:** A new generator model extends the previous model with the necessary platform-specific information to generate functioning java code. Ideally, the same PIM could be used with multiple generator models to generate code for different platforms (like Java and C#).
+
+* **Code Generator Templates:** Code generator takes models as an inputs, and produces textual software artifacts like system configuration or source code as output. Typically, the output text has a well-defined, repeating structure. For example, the presented multithreaded java workflow code is structured as follows:
+  * a ```package``` definition
+  * an ```import``` section (which refers to the input and output types)
+  * a ```class``` declaration
+  * blocking queues for each inputs
+  * the implementation of the ```transform``` function
+
+ The developer is able to specify the transformation using template based code generators. Using templates is a convenient and maintainable way to specify the structure of the output code.
+
+* **Generated Code:** The generated source code is used as manually written code. However, it is *highly recommended to separate the generated and manually created files*, i.e. use two ```src``` and ```src-gen``` folders.
+
+* **Base Code:** The generated code may use or refer to previously created classes. In our example, each generated working node has a common superclass called ```WorkerNode```.
+
+* **Extension and Glue Code:** The generated code may have parts which are to be manually filled. For example, in the previously illustrated code the implementation of the body of the ```transform``` method would be manually written. But, as mentioned before, mixing manually written code with generated one is considered bad practice. In order to tackle this problem, (i) extendable code have to be generated, (ii) the manual code have to be implemented into its own classes, and finally (iii) the manual code have to be linked to the extendable generated code. The code responsible for linking the generated code with manually developed code fragments called glue code.
+
+EMF metamodels
+=================
+EMF is a metamodelling framework for developing domain-specific languages. in his laboratory, we assume that you are familliar with creating EMF metamodels. Otherwise, consult with our previous tutorial: https://github.com/FTSRG/lecture-notes/wiki/2015_emf
+
+Template-based code generation in Xtend
+=================
+For your first laboratory named "Többszálú alkalmazások fejlesztése Java nyelven" you have created a multithread implementation of a Document Similarity Estimation process.
 
 ```java
 package ...
@@ -52,38 +80,6 @@ public class Worker_A extends WorkerNode{
 }
 ```
 
-Todo: Lambda expression in java 8
-
-Overview of the template based code generation
-=================
-A generic code generation scenario is illustrated in the following diagram. Dependency relation are denoted by dotted line, the double lined arrow shows the workflow of the code generation process.
-![Overview of the code generation](code-generation/overview.png)
-
-* **Platform Independent Model (PIM):** A generic model, that is independent of the specific technological platform used to implement it. In our case, this model should consist of only data-flow specific concepts.
-
-* **Generator Model:** A new generator model extends the previous model with the necessary platform-specific information to generate functioning java code. Ideally, the same PIM could be used with multiple generator models to generate code for multiple platforms (like Java and C#).
-
-* **Code Generator Templates:** Code generator takes models as an inputs, and produces textual software artifacts like system configuration or source code as output. Typically, the output text has a well-defined, repeating structure. For example, the presented multithreaded java workflow code is structured as follows:
-  * a ```package``` definition
-  * an ```import``` section (which refers to the input and output types)
-  * a ```class``` declaration
-  * blocking queues for each inputs
-  * the implementation of the ```transform``` function
-
- The developer is able to specify the transformation using template based code generators. Using templates is a convenient and maintainable way to specify the structure of the output code.
-
-* **Generated Code:** The generated source code is used as manually written code. However, it is *highly recommended to separate the generated and manually created files*, i.e. use two ```src``` and ```src-gen``` folders.
-
-* **Base Code:** The generated code may use or refer to previously created classes. In our example, each generated working node has a common superclass called ```WorkerNode```.
-
-* **Extension and Glue Code:** The generated code may have parts which are to be manually filled. For example, in the previously illustrated code the implementation of the body of the ```transform``` method would be manually written. But, as mentioned before, mixing manually written code with generated one is considered bad practice. In order to tackle this problem, (i) extendable code have to be generated, (ii) the manual code have to be implemented into its own classes, and finally (iii) the manual code have to be linked to the extendable generated code. The code responsible for linking the generated code with manually developed code fragments called glue code.
-
-EMF metamodels
-=================
-Todo with linked tutorials
-
-Template-based code generation in Xtend
-=================
 Xtend is a java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files, while java expressions between the guillemot characters (```« »```) are evaluated as strings and concatenated to the output. Therefore, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string.
 
 ```java
@@ -112,4 +108,6 @@ Exercises
 
 Questions
 =================
-Todo
+1. What is the difference between the platform-independent model and the generator model?
+
+1.

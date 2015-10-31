@@ -13,9 +13,18 @@ How to prepare to this laboratory
 
 Data-flow diagram
 =================
-Todo: DFD tutorial
+The notation of *Data-flow diagrams* (DFDs) are widely used for designing parallel, concurrent or asynchronous systems.
+An example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
 ![Data-flow Diagram of the Document Similarity Estimation](code-generation/DFD.png)
+
+A DFD consists of the following elements:
+* **Data transformation nodes**, which transforms inputs to output. For example, the Tokenize process transforms Strings to Lists of Strings. Important to note that a node may has multiple instances in a diagram, for example there are two Tokenizer in the process.
+* Each node has some uniquely named **input pin**, which takes inputs from a specific type. For example, the Scalar Product node has two input pins called "a" and "b", each accepting Vectors. When all input are available for a document, the inputs can be processed and transformed by the Nodes.
+* Each node has a specified **output** type.
+* The input pins and the outputs are connected by dedicated **channels**, which forwards the output of a node to an input node. The output of a node can be used by multiple inputs, in this case each input pin gets the output. For example, the shingles of a document are processed by two different Scalar product nodes.
+
+For more information read the following tutorial slides: https://inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/bsc-t%C3%A1rgyak/rendszermodellez%C3%A9s/13/Adatfolyamhalok.pdf
 
 Multithread java workflow
 =================

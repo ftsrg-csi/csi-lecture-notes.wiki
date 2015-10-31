@@ -108,6 +108,12 @@ Exercises
 
 Questions
 =================
+1. A Data-flow diagram consists of what elements?
+1. Create a Data-flow diagram that compares the number of words in two ```String```. Build your diagram from the following nodes:
+  * **Tokenize**: transforms ```String```s to ```Lists of String``` by splitting the document to words.
+  * **Compare**: compares two ```List```s ```a``` and ```b```, and decides if ```a``` has less elements than ```b```.
 1. What is the difference between the platform-independent model and the generator model?
-
-1.
+1. How do you create an conditional part in Xtend templates? Create a template, that gets a ```String``` parameter called ```name```, and
+  * if it is not ```null``` writes it,
+  * but if ```name``` is null then writes ```"Unknown"```.
+1. How do you create iterations in Xtend templates? Create a template that gets a list of ```Strings```, and the output is the elements of the list separated by commas (,).

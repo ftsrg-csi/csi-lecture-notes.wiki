@@ -362,7 +362,7 @@ Assuming linear relationship between two numeric variables `X` and `Y`, we are s
 Both criteria can be extracted from the output of the `lm` function: residuals are stored in `fit$residuals`, R-square value is presented in the `summary` (call `summary(fit)`).
 
 ## Questions
-* A linear relationship is suspected between `q` and `w`. Estimate the slope and the interception of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
+* A linear relationship is suspected between `q` and `w`. Estimate the slope and the intercept of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
 
 ![](eda/exercise1.png)
 

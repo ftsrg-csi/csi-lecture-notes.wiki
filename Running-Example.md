@@ -28,16 +28,19 @@ In case the granularity of tokenization is words (w-shingling), blocks are defin
 
 If the specified shingle size is `n`, then a block `B` consisting of tokens `B[i]`, with `i` spanning `1...Length(B)`, will have the following shingles:
  * the inner complete shingle starting at position `j`, with `j` spanning `1...Length(B)-n+1`, is the tuple
+
    ```
    InnerShingle(B)[j] := <B[j], B[j+1], ..., B[j+n-1]>
    ```
- * the incomplete head shingle of length `j`, with `j` spanning `1...min(n-1, Length(B))`, is the tuple
+ * the incomplete head shingle of length `l`, with `l` spanning `1...min(n-1, Length(B))`, is the tuple
+
    ```
-   HeadShingle(B)[j] := <B[1], B[2], ..., B[j]>
+   HeadShingle(B)[l] := <B[1], B[2], ..., B[l]>
    ```
- * the incomplete tail shingle of length `j`, with `j` spanning `1...min(n-1, Length(B)-1)` (note the difference), is the tuple
+ * the incomplete tail shingle of length `l`, with `l` spanning `1...min(n-1, Length(B)-1)` (note the difference), is the tuple
+
    ```
-   TailShingle(B)[j] := <B[Length(B)-j+1], B[Length(B)-j+2], ..., B[Length(B)]>
+   TailShingle(B)[l] := <B[Length(B)-l+1], B[Length(B)-l+2], ..., B[Length(B)]>
    ```
 
 **Example**:  the document `I thank you!` has the following character bigram shingles:

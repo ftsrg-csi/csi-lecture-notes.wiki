@@ -19,6 +19,7 @@ Platform level virtualization runs a whole operating system on a virtualization 
 Just think about VMware Player, Oracle VirtualBox, DOSBox or any hyper-visors (operating system for running virtual machines) such as VMware ESXi or Hyper-V to name the most popular technologies.
 
 ![Platform level virtualization](docker/vm.png)
+
 [source](https://www.docker.com/whatisdocker)
 
 Operating-system-level virtualization *uses the same kernel* as the host operating system as shown on figure 2.
@@ -26,6 +27,7 @@ These operating systems, which share the same kernel are called (software) conta
 Applications can be installed and can be run in the same way as on a full operating system.
 
 ![Operating system level virtualization](docker/container.png)
+
 [source](https://www.docker.com/whatisdocker)
 
 Advantages of OS level virtualization:

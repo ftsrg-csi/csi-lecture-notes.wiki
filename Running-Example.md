@@ -6,7 +6,7 @@
 
 The recurring algorithmic problem used throughout this lab course is a simple method of estimating **similarity of text documents**, which forms the basis of various text mining techniques used in industry for detecting plagiarism, giving automated recommendations, finding related documents in a large repository, or classifying documents based on language and/or stylistic similarities within a language.
 
-Documents are processed as a sequence of **tokens**, where the **granularity** of tokens can either be whole words or individual characters. An **n-gram** is just a sequence of n consecutive tokens (characters or words) occuring in a document; very often, bigrams (`n = 2`) or trigrams (`n = 3`) are used. If adjacent n-grams collected from a **block** of text are allowed to overlap, they are called **shingles**, named after the overlapping ceramic shingles (tiles) that cover rooftops. So with e.g. `n = 4` and word-level granularity, the first four words (words no. 1-4) will form a shingle, words no. 2-5 form another one, as do words no. 3-6, etc., as a sliding window. Additionally, the first three words also count as an **incomplete** shingle, and so do the last three words; the first two words and the last two words are likewise shingles, and finally the first word as well as the last word are single-token shingles as well.
+Documents are processed as a sequence of **tokens**, where the **granularity** of tokens can either be whole words or individual characters. An **n-gram** is just a sequence of n consecutive tokens (characters or words) occuring in a document; very often, bigrams (`n = 2`) or trigrams (`n = 3`) are used. If adjacent n-grams collected from a **block** of text are allowed to overlap, they are called **shingles**, named after the overlapping ceramic shingles (tiles) that cover rooftops. So with e.g. `n = 4` and word-level granularity, the first four words (words no. 0-3) will form a shingle, words no. 1-4 form another one, as do words no. 2-5, etc., as a sliding window. Additionally, the first three words also count as an **incomplete** shingle, and so do the last three words; the first two words and the last two words are likewise shingles, and finally the first word as well as the last word are single-token shingles as well.
 
 Usually, the entire text of the document is broken down into blocks, and shingles are not allowed to stretch over adjacent blocks. Incomplete shingles thus form at the boundary between blocks, in addition to the beginning or at the end of the entire document. Blocks are defined as sentences in cases where whole words are considered as tokens, while individual words may serve as blocks if the tokens are of the granularity of single characters.
 
@@ -26,8 +26,8 @@ If the chosen granularity is character-level tokenization, then blocks are defin
 
 In case the granularity of tokenization is words (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such "sentence" blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) "sentence", with word separation as defined in the previous paragraph.
 
-If the specified shingle size is `n`, then a block `B` consisting of tokens `B[i]`, with `i` spanning `1...Length(B)`, will have the following shingles:
- * the inner complete shingle starting at position `j`, with `j` spanning `1...Length(B)-n+1`, is the tuple
+If the specified shingle size is `n`, then a block `B` consisting of tokens `B[i]`, with `i` spanning `0...Length(B)-1`, will have the following shingles:
+ * the inner complete shingle starting at position `j`, with `j` spanning `0...Length(B)-n`, is the tuple
 
    ```
    InnerShingle(B)[j] := ⟨B[j], B[j+1], ..., B[j+n-1]⟩
@@ -35,12 +35,12 @@ If the specified shingle size is `n`, then a block `B` consisting of tokens `B[i
  * the incomplete head shingle of length `l`, with `l` spanning `1...min(n-1, Length(B))`, is the tuple
 
    ```
-   HeadShingle(B)[l] := ⟨B[1], B[2], ..., B[l]⟩
+   HeadShingle(B)[l] := ⟨B[0], B[1], ..., B[l-1]⟩
    ```
  * the incomplete tail shingle of length `l`, with `l` spanning `1...min(n-1, Length(B)-1)` (note the difference), is the tuple
 
    ```
-   TailShingle(B)[l] := ⟨B[Length(B)-l+1], B[Length(B)-l+2], ..., B[Length(B)]⟩
+   TailShingle(B)[l] := ⟨B[Length(B)-l], B[Length(B)-l+1], ..., B[Length(B)-1]⟩
    ```
 
 **Example**:  the document `I thank you!` has the following character bigram shingles:

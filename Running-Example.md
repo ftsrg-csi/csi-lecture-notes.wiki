@@ -30,17 +30,17 @@ If the specified shingle size is `n`, then a block `B` consisting of tokens `B[i
  * the inner complete shingle starting at position `j`, with `j` spanning `1...Length(B)-n+1`, is the tuple
 
    ```
-   InnerShingle(B)[j] := <B[j], B[j+1], ..., B[j+n-1]>
+   InnerShingle(B)[j] := ⟨B[j], B[j+1], ..., B[j+n-1]⟩
    ```
  * the incomplete head shingle of length `l`, with `l` spanning `1...min(n-1, Length(B))`, is the tuple
 
    ```
-   HeadShingle(B)[l] := <B[1], B[2], ..., B[l]>
+   HeadShingle(B)[l] := ⟨B[1], B[2], ..., B[l]⟩
    ```
  * the incomplete tail shingle of length `l`, with `l` spanning `1...min(n-1, Length(B)-1)` (note the difference), is the tuple
 
    ```
-   TailShingle(B)[l] := <B[Length(B)-l+1], B[Length(B)-l+2], ..., B[Length(B)]>
+   TailShingle(B)[l] := ⟨B[Length(B)-l+1], B[Length(B)-l+2], ..., B[Length(B)]⟩
    ```
 
 **Example**:  the document `I thank you!` has the following character bigram shingles:

@@ -1,6 +1,3 @@
-* **Tájékoztató mérés: szeptember 7.**
-* **Java mérés: szeptember 14.**
-
 **Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, Nagy András Szabolcs, Semeráth Oszkár
 
 ### Többszálú alkalmazások fejlesztése Java nyelven

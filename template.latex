@@ -8,7 +8,6 @@
 \usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
-\usepackage{enumitem}
 \usepackage{adjustbox}
 % use microtype if available
 \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
@@ -112,6 +111,8 @@ $endif$
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 $if(numbersections)$
 $else$
 \setcounter{secnumdepth}{0}
@@ -138,7 +139,6 @@ $endif$
 \date{$date$}
 
 \sloppy
-\setlist{nosep}
 
 \begin{document}
 %$if(title)$

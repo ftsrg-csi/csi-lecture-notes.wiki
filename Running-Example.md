@@ -29,15 +29,15 @@ In case the granularity of tokenization is words (w-shingling), blocks are defin
 If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning 0...Length(*B*)-1, will have the following shingles:
  * the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*)-*n*, is the tuple
 
-   ![](running-example/inner-shingle.png)
+    ![](running-example/inner-shingle.png)
 
  * the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)), is the tuple
 
-   ![](running-example/head-shingle.png)
+    ![](running-example/head-shingle.png)
 
  * the incomplete tail shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)-1) (note the difference), is the tuple
 
-   ![](running-example/tail-shingle.png)
+    ![](running-example/tail-shingle.png)
 
 **Example**:  the document `I thank you!` has the following character bigram shingles:
 * `i` (head)

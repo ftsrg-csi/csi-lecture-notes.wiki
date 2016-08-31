@@ -26,12 +26,12 @@ If the chosen granularity is character-level tokenization, then blocks are defin
 
 In case the granularity of tokenization is words (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such "sentence" blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) "sentence", with word separation as defined in the previous paragraph.
 
-If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning *0...Length(B)-1*, will have the following shingles:
+If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning 0...Length(*B*)-1, will have the following shingles:
  * the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*)-*n*, is the tuple
 
    ![](running-example/inner-shingle.png)
 
- * the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*))*, is the tuple
+ * the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)), is the tuple
 
    ![](running-example/head-shingle.png)
 

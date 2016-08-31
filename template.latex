@@ -1,3 +1,6 @@
+% !TeX spellcheck = hu_HU
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
 \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$lang$,$endif$$if(papersize)$$papersize$,$endif$]{$documentclass$}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -5,7 +8,8 @@
 \usepackage{amssymb,amsmath}
 \usepackage{ifxetex,ifluatex}
 \usepackage{fixltx2e} % provides \textsubscript
-\usepackage{adjustbox} % Oszkar did this
+\usepackage{enumitem}
+\usepackage{adjustbox}
 % use microtype if available
 \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
 % use upquote if available, for straight quotes in verbatim environments
@@ -63,7 +67,7 @@ $endif$
 $if(tables)$
 \usepackage{longtable}
 $endif$
-$if(graphics)$
+
 \usepackage{graphicx}
 % We will generate all images so they have a width \maxwidth. This means
 % that they will get their normal width if they fit onto the page, but
@@ -79,7 +83,7 @@ $if(graphics)$
     \Oldincludegraphics[scale=0.6]{#1}%
 \end{adjustbox}
 }
-$endif$
+
 \ifxetex
   \usepackage[setpagesize=false, % page size defined by xetex
               unicode=false, % unicode breaks when used with xetex
@@ -131,9 +135,10 @@ $if(title)$
 \title{$title$}
 $endif$
 \author{$for(author)$$author$$sep$ \and $endfor$}
-%\date{$date$} % Gabor did this
+\date{$date$}
 
 \sloppy
+\setlist{nosep}
 
 \begin{document}
 %$if(title)$

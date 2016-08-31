@@ -1,0 +1,102 @@
+<p><strong>Author:</strong> Gábor Bergmann</p>
+<h2 id="estimating-text-similarity-by-shingling">Estimating Text Similarity by Shingling</h2>
+<h3 id="overview">Overview</h3>
+<p>The recurring algorithmic problem used throughout this lab course is a simple method of estimating <strong>similarity of text documents</strong>, which forms the basis of various text mining techniques used in industry for detecting plagiarism, giving automated recommendations, finding related documents in a large repository, or classifying documents based on language and/or stylistic similarities within a language.</p>
+<p>Documents are processed as a sequence of <strong>tokens</strong>, where the <strong>granularity</strong> of tokens can either be whole words or individual characters. An <strong>n-gram</strong> is just a sequence of n consecutive tokens (characters or words) occuring in a document; very often, bigrams (<code>n = 2</code>) or trigrams (<code>n = 3</code>) are used. If adjacent n-grams collected from a <strong>block</strong> of text are allowed to overlap, they are called <strong>shingles</strong>, named after the overlapping ceramic shingles (tiles) that cover rooftops. So with e.g. <code>n = 4</code> and word-level granularity, the first four words (words no. 0-3) will form a shingle, words no. 1-4 form another one, as do words no. 2-5, etc., as a sliding window. Additionally, the first three words also count as an <strong>incomplete</strong> shingle, and so do the last three words; the first two words and the last two words are likewise shingles, and finally the first word as well as the last word are single-token shingles as well.</p>
+<p>Usually, the entire text of the document is broken down into blocks, and shingles are not allowed to stretch over adjacent blocks. Incomplete shingles thus form at the boundary between blocks, in addition to the beginning or at the end of the entire document. Blocks are defined as sentences in cases where whole words are considered as tokens, while individual words may serve as blocks if the tokens are of the granularity of single characters.</p>
+<p>Furthermore, before extracting the shingles of a block, all capital letters are replaced by their lower case versions, as the concept of lower case / upper case distinction is considered as unnecessary noise for the purposes of document comparison.</p>
+<p>The core idea of shingling-based document comparison is that two documents can be considered similar if they mostly contain the same shingles, occurring in more or less the same relative proportions. A quantitative measure of such relatedness of documents is given by <strong>cosine similarity</strong>; ranging from 0 to 1, very similar documents will have a cosine similarity close to 1, while the value of 0 indicates complete dissimilarity (no common shingles). The cosine similarity value is the cosine of the angle between the <strong>occurrence vectors</strong> digested from each document. This occurrence vector of the document contains, for each possible shingle, the number of times that shingle was found in the document; so it is a vector embedded in an infinite-dimensional vector space spanned by the shingles as base vectors, hence the name. The cosine value is computed the exact same way it is done in 3-dimensional Euclidean geometry: by dividing the <strong>scalar product</strong> of the two vectors by the <strong>magnitude</strong> of each vector, where the magnitude of a vector is of course the square root of the scalar product of the vector with itself. An important property of cosine similarity is that a document (containing closed blocks) and another text consisting of multiple identical copies of the original document will be associated with occurrence vectors that are parallel and differ only by a scaling factor; thus their similarity will be maximal (1.0).</p>
+<p>Although in practice, a single document usually has to be compared against a repository of reference documents, here we only compare pairs of documents, eliminating the need for persistent storage and information retrieval aspects for the sake of simplicity. Likewise, the criteria given below for splitting the document into blocks and tokens are much simpler than those demanded by real-life applications.</p>
+<p>Students interested in text mining and document similarity based techniques can optionally learn more from the <a href="http://nlp.stanford.edu/IR-book/html/htmledition/irbook.html">literature on the general theory</a> and <a href="http://lucidworks.com/blog/whats-a-shingle-in-lucene-parlance/">off-the-shelf open source implementations</a>. However, such background knowledge will not be required for completing this laboratory course.</p>
+<h3 id="documents-blocks-tokens-and-shingles">Documents, blocks, tokens and shingles</h3>
+<p>For our purposes, a document is a string of characters.</p>
+<p>If the chosen granularity is character-level tokenization, then blocks are defined as words: the maximal nonempty substrings of the document consisting of alphanumeric characters of the English alphabet (<code>a-zA-Z0-9</code>). However, capital letters in words have to be replaced with their lower case forms. Tokens are defined as the individual characters making up the (lower case) word. To simplify the problem, special characters and letters of international alphabets are not considered as word-forming characters for the purposes of this lab course.</p>
+<p>In case the granularity of tokenization is words (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such &quot;sentence&quot; blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) &quot;sentence&quot;, with word separation as defined in the previous paragraph.</p>
+<p>If the specified shingle size is <code>n</code>, then a block <code>B</code> consisting of tokens <code>B[i]</code>, with <code>i</code> spanning <code>0...Length(B)-1</code>, will have the following shingles:</p>
+<ul>
+<li>the inner complete shingle starting at position <code>j</code>, with <code>j</code> spanning <code>0...Length(B)-n</code>, is the tuple</li>
+</ul>
+<p><code>InnerShingle(B)[j] := ⟨B[j], B[j+1], ..., B[j+n-1]⟩</code></p>
+<ul>
+<li>the incomplete head shingle of length <code>l</code>, with <code>l</code> spanning <code>1...min(n-1, Length(B))</code>, is the tuple</li>
+</ul>
+<p><code>HeadShingle(B)[l] := ⟨B[0], B[1], ..., B[l-1]⟩</code></p>
+<ul>
+<li>the incomplete tail shingle of length <code>l</code>, with <code>l</code> spanning <code>1...min(n-1, Length(B)-1)</code> (note the difference), is the tuple</li>
+</ul>
+<p><code>TailShingle(B)[l] := ⟨B[Length(B)-l], B[Length(B)-l+1], ..., B[Length(B)-1]⟩</code></p>
+<p><strong>Example</strong>: the document <code>I thank you!</code> has the following character bigram shingles:</p>
+<ul>
+<li><code>i</code> (head)<br /></li>
+<li><code>t</code> (head)<br /></li>
+<li><code>t</code>, <code>h</code><br /></li>
+<li><code>h</code>, <code>a</code><br /></li>
+<li><code>a</code>, <code>n</code><br /></li>
+<li><code>n</code>, <code>k</code><br /></li>
+<li><code>k</code> (tail)<br /></li>
+<li><code>y</code> (head)<br /></li>
+<li><code>y</code>, <code>o</code><br /></li>
+<li><code>o</code>, <code>u</code><br /></li>
+<li><code>u</code> (tail)</li>
+</ul>
+<p>Likewise, the document <code>Join me, and together, we can rule the galaxy as father and son! Come with me.</code> has the following trigram w-shingles:</p>
+<ul>
+<li><code>join</code> (head)<br /></li>
+<li><code>join</code>, <code>me</code> (head)<br /></li>
+<li><code>join</code>, <code>me</code>, <code>and</code><br /></li>
+<li><code>me</code>, <code>and</code>, <code>together</code><br /></li>
+<li><code>and</code>, <code>together</code>, <code>we</code><br /></li>
+<li><code>together</code>, <code>we</code>, <code>can</code><br /></li>
+<li><code>we</code>, <code>can</code>, <code>rule</code><br /></li>
+<li><code>can</code>, <code>rule</code>, <code>the</code><br /></li>
+<li><code>rule</code>, <code>the</code>, <code>galaxy</code><br /></li>
+<li><code>the</code>, <code>galaxy</code>, <code>as</code><br /></li>
+<li><code>galaxy</code>, <code>as</code>, <code>father</code><br /></li>
+<li><code>as</code>, <code>father</code>, <code>and</code><br /></li>
+<li><code>father</code>, <code>and</code>, <code>son</code><br /></li>
+<li><code>and</code>, <code>son</code> (tail)<br /></li>
+<li><code>son</code> (tail)<br /></li>
+<li><code>come</code> (head)<br /></li>
+<li><code>come</code>, <code>with</code> (head)<br /></li>
+<li><code>come</code>, <code>with</code>, <code>me</code><br /></li>
+<li><code>with</code>, <code>me</code> (tail)<br /></li>
+<li><code>me</code> (tail)</li>
+</ul>
+<h3 id="occurrence-vectors-scalar-products-and-cosine-similarity">Occurrence vectors, scalar products and cosine similarity</h3>
+<p>For a document <code>D</code> consisting of blocks <code>Block(D)[k]</code>, with <code>k</code> spanning <code>1...BlockCount(D)</code>, the occurrence vector is defined as a function that maps string tuples to nonnegative integers, counting the number of times a shingle occurs at different positions in any of the blocks (either as inner, head or tail shingle):</p>
+<pre><code>Vector(D) := s -&gt;
+  #{ k, j | InnerShingle(Block(D)[k])[j] = s } +
+  #{ k, j | HeadShingle(Block(D)[k])[j] = s } +
+  #{ k, j | TailShingle(Block(D)[k])[j] = s }</code></pre>
+<p>for any tuple of strings (potential shingle) <code>s</code>.</p>
+<p>For occurrence vectors <code>U</code> and <code>V</code>, the scalar product <code>U * V</code> is defined as the sum of products of individual coordinates at corresponding positions: <code>U ⋅ V := Σ U(s) V(s)</code> for <code>s</code> ranging over every tuple of strings.</p>
+<p>Finally, the cosine similarity <code>cos(U, V)</code> of two occurrence vectors is defined as <code>cos(U, V) := U ⋅ V / sqrt(U ⋅ U * V ⋅ V)</code>.</p>
+<p><strong>Implementation note</strong>: Although there are a (countably) infinite number of tuples formed of strings, the occurrence vector of a document of finite size will only have finitely many non-zero values, and thus it is possible to represent it using a finite data structure.</p>
+<p><strong>Implementation note</strong>: Although the scalar product is computed as the sum of an (countably) infinite number of terms, only nonzero terms contribute to the sum; thus it is sufficient to consider those terms where one (or, in fact, both) of the factors is non-zero. Practically speaking, it is sufficient to sum over those shingles that actually occur in one of the documents, of which there are finitely many.</p>
+<p><strong>Example</strong>: the document <code>Banana</code> has the following character bigram shingle occurrence vector:</p>
+<ul>
+<li><code>b</code> -&gt; 1<br /></li>
+<li><code>b</code>, <code>a</code> -&gt; 1<br /></li>
+<li><code>a</code>, <code>n</code> -&gt; 2<br /></li>
+<li><code>n</code>, <code>a</code> -&gt; 2<br /></li>
+<li><code>a</code> -&gt; 1</li>
+</ul>
+<p>The magnitude of this vector is <code>sqrt(1 + 1 + 4 + 4 + 1) = sqrt(11)</code>. On the other hand, the document <code>Ananas</code> is digested into the following vector:</p>
+<ul>
+<li><code>a</code> -&gt; 1<br /></li>
+<li><code>a</code>, <code>n</code> -&gt; 2<br /></li>
+<li><code>n</code>, <code>a</code> -&gt; 2<br /></li>
+<li><code>a</code>, <code>s</code> -&gt; 1<br /></li>
+<li><code>s</code> -&gt; 1</li>
+</ul>
+<p>This second vector has the same magnitude as the previous one. The scalar product of the two vectors is the summation of the following non-zero terms:</p>
+<ul>
+<li><code>1 * 1</code> (for shingle <code>a</code>)<br /></li>
+<li><code>2 * 2</code> (for shingle <code>a</code>, <code>n</code>)<br /></li>
+<li><code>2 * 2</code> (for shingle <code>n</code>, <code>a</code>)</li>
+</ul>
+<p>Thus the scalar product evaluates to 9. This makes the cosine similarity equal to <code>9 / sqrt(11 * 11) = 9 / 11</code>. Overall, one can say that the two documents <code>Banana</code> and <code>Ananas</code> are pretty similar.</p>
+<h3 id="programming-exercise">Programming exercise</h3>
+<p>The recurring programming task during this lab course will be to implement a software module (part of a hypothetical business-critical recommendation system) that can be invoked to compare two documents using cosine similarity, given the preferred granularity of tokenization and a choice of shingle length (parameter <code>n</code>). Students will first create a simple single-machine Java solution to this problem, and then, building upon their initial solution over the course of the semester, progress towards designing and realizing distributed systems of communicating functional modules / services connected by various integration middlewares.</p>
+<p>The following image gives an overview of the data flow between the various computation activities.</p>
+<p><img src="running-example/shingling_data_flow.png" alt="Shingling data flow" /></p>

@@ -1,8 +1,8 @@
-**Author:** Gábor Bergmann
+# Estimating Text Similarity by Shingling
 
-## Estimating Text Similarity by Shingling
+**Author:** Gábor Bergmann, Gábor Szárnyas
 
-### Overview
+## Overview
 
 The recurring algorithmic problem used throughout this lab course is a simple method of estimating **similarity of text documents**, which forms the basis of various text mining techniques used in industry for detecting plagiarism, giving automated recommendations, finding related documents in a large repository, or classifying documents based on language and/or stylistic similarities within a language.
 
@@ -18,7 +18,7 @@ Although in practice, a single document usually has to be compared against a rep
 
 Students interested in text mining and document similarity based techniques can optionally learn more from the [literature on the general theory](http://nlp.stanford.edu/IR-book/html/htmledition/irbook.html) and [off-the-shelf open source implementations](http://lucidworks.com/blog/whats-a-shingle-in-lucene-parlance/). However, such background knowledge will not be required for completing this laboratory course.
 
-### Documents, blocks, tokens and shingles
+## Documents, blocks, tokens and shingles
 
 For our purposes, a document is a string of characters.
 
@@ -78,7 +78,7 @@ Likewise, the document `Join me, and together, we can rule the galaxy as father 
 * `with`, `me` (tail)
 * `me` (tail)
 
-### Occurrence vectors, scalar products and cosine similarity
+## Occurrence vectors, scalar products and cosine similarity
 
 For a document `D` consisting of blocks `Block(D)[k]`, with `k` spanning `1...BlockCount(D)`, the occurrence vector is defined as a function that maps string tuples to nonnegative integers, counting the number of times a shingle occurs at different positions in any of the blocks (either as inner, head or tail shingle):
 ```
@@ -118,7 +118,7 @@ This second vector has the same magnitude as the previous one. The scalar produc
 
 Thus the scalar product evaluates to 9. This makes the cosine similarity equal to `9 / sqrt(11 * 11) = 9 / 11`. Overall, one can say that the two documents `Banana` and `Ananas` are pretty similar.
 
-### Programming exercise
+## Programming exercise
 
 The recurring programming task during this lab course will be to implement a software module (part of a hypothetical business-critical recommendation system) that can be invoked to compare two documents using cosine similarity, given the preferred granularity of tokenization and a choice of shingle length (parameter `n`). Students will first create a simple single-machine Java solution to this problem, and then, building upon their initial solution over the course of the semester, progress towards designing and realizing distributed systems of communicating functional modules / services connected by various integration middlewares.
 

@@ -12,7 +12,9 @@ As building a large software product is a complex task, all popular programming 
 
 ### Maven
 
-During the course, we will use [Apache Maven](https://maven.apache.org/), a declarative build automation tool. Maven embraces the paradigm of [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration), which means that typical build processes can be defined with a small amount of code.
+During the course, we will use [Gradle](https://gradle.org/), a build automation tool.
+
+Maven embraces the paradigm of [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration), which means that typical build processes can be defined with a small amount of code.
 
 #### Learning resources
 
@@ -22,7 +24,7 @@ If you wish to build Eclipse plug-ins, use the [Tycho](https://eclipse.org/tycho
 
 #### Alternatives
 
-Maven's main competitors are [Apache Ant](http://ant.apache.org/), [Gradle](https://gradle.org/) and [SBT](http://www.scala-sbt.org/). Building a simple project is quite straightforward with all modern build tools, but for more complicated, you have to factor a lot of requirements: supported for different languages (Scala, Xtend), platforms (OSGi), IDE integration and so on.
+Gradle's main competitors are [Apache Ant](http://ant.apache.org/), [Apache Maven](https://maven.apache.org/) and [SBT](http://www.scala-sbt.org/). Building a simple project is quite straightforward with all modern build tools, but for more complicated, you have to factor a lot of requirements: support for different languages (Scala, Kotlin, Xtend), platforms (OSGi), IDE integration and so on.
 
 ### Continuous Integration (CI)
 

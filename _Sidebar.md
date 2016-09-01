@@ -11,7 +11,8 @@
 1. [[Thrift]]
 1. [[Docker]]
 1. [[Code Generation]]
-1. ~~[[JMS]]~~
+
+~~[[JMS]]~~
 
 # Tutorials
 

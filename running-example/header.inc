@@ -1,3 +1,3 @@
-\documentclass[varwidth=25cm,convert={density=144}]{standalone}
+\documentclass[varwidth=25cm,convert={density=120}]{standalone}
 
 \usepackage{mathtools}

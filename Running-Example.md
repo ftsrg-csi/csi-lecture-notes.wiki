@@ -26,21 +26,23 @@ For our purposes, a document is a string of characters. As mentioned previously,
 
 * In case the **granularity of tokenization is words** (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such "sentence" blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) "sentence", with word separation as defined in the previous paragraph.
 
-If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning 0...Length(*B*)-1, will have the following shingles:
+If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning 0...Length(*B*) - 1, will have the following shingles:
 
-* the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*)-*n*, is the tuple
+* the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*) - *n*, is the tuple
 
     ![](running-example/inner-shingle.png)
 
-* the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)), is the tuple
+* the incomplete head shingle of length *l*, with *l* spanning 1...min(*n* - 1, Length(*B*)), is the tuple
 
     ![](running-example/head-shingle.png)
 
-* the incomplete tail shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)-1) (note the difference), is the tuple
+* the incomplete tail shingle of length *l*, with *l* spanning 1...min(*n* - 1, Length(*B*) - 1) (note the difference), is the tuple
 
     ![](running-example/tail-shingle.png)
 
-**Example**:  the document `I thank you!` has the following character **bigram shingles**:
+**Implementation note:** here, the shingles werete defined with inclusive endpoints. Do not forget to check the documentation of the method of your choice (e.g. the [subList](https://docs.oracle.com/javase/8/docs/api/java/util/List.html#subList-int-int-) method uses and *exclusive* high endpoint).
+
+**Example:**  the document `I thank you!` has the following character **bigram shingles**:
 
 * `i` (head)
 * `t` (head)
@@ -89,11 +91,11 @@ For occurrence vectors *U* and *V*, the scalar product *U ⋅ V* is defined as t
 
 Finally, the cosine similarity cos(*U*,*V*) of two occurrence vectors is defined as ![](running-example/cosine-similarity.png).
 
-**Implementation note**: Although there are a (countably) infinite number of tuples formed of strings, the occurrence vector of a document of finite size will only have finitely many non-zero values, and thus it is possible to represent it using a finite data structure.
+**Implementation note:** Although there are a (countably) infinite number of tuples formed of strings, the occurrence vector of a document of finite size will only have finitely many non-zero values, and thus it is possible to represent it using a finite data structure.
 
-**Implementation note**: Although the scalar product is computed as the sum of an (countably) infinite number of terms, only nonzero terms contribute to the sum; thus it is sufficient to consider those terms where one (or, in fact, both) of the factors is non-zero. Practically speaking, it is sufficient to sum over those shingles that actually occur in one of the documents, of which there are finitely many.
+**Implementation note:** Although the scalar product is computed as the sum of an (countably) infinite number of terms, only nonzero terms contribute to the sum; thus it is sufficient to consider those terms where one (or, in fact, both) of the factors is non-zero. Practically speaking, it is sufficient to sum over those shingles that actually occur in one of the documents, of which there are finitely many.
 
-**Example**: the document `Banana` has the following character bigram shingle occurrence vector:
+**Example:** the document `Banana` has the following character bigram shingle occurrence vector:
 
 * `b` -> 1
 * `b`, `a` -> 1

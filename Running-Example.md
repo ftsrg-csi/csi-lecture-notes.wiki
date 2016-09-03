@@ -4,7 +4,9 @@
 
 ## Overview
 
-$\alpha$
+\[ \alpha \]
+
+$ \beta $
 
 The recurring algorithmic problem used throughout this lab course is a simple method of estimating **similarity of text documents**, which forms the basis of various text mining techniques used in industry for detecting plagiarism, giving automated recommendations, finding related documents in a large repository, or classifying documents based on language and/or stylistic similarities within a language.
 

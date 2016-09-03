@@ -40,7 +40,7 @@ If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i
 
     ![](running-example/tail-shingle.png)
 
-**Implementation note:** here, the shingles werete defined with inclusive endpoints. Do not forget to check the documentation of the method of your choice (e.g. the [subList](https://docs.oracle.com/javase/8/docs/api/java/util/List.html#subList-int-int-) method uses and *exclusive* high endpoint).
+**Implementation note:** here, the shingles were defined with inclusive endpoints, i.e. an array that spans 1..3 has 3 elements. Do not forget to check the documentation of the method of your choice (e.g. the [subList](https://docs.oracle.com/javase/8/docs/api/java/util/List.html#subList-int-int-) method uses an *inclusive* low endpoint and an *exclusive* high endpoint).
 
 **Example:**  the document `I thank you!` has the following character **bigram shingles**:
 

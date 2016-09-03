@@ -5,7 +5,7 @@ pandoc EDA.md \
   --output=EDA.pdf \
   --table-of-contents \
   --variable=geometry:margin=0.5in \
-  --variable=course:"Critical Systems Integration" \
+  --variable=course:"Critical Systems Integration Laboratory" \
   --variable=title:"Data Analysis Techniques for Benchmark Evaluation" \
   --variable=documentclass:report \
   --template=template.latex \

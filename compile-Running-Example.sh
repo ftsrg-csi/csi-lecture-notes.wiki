@@ -5,7 +5,7 @@ pandoc Running-Example.md \
   --output=Running-Example.pdf \
   --table-of-contents \
   --variable=geometry:margin=1.1in \
-  --variable=course:"Critical Systems Integration" \
+  --variable=course:"Critical Systems Integration Laboratory" \
   --variable=title:"Running Example" \
   --variable=documentclass:report \
   --template=template.latex \

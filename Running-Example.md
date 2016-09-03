@@ -16,30 +16,32 @@ The core idea of shingling-based document comparison is that two documents can b
 
 Although in practice, a single document usually has to be compared against a repository of reference documents, here we only compare pairs of documents, eliminating the need for persistent storage and information retrieval aspects for the sake of simplicity. Likewise, the criteria given below for splitting the document into blocks and tokens are much simpler than those demanded by real-life applications.
 
-Students interested in text mining and document similarity based techniques can optionally learn more from the [literature on the general theory](http://nlp.stanford.edu/IR-book/html/htmledition/irbook.html) and [off-the-shelf open source implementations](http://lucidworks.com/blog/whats-a-shingle-in-lucene-parlance/). However, such background knowledge will not be required for complineting this laboratory course.
+Students interested in text mining and document similarity based techniques can optionally learn more from the [literature on the general theory](http://nlp.stanford.edu/IR-book/html/htmledition/irbook.html) and [off-the-shelf open source implementations](http://lucidworks.com/blog/whats-a-shingle-in-lucene-parlance/). However, such background knowledge will not be required for completing this laboratory course.
 
 ## Documents, blocks, tokens and shingles
 
-For our purposes, a document is a string of characters.
+For our purposes, a document is a string of characters. As mentioned previously, the **granularity** of tokens is either words or characters.
 
-If the chosen granularity is character-level tokenization, then blocks are defined as words: the maximal nonempty substrings of the document consisting of alphanumeric characters of the English alphabet (`a-zA-Z0-9`). However, capital letters in words have to be replaced with their lower case forms. Tokens are defined as the individual characters making up the (lower case) word. To simplify the problem, special characters and letters of international alphabets are not considered as word-forming characters for the purposes of this lab course.
+* If the chosen **granularity is character-level** tokenization, then blocks are defined as words: the maximal nonempty substrings of the document consisting of alphanumeric characters of the English alphabet (`a-zA-Z0-9`). However, capital letters in words have to be replaced with their lower case forms. Tokens are defined as the individual characters making up the (lower case) word. To simplify the problem, special characters and letters of international alphabets are not considered as word-forming characters for the purposes of this lab course.
 
-In case the granularity of tokenization is words (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such "sentence" blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) "sentence", with word separation as defined in the previous paragraph.
+* In case the **granularity of tokenization is words** (w-shingling), blocks are defined as the maximal nonempty substrings of the document separated by one or more full stop, exclamation or question mark characters (but not comma). However, capital letters in such "sentence" blocks are, once again, to be replaced with their lower case forms. Tokens are the words occurring in such a (lower case) "sentence", with word separation as defined in the previous paragraph.
 
 If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i]*, with *i* spanning 0...Length(*B*)-1, will have the following shingles:
- * the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*)-*n*, is the tuple
+
+* the inner complete shingle starting at position *j*, with *j* spanning 0...Length(*B*)-*n*, is the tuple
 
     ![](running-example/inner-shingle.png)
 
- * the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)), is the tuple
+* the incomplete head shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)), is the tuple
 
     ![](running-example/head-shingle.png)
 
- * the incomplete tail shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)-1) (note the difference), is the tuple
+* the incomplete tail shingle of length *l*, with *l* spanning 1...min(*n*-1, Length(*B*)-1) (note the difference), is the tuple
 
     ![](running-example/tail-shingle.png)
 
-**Example**:  the document `I thank you!` has the following character bigram shingles:
+**Example**:  the document `I thank you!` has the following character **bigram shingles**:
+
 * `i` (head)
 * `t` (head)
 * `t`, `h`
@@ -52,10 +54,11 @@ If the specified shingle size is *n*, then a block *B* consisting of tokens *B[i
 * `o`, `u`
 * `u` (tail)
 
-Likewise, the document `Join me, and together, we can rule the galaxy as father and son! Come with me.` has the following trigram w-shingles:
+Likewise, the document `Join me, and together, we can rule the galaxy as father and son! Come with me.` has the following **trigram w-shingles**:
+
 * `join` (head)
 * `join`, `me` (head)
-* `join`, `me`, `and`  
+* `join`, `me`, `and`
 * `me`, `and`, `together`
 * `and`, `together`, `we`
 * `together`, `we`, `can`
@@ -82,24 +85,24 @@ For a document *D* consisting of blocks Block(*D*)[*k*], with *k* spanning 1...B
 
 for any tuple of strings (potential shingle) *s*.
 
-For occurrence vectors *U* and *V*, the scalar product *U ⋅ V* is defined as the sum of products of individual coordinates at corresponding positions: ![](running-example/scalar-product.png)
- for *s* ranging over every tuple of strings.
+For occurrence vectors *U* and *V*, the scalar product *U ⋅ V* is defined as the sum of products of individual coordinates at corresponding positions: ![](running-example/scalar-product.png) for *s* ranging over every tuple of strings.
 
-Finally, the cosine similarity cos(*U*, *V*) of two occurrence vectors is defined as  ![](running-example/cosine-similarity.png).
+Finally, the cosine similarity cos(*U*,*V*) of two occurrence vectors is defined as ![](running-example/cosine-similarity.png).
 
 **Implementation note**: Although there are a (countably) infinite number of tuples formed of strings, the occurrence vector of a document of finite size will only have finitely many non-zero values, and thus it is possible to represent it using a finite data structure.
 
 **Implementation note**: Although the scalar product is computed as the sum of an (countably) infinite number of terms, only nonzero terms contribute to the sum; thus it is sufficient to consider those terms where one (or, in fact, both) of the factors is non-zero. Practically speaking, it is sufficient to sum over those shingles that actually occur in one of the documents, of which there are finitely many.
 
 **Example**: the document `Banana` has the following character bigram shingle occurrence vector:
+
 * `b` -> 1
 * `b`, `a` -> 1
 * `a`, `n` -> 2
 * `n`, `a` -> 2
 * `a` -> 1
 
-The magnitude of this vector is ![](running-example/magnitude.png)
-. On the other hand, the document `Ananas` is digested into the following vector:
+The magnitude of this vector is ![](running-example/magnitude.png). On the other hand, the document `Ananas` is digested into the following vector:
+
 * `a` -> 1
 * `a`, `n` -> 2
 * `n`, `a` -> 2
@@ -107,12 +110,12 @@ The magnitude of this vector is ![](running-example/magnitude.png)
 * `s` -> 1
 
 This second vector has the same magnitude as the previous one. The scalar product of the two vectors is the summation of the following non-zero terms:
+
 * `1 * 1` (for shingle `a`)
 * `2 * 2` (for shingle `a`, `n`)
 * `2 * 2` (for shingle `n`, `a`)
 
-Thus the scalar product evaluates to 9. This makes the cosine similarity equal to ![](running-example/result.png)
-. Overall, one can say that the two documents `Banana` and `Ananas` are pretty similar.
+Thus the scalar product evaluates to 9. This makes the cosine similarity equal to ![](running-example/result.png). Overall, one can say that the two documents `Banana` and `Ananas` are pretty similar.
 
 ## Programming exercise
 

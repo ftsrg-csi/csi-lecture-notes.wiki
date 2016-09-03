@@ -4,7 +4,7 @@ pandoc Running-Example.md \
   --from=markdown_github \
   --output=Running-Example.pdf \
   --table-of-contents \
-  --variable=geometry:margin=0.5in \
+  --variable=geometry:margin=1.1in \
   --variable=course:"Critical Systems Integration" \
   --variable=title:"Running Example" \
   --variable=documentclass:report \

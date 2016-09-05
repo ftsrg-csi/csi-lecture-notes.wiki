@@ -31,7 +31,7 @@ Gradle's main competitors are [Apache Ant](http://ant.apache.org/), [Apache Mave
 * [Jenkins](https://jenkins-ci.org/) (a fork of [Hudson](http://hudson-ci.org/)).
 * Cloud-based services, including [Travis CI](https://travis-ci.com/), [Shippable](https://shippable.com/), [CircleCI](https://circleci.com/).
 
-During this course, we will use GitHub for version control and [the commercial version of Travis CI](https://travis-ci.com/) for continuous integration. Note that the commerical version if available at <travis-ci.com> instead of <travis-ci.org>.
+During this course, we will use GitHub for version control and [the commercial version of Travis CI](https://travis-ci.com/) for continuous integration. Note that the commerical version if available at `travis-ci.com` instead of `travis-ci.org`.
 
 ### Eclipse integration
 

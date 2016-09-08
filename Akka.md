@@ -1,4 +1,4 @@
-Author: [Gábor Szárnyas](https://github.com/szarnyasg)
+**Author:** Gábor Szárnyas
 
 ### Introduction
 

@@ -15,7 +15,7 @@ The solution that students submit after the session has to meet the following cr
 ## Questions
 
 * Explain the following concept: type erasue / reification / PECS / covariance / invariance / contravariance / use-site variance / declaration site variance / heap pollution.
-* Give three code snippets that each explain a restriction on generic types in java.
+* Give three code snippets that each explain a restriction on generic types in Java.
 
 On this laboratory session, all questions will be selected from the list above. Answers are accepted both in English and Hungarian. The answers to the questions are provided among the references.
 

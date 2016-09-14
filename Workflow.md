@@ -8,7 +8,7 @@ To make the workflow engine type safe, the students have to utilize the programm
 
 The solution that students submit after the session has to meet the following criteria.
 
-* The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of action nodes that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node.
+* The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of action nodes that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. Note that the implementation of the workflow engine should be independent from any particular workflows, including the running example.
 * The solution has to be multi-threaded: the behavior of each action node has to be executed on a separate thread.
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
 

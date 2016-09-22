@@ -3,11 +3,26 @@
 **Author:** Ágnes Salánki
 
 ## How to read this document
-This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of the R language and briefly introduces the concept of linear regression.
+This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful R packages and briefly introduces the concepts of layered graphics and linear regression.
 
-The note may contain definitions and concepts (mostly related to previous Probability Theory studies) you may not be familiar with, but their solid knowledge _is a requirement for passing_. You can find links to Wikipedia articles or other sources in the text by these concepts; skimming them at least superficially is highly recommended.
+These are useful(and, of course, interesting) readings, however, not everything will be covered in the pre-laboratory test. Then what will be covered?
 
-The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is required before the laboratory session. Many good R _getting started_ tutorials are available, an excellent one is the [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2-3 and 5 will cover the material of the lab-starting test. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required.
+#Theory
+
+* Concept of long and wide data types: it is essential to know the difference between them and know how to use the R functions which are able to transform one into another.
+* Linear regression: what is it good for, what are the input and output of the 'lm' function, how to interpret the results?
+* Basics of visualization: what are boxplots, histograms and scatterplots?
+
+#Practice
+**Before the laboratory**, you have to perform a performance test on your implementation and save the results in a well-formed .csv file into this folder. At the beginning of the lab (while you are working on your pre-lab tests), a collector function will create one large data frame from your files, this will be your input data set to analyze. Without your uploaded benchmark file, you will not be allowed to start the lab.
+
+## If you would like to be able to start the laboratory
+
+The primary coding language of this laboratory is R. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of R syntax is highly recommended before the laboratory session. If you have never used the language, please consider to gain some experience. Many good R _getting started_ tutorials are available, an excellent one is the [Introduction to R](https://www.datacamp.com/courses/free-introduction-to-r) by Datacamp. It contains six chapters (~4 hours altogether), 1-2 and 5 are about basic variable assignment and the most important data type called data frame. Covering these chapters should be enough to start some basic analysis. Datacamp offers an interactive framework for learning R, thus, no prior installation of R is required, you will only need a browser.
+
+## If you would like to arrive perfectly prepared
+
+As you will see, visualization is a key component 
 
 ## Running example
 A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the _similarity metric_ (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)

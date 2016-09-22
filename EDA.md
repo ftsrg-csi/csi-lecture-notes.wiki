@@ -295,7 +295,8 @@ Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processin
 The long format allows the exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculating e.g. the sum of the times or for the analysis of only one attribute.
 
 As a conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
-Fortunately, there is a package called `reshape2` which allows these transformations between the long and wide formats with two functions: `melt` and `dcast`.
+
+Fortunately, there are two packages called `reshape2` and `tidyr` which allows these transformations between the long and wide formats with functions: `reshape2::melt` and `reshape2::dcast` and .
 
 Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can extremely speed up the analysis and development process.
 

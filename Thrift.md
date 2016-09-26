@@ -217,6 +217,14 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 
 For a "hello world" example with Thrift and Maven, see [this blog post](http://www.doublecloud.org/2014/01/apache-thrift-hello-world-sample/) (note that the post is older and uses an obsolete version of the Maven plug-in).
 
+#### Usage in Python
+
+Since full marks are only given to solutions that involve a non-JVM service, the Python bindings for Thrift are briefly discussed here. There are two main options:
+* Using the **thrift** package, which is compatible with Python 2 only (as of this writing). Analogously to Java, C++, etc., Python code has to be generated from the `.thrift` IDL file using the command line `thrift` compiler. The generated code will in turn depend on the `thrift` runtime library.
+* Using the **thriftpy** package (see [website](https://thriftpy.readthedocs.io)), which is compatible with both Python 2 and Python 3. In a "pythonesque" fashion, `thriftpy` avoids the code generation phase completely. Instead, the appropriate Python classes are dynamically created when the `.thrift` IDL file is parsed at runtime. 
+
+The `thrift` runtime library for Python 2 can be installed by `pip install thrift`. The `thriftpy` library can be installed on Python 2 by `pip install thriftpy`, and on Python 3 by `pip3 install thriftpy`. These install commands are usable once the appropriate version of the Python package manager (PIP) is installed on the machine; DEB/RPM package name on most Linux distributions is `python-pip` respectively `python3-pip`.
+
 ## Related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift
  * [Flat Buffers](https://google.github.io/flatbuffers/) 

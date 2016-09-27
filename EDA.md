@@ -255,41 +255,41 @@ Data representation can be _long_ or _wide_.
 The results can be stored in both long and wide way:
 
 ```r
->processing.times.experiments
-  Document.ID Experiment Processing.Time1 Processing.Time2
-1           A          1              0.5              0.6
-2           A          2              0.6              0.5
-3           A          3              0.7              0.8
-4           B          1              1.3              1.6
-5           B          2              1.2              1.4
-6           B          3              1.6              1.2
+> processing.times.experiments
+  Document.ID Experiment Tokenize.Times ShingleCollecting.Times
+1           A          1            0.5                     0.6
+2           A          2            0.6                     0.5
+3           A          3            0.7                     0.8
+4           B          1            1.3                     1.6
+5           B          2            1.2                     1.4
+6           B          3            1.6                     1.2
 ```
 
 ```r
->processing.times.long
-   Document.ID Experiment         variable value
-1            A          1 Processing.Time1   0.5
-2            A          2 Processing.Time1   0.6
-3            A          3 Processing.Time1   0.7
-4            B          1 Processing.Time1   1.3
-5            B          2 Processing.Time1   1.2
-6            B          3 Processing.Time1   1.6
-7            A          1 Processing.Time2   0.6
-8            A          2 Processing.Time2   0.5
-9            A          3 Processing.Time2   0.8
-10           B          1 Processing.Time2   1.6
-11           B          2 Processing.Time2   1.4
-12           B          3 Processing.Time2   1.2
+> processing.times.long
+   Document.ID Experiment                variable value
+1            A          1          Tokenize.Times   0.5
+2            A          2          Tokenize.Times   0.6
+3            A          3          Tokenize.Times   0.7
+4            B          1          Tokenize.Times   1.3
+5            B          2          Tokenize.Times   1.2
+6            B          3          Tokenize.Times   1.6
+7            A          1 ShingleCollecting.Times   0.6
+8            A          2 ShingleCollecting.Times   0.5
+9            A          3 ShingleCollecting.Times   0.8
+10           B          1 ShingleCollecting.Times   1.6
+11           B          2 ShingleCollecting.Times   1.4
+12           B          3 ShingleCollecting.Times   1.2
 ```
 
 ```r
->processing.times.wide
-Document.ID 1_Processing.Time1 1_Processing.Time2 2_Processing.Time1 2_Processing.Time2
-1           A                0.5                0.6                0.6                0.5
-2           B                1.3                1.6                1.2                1.4
-  3_Processing.Time1 3_Processing.Time2
-1                0.7                0.8
-2                1.6                1.2
+> processing.times.wide
+  Document.ID 1_Tokenize.Times 1_ShingleCollecting.Times 2_Tokenize.Times
+1           A              0.5                       0.6              0.6
+2           B              1.3                       1.6              1.2
+  2_ShingleCollecting.Times 3_Tokenize.Times 3_ShingleCollecting.Times
+1                       0.5              0.7                       0.8
+2                       1.4              1.6                       1.2
 ```
 
 The long format allows the exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculating e.g. the sum of the times or for the analysis of only one attribute.

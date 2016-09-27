@@ -250,7 +250,7 @@ Data representation can be _long_ or _wide_.
 * Long data frames have as few as possible columns, minimally three: the ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
-**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for vectorization and one for tokenization).
+**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for tokenization and one for single collection).
 
 The results can be stored in both long and wide way:
 
@@ -296,21 +296,26 @@ The long format allows the exploration of processing time values together, the w
 
 As a conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
 
-Fortunately, there are two packages called `reshape2` and `tidyr` which allows these transformations between the long and wide formats with functions: `reshape2::melt` and `reshape2::dcast` and .
+Fortunately, there are two packages called `reshape2` and `tidyr` which allows comfortable transformations between the long and wide formats with functions: `reshape2::melt`/`tidyr::gather` and `reshape2::dcast`/`tidyr::spread`.
 
-Their usage is quite obvious, please, check the parametrization with `?melt` and `?dcast` before the lab, since effective usage of these functions can extremely speed up the analysis and development process.
+Their usage is quite obvious, please, check the parametrization with `?melt`/`?gather` and `?dcast`/`?spread` before the lab, since effective usage of these functions can extremely speed up the analysis and development process.
 
 In our example, considering that the initial data was stored in a long format, a typical conversion looks like this:
 ```r
 processing.times.wide <-
 	dcast(processing.times.long, formula = Document.ID ~ Experiment + variable, 
                           value.var = "value")
+
 ```
 
 The opposite direction is "melting" the wide(r) format into a long one:
 
 ```r
 processing.times.long <- melt(processing.times.experiment, id.vars = c("Document.ID", "Experiment"))
+processing.times.long <-
+        gather(processing.times.experiments,
+               variable, value,
+               -Document.ID, -Experiment)
 ```
 
 ---

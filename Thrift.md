@@ -32,7 +32,7 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 
 ### Lab Environment
 
-The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Maven is provided for building your code.
+The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Gradle (+ Travis CI) is provided for building your code.
 
 ## Features of Apache Thrift
 
@@ -113,10 +113,37 @@ The classes generated from structs will have constructors for setting their fiel
 
 A class generated from a service essentially acts as a namespace to contain all related generated classes; it defines the `.Iface` service interface (to be implemented by the server-side handler, but also directly provided by the synchronous client) as well as its asynchronous version `.AsyncIface`; client stubs `.Client` and `.AsyncClient`; server-side processor classes `.Processor` and `.AsyncProcessor`; and finally classes for each service method to represent its arguments and invocation results.
 
-#### Maven and Eclipse Integration
-The code generation step can be considered as a stage in a build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Maven integration is described below.
+#### Build and IDE Integration
+The code generation step can be considered as a stage in a build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Gradle and Maven solutions are briefly described below.
 
-In order to use Thrift in a Maven-based Java build, one has to indicate that the `maven-thrift-plugin` is to be used, the phases of the build lifecycle at which Maven should invoke it, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Maven seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `target/generated-sources/thrift`. 
+In order to use Thrift in a **Gradle-based** Java build, one has to indicate that the `org.jruyi.thrift` plugin is to be used, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Gradle seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `target/generated-sources/thrift`. 
+
+To support development in Eclipse, make sure that `src/main/thrift` and `target/generated-sources/thrift` are included as source folders of the Eclipse project (see _Java Build Path_ in the project preferences dialog).
+
+The following `build.gradle` snippet is a working setup for developing and building Java Thrift projects:
+
+```
+plugins {
+  id "org.jruyi.thrift" version "0.3.1"
+}
+
+apply plugin: 'java'
+
+group = 'hu.bme.mit.critlab'
+version = '0.0.1-SNAPSHOT'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories { mavenCentral() }
+dependencies {
+  compile group: 'com.google.guava', name: 'guava', version: '19.0'
+  compile group: 'org.apache.thrift', name: 'libthrift', version: '0.9.3'
+  testCompile group: 'junit', name: 'junit', version:'4.12'
+}
+```
+
+In order to use Thrift in a **Maven-based** Java build, one has to indicate that the `maven-thrift-plugin` is to be used, the phases of the build lifecycle at which Maven should invoke it, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Maven seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `target/generated-sources/thrift`. 
 
 To support development using m2e in Eclipse, the Thrift-related project lifecycle phases of Eclipse and Maven should be harmonized as well; the m2e tooling UI offers a quick fix to add the required entries to the Maven configuration. As a final touch, `src/main/thrift` and `target/generated-sources/thrift` should be added as source folders to the Eclipse project (see _Java Build Path_ in the project preferences dialog).
 

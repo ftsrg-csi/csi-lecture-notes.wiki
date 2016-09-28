@@ -5,15 +5,15 @@
 ## How to read this document
 This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful R packages and briefly introduces the concepts of layered graphics and linear regression.
 
-These are useful (and, of course, interesting) readings, however, not everything will be covered in the pre-laboratory test. Then what will be covered?
+These are useful (and, of course, interesting) readings, however, not everything will be covered in the pre-laboratory test. Then what will be covered exactly?
 
-#Theory
+##Theory
 
-* Concept of long and wide data types: it is essential to know the difference between them and know how to use the R functions which are able to transform one into another.
-* Linear regression: what is it good for, what are the input and output of the 'lm' function, how to interpret the results?
-* Basics of visualization: what are boxplots, histograms and scatterplots?
+* Concept of long and wide data types: it is essential to know the difference between them and know how to use the R functions to transform one into another. (You can find some details e.g. [here](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#data-manipulation-in-r).)
+* Linear regression: what is it good for, what are the input and output of the 'lm' function, how to interpret the results? (You do not have to go deep, [this level](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#regression) is fine.)
+* Basics of visualization: what are boxplots, histograms and scatterplots? ([These three](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#exploratory-data-analysis-eda) should be enough to complete the laboratory, however, if you prefer [any other visualization form](https://github.com/ft-interactive/chart-doctor/blob/master/visual-vocabulary/Visual-vocabulary.pdf), feel free to experiment.)
 
-#Practice
+##Practice
 **Before the laboratory**, you have to perform a performance test on your implementation and save the results in a well-formed .csv file into this folder. At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze. Without your uploaded benchmark file, you will not be allowed to start the lab.
 
 ## If you would like to be prepared for the laboratory

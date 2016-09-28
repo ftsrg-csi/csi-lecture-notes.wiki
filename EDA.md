@@ -10,7 +10,7 @@ These are useful (and, of course, interesting) readings, however, not everything
 ##Theory
 
 * Concept of long and wide data types: it is essential to know the difference between them and know how to use the R functions to transform one into another. (You can find some details e.g. [here](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#data-manipulation-in-r).)
-* Linear regression: what is it good for, what are the input and output of the 'lm' function, how to interpret the results? (You do not have to go deep, [this level](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#regression) is fine.)
+* Linear regression: what is it good for, what are the input and output of the `lm` function, how to interpret the results? (You do not have to go deep, [this level](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#regression) is fine.)
 * Basics of visualization: what are boxplots, histograms and scatterplots? ([These three](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#exploratory-data-analysis-eda) should be enough to complete the laboratory, however, if you prefer [any other visualization form](https://github.com/ft-interactive/chart-doctor/blob/master/visual-vocabulary/Visual-vocabulary.pdf), feel free to experiment.)
 
 ##Practice
@@ -100,20 +100,7 @@ At the end of the EDA phase, we already have some ideas, so-called hypotheses ab
 
 This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 
----
-### Outline of the laboratory
-The tasks to be performed are the following:
-
-1. Data collection -- for each run, the most relevant features of the input data (#characters, domains and codomains of the distribution, etc.) and the processing time (time spent in the workflow item) should be stored, preferably in .csv file, in a [tidy](https://ramnathv.github.io/pycon2014-r/explore/tidy.html) format;
-2. Data exploration -- determination of processing times, looking for performance bottlenecks
-3. Creation of relationship hypotheses -- determination of theoretical relationships between the input size and the processing time of functions (using big O notations), based on the implementation;
-4. Relationship exploration -- with visual analysis, validate theoretical estimations;
-5. Linear model fitting -- create a linear model for at least one variable pair and evaluate the output;
-6. *Non-linear model fitting;
-7. Benchmark evaluation -- comparison of the results of teams;
-7. Documentation -- document your results in the Rmd template.
-
----
+----
 
 ## The R Language
 
@@ -391,14 +378,7 @@ Assuming linear relationship between two numeric variables `X` and `Y`, we are s
 
 Both criteria can be extracted from the output of the `lm` function: residuals are stored in `fit$residuals`, R-square value is presented in the `summary` (call `summary(fit)`).
 
-## Questions
-* A linear relationship is suspected between `q` and `w`. Estimate the slope and the intercept of the line and write R code for (a) store them into local variables `a_est` and `b_est`; (b) fit a linear model and (c) print to output whether the difference between the estimated and fitted slope is smaller than 0.
-
-![](eda/exercise1.png)
-
-* We have tested our engine with different model sizes, each experiment was run five times. Runtime results are presented in the figure below. What is the relationship between the model size and the runtime?
-
-![](eda/exercise2.png)
+# Questions
 
 * We had three two-dimensional data sets, all of them with variables `x` and `y`. We have run a linear model fitting for all of them, these are the inputs:
 
@@ -494,8 +474,9 @@ How does it look in long format? Write an R code snippet for the transformation.
 4            B  Read       4
 5            C  Edit       5
 ```
-We would like to transform it into a wide format indexed by problem type keeping only the median for each problem type-phase pair. How does the wide format look? (Hint: there are three columns in it) Write an R code snippet for the transformation.
-* We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time. How would you visualize the one-dimensional distributions for each variable?
+We would like to transform it into a wide format indexed by problem type keeping only the median for each problem type-phase pair. How does the wide format look?
+
+* We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time in ms. How would you visualize the one-dimensional distributions for each variable?
 
 ## Exercises
 1. There are **6** documents in the folder https://github.com/FTSRG-CSI-2015/csi-base/tree/master/input-sources-for-benchmarking-lab. Run the comparative workflow (character, 3-grams) _five times_ for each pair and store the processing times (start and end time stamps are appropriate as well) in a csv file, tagging them with the experiment ID, name of processing item and the input characteristics. (30 min / 2 points)

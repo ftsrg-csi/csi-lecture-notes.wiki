@@ -14,7 +14,7 @@ These are useful (and, of course, interesting) readings, however, not everything
 * Basics of visualization: what are boxplots, histograms and scatterplots? ([These three](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#exploratory-data-analysis-eda) should be enough to complete the laboratory, however, if you prefer [any other visualization form](https://github.com/ft-interactive/chart-doctor/blob/master/visual-vocabulary/Visual-vocabulary.pdf), feel free to experiment.)
 
 ##Practice
-**Before the laboratory**, you have to perform a performance test on your implementation and save the results in a well-formed .csv file into this folder. At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze. Without your uploaded benchmark file, you will not be allowed to start the lab.
+**Before the laboratory**, you have to perform a performance test on your implementation and save the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool). At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze. Without your uploaded benchmark file, you will not be allowed to start the lab.
 
 ## If you would like to be prepared for the laboratory
 
@@ -24,7 +24,7 @@ The primary coding language of this laboratory is R. In order to spend the labor
 
 As you will see, visualization is a key component in analytics. Any type of visualization is allowed in the lab, however, the de facto visualization framework of R is ggplot2. It is not hard to get familiar with, but, if you want to be sure to finish the lab in time, some basic ggplot2 knowledge could help.
 
-## Running example
+# Running example
 A certain three-dimensional data set, simulating the results of a document comparison performance test, will appear frequently in the code snippets below. The variables to be analyzed are the type of the _similarity metric_ (whether the tokenization granularity is character-level or word-level), the length of the input text and the processing time. (As you can see, this data is an artificial data set.)
 
 ```r
@@ -34,8 +34,6 @@ benchmarking.results <- data.frame(task.id = c(rep("VectorizationWords", times =
                                    input.length = rpois(n = 200, lambda = 100),
                                    processing.time = c(rnorm(n = 100), rnorm(n = 100, mean = 15)))
 ```
-
-Have fun! :)
 
 ---
 
@@ -298,25 +296,36 @@ As a conclusion: there is no "ideal" data format, it should be adopted to the ch
 
 Fortunately, there are two packages called `reshape2` and `tidyr` which allows comfortable transformations between the long and wide formats with functions: `reshape2::melt`/`tidyr::gather` and `reshape2::dcast`/`tidyr::spread`.
 
-Their usage is quite obvious, please, check the parametrization with `?melt`/`?gather` and `?dcast`/`?spread` before the lab, since effective usage of these functions can extremely speed up the analysis and development process.
+Their usage is quite obvious, please, check the parametrization with `?melt`/`?gather` and `?dcast`/`?spread` before the lab, since effective usage of these functions can extremely speed up the analysis process.
 
-In our example, considering that the initial data was stored in a long format, a typical conversion looks like this:
+In our example, "melting" the wide(r) format into a long one can look like this:
+
+```r
+processing.times.long <- melt(processing.times.experiment, id.vars = c("Document.ID", "Experiment"))
+(processing.times.long)
+
+processing.times.long <- processing.times.experiments %>%
+  gather(variable, value, -Document.ID, -Experiment)
+(processing.times.long)
+```
+
+The opposite direction could look like:
+
 ```r
 processing.times.wide <-
 	dcast(processing.times.long, formula = Document.ID ~ Experiment + variable, 
                           value.var = "value")
+(processing.times.wide)
+
+processing.times.wide <- processing.times.long %>%
+  unite(Experiment_variable, Experiment, variable) %>%
+  spread(Experiment_variable, value)
+(processing.times.wide)
 
 ```
 
-The opposite direction is "melting" the wide(r) format into a long one:
 
-```r
-processing.times.long <- melt(processing.times.experiment, id.vars = c("Document.ID", "Experiment"))
-processing.times.long <-
-        gather(processing.times.experiments,
-               variable, value,
-               -Document.ID, -Experiment)
-```
+
 
 ---
 ## Regression

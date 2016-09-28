@@ -19,23 +19,24 @@ These are useful (and, of course, interesting) readings, however, not everything
 
 The input files (parts from two Jane Austen novel with varying size) are [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/texts).
 
-You should run a comparison on word granularity for each Sense (Sense and Sensibility) and Pride (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (Pride1.txt and Sense1.txt, Pride1.txt and Sense2.txt, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible.
+You should run a comparison on word granularity for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible.
 
 The format of the output is theoretically the same what you used for logging, besides presenting the name of the team as a fifth column. Explicitly:
 
-* it has to contain 5 columns, namely kind, name, id, time, team;
-* kind is either "Start" or "End";
-* name is the name of the processing node and one of the strings "Tokenize", "Collect", "ComputeScalar", "ComputeCosine";
-* id is the the name of the document (Sense1, Pride6, etc.) or document pair (Sense1_Pride6, Sense6_Pride1, etc.) the node is working on. (For the document pairs, please follow the syntax above.)
-* time is the output of your System.nanoTime() call;
-* team is the name of your team.
+* it has to contain 5 columns, namely `kind`, `name`, `id`, `time`, `team`;
+* `kind` is either "Start" or "End";
+* `name` is the name of the processing node and one of the strings "Tokenize", "Collect", "ComputeScalar", "ComputeCosine";
+* `id` is the the name of the document (Sense1, Pride6, etc.) or document pair (Sense1_Pride6, Sense6_Pride1, etc.) the node is working on. (For the document pairs, please follow the syntax above.)
+* `time` is the output of your `System.nanoTime()` call;
+* `team` is the name of your team.
 
-[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/R/validateAndMerge.R) which will validate your .csv log file and merge each submission together into a single large data frame while you are working on the pre-lab test. If you feel uncertain about your submission, you should test it with it.
+[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/R/validateAndMerge.R) which will validate your .csv log file and merge each submission together into a single large data frame while you are working on the pre-lab test. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error.
+
 **If this script fails on your submission then you will not be allowed to start the laboratory.**
 
-You can find the script creating the input texts [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/R), the example .csv file lays [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/example_input.csv).
+You can find the script generating the input texts [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/R), the example .csv file lays [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/example_input.csv).
 
-Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contains words in order of magnitude of 10.000.) In this case please leave the time column empty (last row in the output example) but keep the information in each other column.
+Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contains words in order of magnitude of 10.000.) In this case please leave the time column empty (note last row in the output example) but keep the configuration information in each other column.
 
 If you have any questions or comments about the input format feel free to reach me.
 

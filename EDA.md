@@ -503,12 +503,10 @@ We would like to transform it into a wide format indexed by problem type keeping
 * We have a table containing information about benchmarking results: name of the team solving the problem, length of the input text in characters and the duration time in ms. How would you visualize the one-dimensional distributions for each variable?
 
 ## Exercises
-1. There are **6** documents in the folder https://github.com/FTSRG-CSI-2015/csi-base/tree/master/input-sources-for-benchmarking-lab. Run the comparative workflow (character, 3-grams) _five times_ for each pair and store the processing times (start and end time stamps are appropriate as well) in a csv file, tagging them with the experiment ID, name of processing item and the input characteristics. (30 min / 2 points)
-2. Run the comparative workflow _five times_ and store the overall duration times in a csv file tagged with the name of the team, containing the features of _document.ID.1_, _document.ID.2_, _experiment.ID_, _processing.time_ (in ms) and _team.name_. Upload the 76 row-long file (1 header + 5 times 15 input pairs) into the shared folder. (30 min / 2 points)
-3. Analyze the processing times and fit a linear model for one workflow item. Evaluate the output and document the conclusion. (30 min / 2 points)
-4. Compare your implementation with others' (~ benchmarking), visualize the results and document the conclusion. (60 min / 3 points)
-5.  *Fit a nonlinear model for one workflow item (consider the [non-linear](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) and in parameters linear regression)
-6.  *Visualize and analyze the results of your text comparison.
-7. Document the results, upload the temporal files and the .Rmd report containing necessary source code snippets, plots and conclusion. (30 min / 1 point)
+1. Your earned 2 points with generating an appropriate input for your analysis. Yay. (2p)
+2. Write a script which will transform your .csv into a data frame containing only processing times of nodes in ms and not the output of the System.System.nanoTime() call. (1p)
+2. Analyze _your own_ processing times first. What is the bottleneck of your solution? How does the processing time of your solution scale? (Note that the size of the input texts increase exponentially.) How determined are the processing times among different rounds of running? (Note that you will run the Tokenize process e.g. on Sense1 6 times)(3p)
+3. Read in the large .csv file containing the results of other teams and compare your times with those of other teams. (3p)
+4. Document your results in an .Rmd file and upload it to your repository. (1p)
 
-The team with the best benchmark visualization gets 1 bonus point.
+The team with the best visualization gets 1 bonus point.

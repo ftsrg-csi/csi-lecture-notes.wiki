@@ -14,7 +14,30 @@ These are useful (and, of course, interesting) readings, however, not everything
 * Basics of visualization: what are boxplots, histograms and scatterplots? ([These three](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#exploratory-data-analysis-eda) should be enough to complete the laboratory, however, if you prefer [any other visualization form](https://github.com/ft-interactive/chart-doctor/blob/master/visual-vocabulary/Visual-vocabulary.pdf), feel free to experiment.)
 
 ##Practice
-**Before the laboratory**, you have to perform a performance test on your implementation and save the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool). At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze. Without your uploaded benchmark file, you will not be allowed to start the lab.
+**Before the laboratory**, you have to perform a performance test on your implementation and upload the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool). At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze.
+**Without your uploaded benchmark file, you will not be allowed to start the lab.**
+
+The input files (parts from two Jane Austen novel with varying size) are [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/texts).
+
+You should run a comparison on word granularity for each Sense (Sense and Sensibility) and Pride (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (Pride1.txt and Sense1.txt, Pride1.txt and Sense2.txt, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible.
+
+The format of the output is theoretically the same what you used for logging, besides presenting the name of the team as a fifth column. Explicitly:
+
+* it has to contain 5 columns, namely kind, name, id, time, team;
+* kind is either "Start" or "End";
+* name is the name of the processing node and one of the strings "Tokenize", "Collect", "ComputeScalar", "ComputeCosine";
+* id is the the name of the document (Sense1, Pride6, etc.) or document pair (Sense1_Pride6, Sense6_Pride1, etc.) the node is working on. (For the document pairs, please follow the syntax above.)
+* time is the output of your System.nanoTime() call;
+* team is the name of your team.
+
+[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/R/validateAndMerge.R) which will validate your .csv log file and merge each submission together into a single large data frame while you are working on the pre-lab test. If you feel uncertain about your submission, you should test it with it.
+**If this script fails on your submission then you will not be allowed to start the laboratory.**
+
+You can find the script creating the input texts [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/R), the example .csv file lays [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/example_input.csv).
+
+Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contains words in order of magnitude of 10.000.) In this case please leave the time column empty (last row in the output example) but keep the information in each other column.
+
+If you have any questions or comments about the input format feel free to reach me.
 
 ## If you would like to be prepared for the laboratory
 

@@ -2,6 +2,8 @@
 
 **Author:** Ágnes Salánki
 
+[PDF version](https://github.com/FTSRG-CSI/csi-lecture-notes/blob/master/EDA.pdf)
+
 ## How to read this document
 This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful R packages and briefly introduces the concepts of layered graphics and linear regression.
 

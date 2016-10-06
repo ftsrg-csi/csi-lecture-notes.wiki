@@ -116,6 +116,8 @@ A class generated from a service essentially acts as a namespace to contain all 
 #### Build and IDE Integration
 The code generation step can be considered as a stage in a build toolchain. It is also possible to integrate it as part of build frameworks; in particular, the Gradle and Maven solutions are briefly described below.
 
+##### Gradle
+
 In order to use Thrift in a **Gradle-based** Java build, one has to indicate that the `org.jruyi.thrift` plugin is to be used, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Gradle seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `/generated-sources/thrift` of the build output directory. See [plugin site](https://github.com/jruyi/thrift-gradle-plugin) for more information.
 
 To support development in Eclipse, make sure that `src/main/thrift` and especially the code generation target folder are included as source folders of the Eclipse project (see _Java Build Path_ in the project preferences dialog).
@@ -142,6 +144,8 @@ dependencies {
   testCompile group: 'junit', name: 'junit', version:'4.12'
 }
 ```
+
+##### Maven
 
 In order to use Thrift in a **Maven-based** Java build, one has to indicate that the `maven-thrift-plugin` is to be used, the phases of the build lifecycle at which Maven should invoke it, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Maven seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `target/generated-sources/thrift`. 
 

@@ -7,8 +7,8 @@
 1. [[Workflow]]
 1. [[Akka]]
 1. [[EDA]]
-1. [[RabbitMQ]]
 1. [[Thrift]]
+1. [[RabbitMQ]]
 1. [[Docker]]
 1. [[Code Generation]]
 

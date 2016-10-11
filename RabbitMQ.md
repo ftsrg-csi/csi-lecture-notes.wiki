@@ -107,13 +107,10 @@ Az elméleti felkészüléshez az [AMQP leírása](http://www.rabbitmq.com/tutor
 `127.0.0.1:15672` - belépés: guest, guest
 
 ### Jar képzése libekkel Maven segítségével
-http://1drv.ms/1jnEeEu1d vagy https://goo.gl/ftKnMy
+https://goo.gl/ftKnMy
 
 ### Elosztott működéshez távoli csatlakozás engedélyezése
 `/etc/rabbitmq/rabbitmq.config` -> `[{ rabbit , [{ loopback_users , [ ] } ] } ] .`    (figyelj a pontra a végén!)
-
-### Megoldás bemutatására jelentkezés
-http://goo.gl/fLduZ6
 
 ## Iránymutató az ellenőrző kérdésekhez
 
@@ -140,3 +137,7 @@ http://goo.gl/fLduZ6
 * Mikor és miért van szükség correlationId-ra? Milyen értékeket célszerű használni?
 * Milyen versenyhelyzet alakulhat ki, ami miatt az ismeretlen correlationID-val rendelkező üzeneteket célszerű eldobni?
 * Mi a Channel lényege? (Mivel takarékoskodik?)
+
+### Megoldás bemutatására jelentkezés (2016.10.17. 12:00-ig kitöltendő!)
+A bemutatás helyszíne: IB414
+### http://doodle.com/poll/qhfus2hr7sn9pp6n

@@ -57,7 +57,8 @@ For more details look at the [documentation](https://docs.docker.com/installatio
 
 * Docker runs as a daemon in the background.
 * Every command starts with the `docker` keyword.
-* Multiple **containers** can run from the same **image**.
+* An **image** is a blueprint for starting a **container**.
+* Multiple containers can run from the same image at the same time.
 * `docker images` lists the available images.
 * `docker ps [-a]` lists the containers and their status.
 * You can `pull` images from the Docker Hub repository, e.g. `docker pull ubuntu` will download an image called ubuntu.
@@ -85,7 +86,7 @@ Also you may want to check the [best practices](https://docs.docker.com/articles
 
 At [Docker Hub](https://hub.docker.com) you can share these configuration files with others.
 It's worth to explore a bit what images are available publicly.
-For example there are images for a simple Ubuntu with only Java installed or even complette LAMP servers.
+For example there are images for a simple Ubuntu with only Java installed or even complete LAMP servers.
 Also you can check their _Dockerfiles_ on-line and learn from them.
 
 
@@ -133,12 +134,12 @@ In the previous laboratory, you created a distributed version of the running exa
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 
-**To finish the laboratory** you have to commit your Dockerfile(s) to your Github repository (don't push it to the public Docker Hub) and write a documentation in a wiki page.
+**To finish the laboratory** you have to commit your Dockerfile(s) to your Github repository (don't push it to the public Docker Hub) and write a documentation.
 Please provide some details on what was the main steps you took in finishing the laboratory and what were the difficulties you had to face.
 Also provide brief comments where needed in the Dockerfile.
 We will try out your docker images, hence make sure it works perfectly.
 
-**To get a full grade**, you have to separate your services into at least two container.
+**To get a full grade**, you have to separate your services into at least two containers.
 
 **Not required for full grade**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
 
@@ -154,7 +155,7 @@ Microsoft also has its own technology called Microsoft AppV.
 
 ## Unix
 
-Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology), Linux-VServer, OpenVZ, Solaris Containers
+Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology), Linux-VServer, OpenVZ, Solaris Containers.
 
 ## Other
 

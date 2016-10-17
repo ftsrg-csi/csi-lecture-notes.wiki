@@ -49,9 +49,12 @@ Installing it needs a few commands but there is an [official script](https://get
 It is recommended to download and execute it right away.
 You can check if you have the latest docker with the `docker version` command (1.8.3 as of October 2015).
 
-Docker is also available for Windows with the Docker Toolbox.
+Docker is also available for Windows and for Mac with the Docker Toolbox.
 It uses Oracle VirtualBox to run a lightweight Linux virtual machine called Docker VM, which is specifically designed to run Docker (indeed, it has higher overhead on Windows) but seamlessly integrates into Windows with a client.
 For more details look at the [documentation](https://docs.docker.com/installation/windows).
+
+In 2016 Docker released Docker for Windows and Docker for Mac.
+They no longer use VirtualBox, rather Hyper-V on Windows and xhyve on Mac.
 
 ## Basics in bulletpoints
 

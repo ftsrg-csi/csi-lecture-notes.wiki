@@ -133,11 +133,12 @@ Docker-like frameworks make a microservices architecture easy to deploy and main
 
 # Aim of this laboratory
 
-In the previous laboratory, you created a distributed version of the running example with Akka.
+In previous laboratories, you created a distributed version of the running example using Akka, Thrift and RabbitMQ.
+In this laboratory, you can choose any of these solutions to start with.
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 
-**To finish the laboratory** you have to commit your Dockerfile(s) to your Github repository (don't push it to the public Docker Hub) and write a documentation.
+**To finish the laboratory** you have to commit your Dockerfile(s) to your GitHub repository (don't push it to the public Docker Hub) and write a documentation.
 Please provide some details on what was the main steps you took in finishing the laboratory and what were the difficulties you had to face.
 Also provide brief comments where needed in the Dockerfile.
 We will try out your docker images, hence make sure it works perfectly.
@@ -174,5 +175,6 @@ Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology),
 1. What is the Dockerfile?
 1. What is the purpose of the ADD and EXPOSE commands?
 1. What is Docker Hub?
+1. What is a layer?
 1. What are microservices?
 1. Where can you use Docker effectively?

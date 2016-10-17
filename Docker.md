@@ -47,7 +47,7 @@ Disadvantages
 [Docker](http://docker.com) is an emerging, [open-source](https://github.com/docker) OS level virtualization technology primarly for Unix systems and is written in the Go programming language.
 Installing it needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). 
 It is recommended to download and execute it right away.
-You can check if you have the latest docker with the `docker version` command (1.8.3 as of October 2015).
+You can check if you have the latest docker with the `docker version` command (1.12.2 as of October 2016).
 
 Docker is also available for Windows and for Mac with the Docker Toolbox.
 It uses Oracle VirtualBox to run a lightweight Linux virtual machine called Docker VM, which is specifically designed to run Docker (indeed, it has higher overhead on Windows) but seamlessly integrates into Windows with a client.

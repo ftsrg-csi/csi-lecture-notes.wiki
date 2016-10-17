@@ -99,7 +99,7 @@ Megegyezik a termelőnél leírtakkal.
 Az elméleti felkészüléshez az [AMQP leírása](http://www.rabbitmq.com/tutorials/amqp-concepts.html) használandó, míg a gyakorlati felkészüléshez a [RabbitMQ gyorstalpaló](http://www.rabbitmq.com/getstarted.html).
 
 
-## Labor során vetített útmutató
+## Segítség a laborhoz
 ### RabbitMQ Management felület engedélyezése
 `sudo rabbitmq-plugins enable rabbitmq_management`
 

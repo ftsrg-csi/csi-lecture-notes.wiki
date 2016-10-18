@@ -146,7 +146,8 @@ We will try out your docker images, hence make sure it works perfectly.
 **To get a full grade**, you have to separate your services into at least two containers.
 
 **Not required for full grade**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
-**Not required for full grade**: Make the configuration parametrizable with any input (string, text file) or make it usable by running it in detached mode.
+
+**Not required for full grade**2: Make the configuration parametrizable with any input (string, text file) or make it usable by running it in detached mode.
 
 # Related technologies
 

@@ -138,14 +138,15 @@ In this laboratory, you can choose any of these solutions to start with.
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 
-**To finish the laboratory** you have to commit your Dockerfile(s) to your GitHub repository (don't push it to the public Docker Hub) and write a documentation.
-Please provide some details on what was the main steps you took in finishing the laboratory and what were the difficulties you had to face.
-Also provide brief comments where needed in the Dockerfile.
+**To finish the laboratory** you have to write a Dockerfile, write a script that builds and runs the docker image and write a documentation. Don't push the Dockerfile to the public Docker Hub!
+Please provide some details on what was the main steps you took in finishing the laboratory, what were the difficulties you had to face and how to build and run your docker image(s).
+Also provide brief comments where needed in the Dockerfile and in the script.
 We will try out your docker images, hence make sure it works perfectly.
 
 **To get a full grade**, you have to separate your services into at least two containers.
 
 **Not required for full grade**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
+**Not required for full grade**: Make the configuration parametrizable with any input (string, text file) or make it usable by running it in detached mode.
 
 # Related technologies
 

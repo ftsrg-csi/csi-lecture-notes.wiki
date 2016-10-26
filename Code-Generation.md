@@ -2,61 +2,46 @@
 
 **Author:** Oszkár Semeráth
 
-The goal of this laboratory is to introduce the practical use of some useful technology for *domain-specific modeling* and *template based code generation*. In this syllabus a simple dataflow modeling scenario is demonstrated, which from multi-thread java code is generated.
+The goal of this laboratory session is to gain practical experience with *domain-specific modeling* and *template based code generation* technologies. In this syllabus the demonstrating scenario is simple dataflow modeling, from which multi-threaded Java code is generated.
 
-How to prepare to this laboratory
+How to prepare for this laboratory
 =================
 1. Read this syllabus
 1. Read the selected sections from the linked tutorials
 1. Answer the questions at the end of this document
-1. Make sure that your multi-thread solution is still operational (see the first laboratory "Többszálú alkalmazások fejlesztése Java nyelven")
+1. Make sure that your original multi-threaded Java solution is still operational
 
-Data-flow diagram
-=================
+Data-flow diagrams
+==================
 The notation of *Data-flow diagrams* (DFDs) are widely used for designing parallel, concurrent or asynchronous systems.
 An example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
 ![Data-flow Diagram of the Document Similarity Estimation](code-generation/DFD.png)
 
 A DFD consists of the following elements:
-* **Data transformation nodes**, which transforms inputs to output. For example, the Tokenize process transforms Strings to Lists of Strings. Important to note that a node may has multiple instances in a diagram, for example there are two Tokenizer in the process.
-* Each node has some uniquely named **input pin**, which takes inputs from a specific type. For example, the Scalar Product node has two input pins called "a" and "b", each accepting Vectors. When all input are available for a document, the inputs can be processed and transformed by the Nodes.
-* Each node has a specified **output** type.
-* The input pins and the outputs are connected by dedicated **channels**, which forwards the output of a node to an input node. The output of a node can be used by multiple inputs, in this case each input pin gets the output. For example, the shingles of a document are processed by two different Scalar product nodes.
+* **Data transformation nodes**, which transform inputs to output. For example, the Tokenize process transforms Strings to Lists of Strings. It is important to note that a node type may have multiple instances in a diagram, for example there are two ```Tokenizer``` node instances in the process.
+* Each node has one or more uniquely named **input pin**s, which consume input values of a specific type. For example, the Scalar Product node has two input pins called "a" and "b", each accepting Vectors. When, in the context of a process instance (document in our case), data is available for all input pins, the inputs can be processed and transformed by the Nodes. Note that data from multiple process instances shall not be mixed.
+* Each node has a specified **output** type. For now, it is enough to consider single-output nodes.
+* The input pins and the outputs are connected by dedicated **channels**, which forward the output of a node to the input of another node. The output of a node can be used by multiple input pins, in this case each input pin gets the output. For example, the shingles of a document are processed by two different Scalar product nodes.
+* Like individual nodes, the entire workflow also has inputs and an output, to which internal nodes can be connected by channels.  
 
 For more information read the following tutorial slides: https://inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/bsc-t%C3%A1rgyak/rendszermodellez%C3%A9s/13/Adatfolyamhalok.pdf
 
-Overview of the template based code generation
+Code generation overview
 =================
-A generic code generation scenario is illustrated in the following diagram. Dependency relation are denoted by dotted line, the double lined arrow shows the workflow of the code generation process.
+A generic code generation scenario is illustrated in the following diagram. Dependency relationships are denoted by dotted line, the double lined arrow shows the data flow of the code generation process.
 ![Overview of the code generation](code-generation/overview.png)
 
-* **Platform Independent Model (PIM):** A generic model, that is independent of the specific technological platform used to implement it. In our case, this model should consist of only data-flow specific concepts.
+* **Platform Independent Model (PIM):** A generic model, that is independent of the specific technological platform used to implement the actual system. In our case, this model should consist of only data-flow specific concepts, making no assumptions on whether they are going to be realized using plain Java, Akka, etc.
 
-* **Generator Model:** A new generator model extends the previous model with the necessary platform-specific information to generate functioning java code. Ideally, the same PIM could be used with multiple generator models to generate code for different platforms (like Java and C#).
+* **Generator Model:** A new generator model extends the previous model with the necessary platform-specific information to generate functioning Java code. Such information might include, among others, the target location for generated code, the intended Java package, or the Java types that represent the data types mentioned in the PIM. Ideally, the same PIM could be used with multiple generator models to generate code for different platforms (like Java and C#).
 
-* **Code Generator Templates:** Code generator takes models as an inputs, and produces textual software artifacts like system configuration or source code as output. Typically, the output text has a well-defined, repeating structure. For example, the presented multithreaded java workflow code is structured as follows:
+* **Code Generator Templates:** The code generator takes models as an inputs, and produces textual software artifacts like system configuration or source code as output. We can imagine that the code generator transforms the PIM into code, and is parameterized by information in the generator model. Typically, the output text has a well-defined, repeating structure. For example, in a multi-threaded Java workflow realization, a generated Java source file representing a node type may be structured as follows:
   * a ```package``` definition
   * an ```import``` section (which refers to the input and output types)
-  * a ```class``` declaration
-  * blocking queues for each inputs
-  * the implementation of the ```transform``` function
-
- The developer is able to specify the transformation using template based code generators. Using templates is a convenient and maintainable way to specify the structure of the output code.
-
-* **Generated Code:** The generated source code is used as manually written code. However, it is *highly recommended to separate the generated and manually created files*, i.e. use two ```src``` and ```src-gen``` folders.
-
-* **Base Code:** The generated code may use or refer to previously created classes. In our example, each generated working node has a common superclass called ```WorkerNode```.
-
-* **Extension and Glue Code:** The generated code may have parts which are to be manually filled. For example, in the previously illustrated code the implementation of the body of the ```transform``` method would be manually written. But, as mentioned before, mixing manually written code with generated one is considered bad practice. In order to tackle this problem, (i) extendable code have to be generated, (ii) the manual code have to be implemented into its own classes, and finally (iii) the manual code have to be linked to the extendable generated code. The code responsible for linking the generated code with manually developed code fragments called glue code.
-
-EMF metamodels
-=================
-EMF is a metamodelling framework for developing domain-specific languages. in his laboratory, we assume that you are familliar with creating EMF metamodels. Otherwise, consult with our previous tutorial: https://github.com/FTSRG/lecture-notes/wiki/2015_emf
-
-Template-based code generation in Xtend
-=================
-For your first laboratory named "Többszálú alkalmazások fejlesztése Java nyelven" you have created a multithread implementation of a Document Similarity Estimation process.
+  * a ```class``` declaration, containing
+   * blocking queues for each inputs
+   * at least the abstract specification of the ```transform``` function
 
 ```java
 package ...
@@ -80,10 +65,26 @@ public class Worker_A extends WorkerNode{
 }
 ```
 
-Xtend is a java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files, while java expressions between the guillemot characters (```« »```) are evaluated as strings and concatenated to the output. Therefore, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string.
+The developer is able to specify the transformation using template based code generators. Using templates is a convenient and maintainable way to specify the structure of the output code.
+
+* **Generated Code:** The generated source code can be used in the same way as manually written code. However, it is *highly recommended to separate the generated and manually created files*, so that any generator output can be easily removed and the generator can be run again without affecting manual work. This is crucially important so that the generator itself will remain simple to implement, without the risk of destroying valuable manual code. Such separation techniques include the *generation gap* pattern (see later), and also appropriate file system structure (i.e. using two Java source folders, ```src``` and ```src-gen```).
+
+* **Base Code:** The generated code may use or refer to previously created classes. For instance, each generated working node type may have a common superclass called ```WorkerNode```. In many cases it may be more convenient to implement common behaviour in superclasses rather than as code sections to be repeatedly generated.
+
+* **Extension and Glue Code:** The generated code may depend on behaviour that is manually specified. For example, in the previously illustrated code the implementation of the body of the ```transform``` method would be manually written. However, as mentioned before, mixing manually written code with generated code is considered bad practice. In order to tackle this challenge, the generated code must be constructed to be extensible, and manually written code must provide an appropriate extension. In some cases it is required to create additional *glue code* that is responsible for linking the generated code with manually developed code fragments. One common solution, though not the only one, is the *generation gap* pattern, where (i) the generated classes have abstract methods for manually provided behaviour, (ii) the manual code must provide separate classes that extend the generated abstract classes, and provide an implementation for those methods. 
+
+EMF metamodels
+=================
+EMF is a modeling framework for developing domain-specific languages. In this laboratory, we assume that you are familiar with creating EMF metamodels. Otherwise, consult our [tutorial](https://github.com/FTSRG/lecture-notes/wiki/2016_emf). 
+
+Template-based code generation in Xtend
+=================
+For a previous lab session, you have created a multithreaded plain Java implementation of a Document Similarity Estimation process.
+
+[Xtend](https://www.eclipse.org/xtend/) is a Java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files; more precisely, it will evaluate to a character sequence that can be saved into a source code file. What differentiates it from String literals is the possibility of escaping: Java expressions between the guillemot characters (```« »```) are evaluated at run-time, converted to string and concatenated to the output. Thus, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string.
 
 ```java
-def someHTML(WorkerNode worker) '''
+def someCode(WorkerNode worker) '''
 public class Worker_«worker.name» extends WorkerNode{
   xxx
 }
@@ -94,26 +95,29 @@ There are several construct in Xtend to create complex templates:
 * Conditionally included parts can be specified in ```«IF condition» xxx «ENDIF»``` structures
 * Lists can be generated with loop expressions ```«FOR i : Collection SEPARATOR ", "» xxx «ENDFOR»```
 
-For the complete documentation, please read the following short section about template expressions in XTend:
-http://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates
+For the complete documentation, please read the [short section](http://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates) of Xtend documentation devoted to template expressions.
 
-Exercises
+
+Lab Exercises
 =================
-1. Create a platform independent domain-specific language for data-flow diagrams. For this step, use EMF.
-1. Create a generator model that specifies how DFDs are mapped to multithreaded java code.
-1. Create an Xtend template that transforms a DFD to java.
+1. Create a platform independent domain-specific language for simple data-flow diagrams. For this step, use EMF.
+1. Create a generator model that specifies how DFDs shall be mapped to multi-threaded Java code. At the very minimum, the generator model shall link the data types of the DFD to actual, pre-defined Java types. 
+1. Create an Xtend template that transforms a DFD to Java, parameterized by the generator model.
 1. Create an instance model that specifies the text similarity estimating process.
-1. Generate the multithreaded java code. Implement the necessary glue-code.
+1. Generate the multi-threaded Java code. Implement the necessary glue-code so that it fits the test harness.
 1. Run the tests.
 
-Questions
+
+Self-evaluation questions
 =================
-1. A Data-flow diagram consists of what elements?
-1. Create a Data-flow diagram that compares the number of words in two ```String```. Build your diagram from the following nodes:
+1. Which type of elements make up a data-flow diagram?
+1. Create a data-flow diagram that compares the number of words in two ```String``` inputs. Build your diagram from the following nodes:
   * **Tokenize**: transforms ```String```s to ```Lists of String``` by splitting the document to words.
-  * **Compare**: compares two ```List```s ```a``` and ```b```, and decides if ```a``` has less elements than ```b```.
+  * **Compare**: compares two ```List```s ```a``` and ```b```, and decides whether ```a``` has fewer elements than ```b```.
 1. What is the difference between the platform-independent model and the generator model?
+1. Why is it useful to separate manually written code from generated code?
+1. What is the _generation gap_ pattern?
 1. How do you create an conditional part in Xtend templates? Create a template, that gets a ```String``` parameter called ```name```, and
   * if it is not ```null``` writes the value of ```name```,
   * but if ```name``` is null, then it writes ```"Unknown"```.
-1. How do you create iterations in Xtend templates? Create a template that gets a list of ```Strings```, and the output is the elements of the list separated by commas (,).
+1. How do you create iterations in Xtend templates? Create a template that gets a list of ```Strings```, and the output is a concatenation of the elements of the list separated by commas (,).

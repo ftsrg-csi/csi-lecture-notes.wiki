@@ -1,18 +1,14 @@
-# Platform Independent Modeling with Automated Code Generation
-
 **Author:** Oszkár Semeráth
 
 The goal of this laboratory session is to gain practical experience with *domain-specific modeling* and *template based code generation* technologies. In this syllabus the demonstrating scenario is simple dataflow modeling, from which multi-threaded Java code is generated.
 
-How to prepare for this laboratory
-=================
+## How to prepare for this laboratory session
 1. Read this syllabus
 1. Read the selected sections from the linked tutorials
 1. Answer the questions at the end of this document
 1. Make sure that your original multi-threaded Java solution is still operational
 
-Data-flow diagrams
-==================
+## Data-flow diagrams
 The notation of *Data-flow diagrams* (DFDs) are widely used for designing parallel, concurrent or asynchronous systems.
 An example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
@@ -27,8 +23,7 @@ A DFD consists of the following elements:
 
 For more information read the following tutorial slides: https://inf.mit.bme.hu/sites/default/files/materials/category/kateg%C3%B3ria/oktat%C3%A1s/bsc-t%C3%A1rgyak/rendszermodellez%C3%A9s/13/Adatfolyamhalok.pdf
 
-Code generation overview
-=================
+## Code generation overview
 A generic code generation scenario is illustrated in the following diagram. Dependency relationships are denoted by dotted line, the double lined arrow shows the data flow of the code generation process.
 ![Overview of the code generation](code-generation/overview.png)
 
@@ -73,20 +68,18 @@ The developer is able to specify the transformation using template based code ge
 
 * **Extension and Glue Code:** The generated code may depend on behaviour that is manually specified. For example, in the previously illustrated code the implementation of the body of the ```transform``` method would be manually written. However, as mentioned before, mixing manually written code with generated code is considered bad practice. In order to tackle this challenge, the generated code must be constructed to be extensible, and manually written code must provide an appropriate extension. In some cases it is required to create additional *glue code* that is responsible for linking the generated code with manually developed code fragments. One common solution, though not the only one, is the *generation gap* pattern, where (i) the generated classes have abstract methods for manually provided behaviour, (ii) the manual code must provide separate classes that extend the generated abstract classes, and provide an implementation for those methods. 
 
-EMF metamodels
-=================
+## EMF metamodels
 EMF is a modeling framework for developing domain-specific languages. In this laboratory, we assume that you are familiar with creating EMF metamodels. Otherwise, consult our [tutorial](https://github.com/FTSRG/lecture-notes/wiki/2016_emf). 
 
-Template-based code generation in Xtend
-=================
+## Template-based code generation in Xtend
 For a previous lab session, you have created a multithreaded plain Java implementation of a Document Similarity Estimation process.
 
-[Xtend](https://www.eclipse.org/xtend/) is a Java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files; more precisely, it will evaluate to a character sequence that can be saved into a source code file. What differentiates it from String literals is the possibility of escaping: Java expressions between the guillemot characters (```« »```) are evaluated at run-time, converted to string and concatenated to the output. Thus, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string.
+[Xtend](https://www.eclipse.org/xtend/) is a Java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files; more precisely, it will evaluate to a character sequence that can be saved into a source code file. What differentiates it from String literals is the possibility of escaping: Java expressions between the guillemot characters (```« »```) are evaluated at run-time, converted to string and concatenated to the output. Thus, for example, the Tokenize node with the ```Worker_«worker.name»``` template will generate the ```Worker_Tokenize``` string. In context, the following Xtend method will generate a character sequence that happens to be a fragment of Java code.
 
 ```java
-def someCode(WorkerNode worker) '''
-public class Worker_«worker.name» extends WorkerNode{
-  xxx
+def genCode(WorkerNode worker) '''
+public class Worker_«worker.name» extends WorkerNode {
+  // TODO xxx
 }
 '''
 ```
@@ -98,19 +91,17 @@ There are several construct in Xtend to create complex templates:
 For the complete documentation, please read the [short section](http://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates) of Xtend documentation devoted to template expressions.
 
 
-Lab Exercises
-=================
+## Lab Exercises
 1. Create a platform independent domain-specific language for simple data-flow diagrams. For this step, use EMF.
 1. Create a generator model that specifies how DFDs shall be mapped to multi-threaded Java code. At the very minimum, the generator model shall link the data types of the DFD to actual, pre-defined Java types. 
 1. Create an Xtend template that transforms a DFD to Java, parameterized by the generator model.
 1. Create an instance model that specifies the text similarity estimating process.
-1. Generate the multi-threaded Java code. Implement the necessary glue-code so that it fits the test harness.
+1. Generate the multi-threaded Java code. Implement the necessary manual components, as well as glue code to fit the test harness.
 1. Run the tests.
 
 
-Self-evaluation questions
-=================
-1. Which type of elements make up a data-flow diagram?
+## Self-evaluation questions
+1. What are the most important elements making up a simple data-flow diagram?
 1. Create a data-flow diagram that compares the number of words in two ```String``` inputs. Build your diagram from the following nodes:
   * **Tokenize**: transforms ```String```s to ```Lists of String``` by splitting the document to words.
   * **Compare**: compares two ```List```s ```a``` and ```b```, and decides whether ```a``` has fewer elements than ```b```.

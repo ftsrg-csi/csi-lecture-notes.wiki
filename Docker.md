@@ -92,8 +92,17 @@ It's worth to explore a bit what images are available publicly.
 For example there are images for a simple Ubuntu with only Java installed or even complete LAMP servers.
 Also you can check their _Dockerfiles_ on-line and learn from them.
 
+## Set up a WordPress website with MySQL and phpMyAdmin in two minutes using Docker
 
+```
+docker run --name db -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=wordpressdb -d mysql
+docker run --name ws -e WORDPRESS_DB_PASSWORD=1234 -e WORDPRESS_DB_NAME=wordpressdb --link db:mysql -p 127.0.0.2:80:80 -d wordpress
+docker inspect db
+docker run --name dbadmin -e MYSQL_ROOT_PASSWORD=1234 -e PMA_HOST=<INSERT THE IP ADDRESS HERE> --link db -p 127.0.0.3:80:80 -d phpmyadmin/phpmyadmin
+```
 
+You can reach your WordPress website by typing the IP address 127.0.0.2 to your browser.
+Similarly phpMyAdmin will bee reachable at 127.0.0.3.
 
 # Why use these technologies
 

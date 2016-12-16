@@ -10,5 +10,4 @@ pandoc EDA.md \
   --variable=documentclass:report \
   --template=template.latex \
   --variable=numbersections \
-  --variable=author:"\'Agnes Sal\'anki" \
-  --variable=documentclass:article
+  --variable=author:"\'Agnes Sal\'anki"

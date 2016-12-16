@@ -11,5 +11,4 @@ pandoc Running-Example.md \
   --template=template.latex \
   --variable=numbersections \
   --variable=author:"G\'abor Bergmann, G\'abor Sz\'arnyas" \
-  --variable=documentclass:article \
   --latex-engine=xelatex

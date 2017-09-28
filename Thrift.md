@@ -23,6 +23,11 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 
 **Minimum requirements**:
 * The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
+* Each task (functional unit) shall be implemented as a separate Thrift method.
+* Tasks should exchange data and control flow exclusively via Thrift API only.
+* Methods shall be organized into two or more Thrift service interfaces.
+* There shall be at least one instance of a Thrift service invoking another Thrift service via Thrift API.
+* The entire functionality shall be exposed through a single entry point method (can be a Thrift method) that can be called from ordinary Java code (e.g. tests).
 
 **Additional requirements for full marks**:
  * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
@@ -256,7 +261,7 @@ Since full marks are only given to solutions that involve a non-JVM service, the
 
 The `thrift` runtime library for Python 2 can be installed by `pip install thrift`. The `thriftpy` library can be installed on Python 2 by `pip install thriftpy`, and on Python 3 by `pip3 install thriftpy`. These install commands are usable once the appropriate version of the Python package manager (PIP) is installed on the machine; DEB/RPM package name on most Linux distributions is `python-pip` respectively `python3-pip`.
 
-## Related technologies
+## Some related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift
  * [Flat Buffers](https://google.github.io/flatbuffers/) 
  * [Cap’n Proto](https://capnproto.org/)

@@ -9,13 +9,13 @@ This short syllabus summarizes the basics of a typical data analysis workflow, p
 
 These are useful (and, of course, interesting) readings, however, not everything will be covered in the pre-laboratory test. Then what will be covered exactly?
 
-##Theory
+## Theory
 
 * Concept of long and wide data types: it is essential to know the difference between them and know how to use the R functions to transform one into another. (You can find some details e.g. [here](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#data-manipulation-in-r).)
 * Linear regression: what is it good for, what are the input and output of the `lm` function, how to interpret the results? (You do not have to go deep, [this level](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#regression) is fine.)
 * Basics of visualization: what are boxplots, histograms and scatterplots? ([These three](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/EDA#exploratory-data-analysis-eda) should be enough to complete the laboratory, however, if you prefer [any other visualization form](https://github.com/ft-interactive/chart-doctor/blob/master/visual-vocabulary/Visual-vocabulary.pdf), feel free to experiment.)
 
-##Practice
+## Practice
 **Before the laboratory**, you have to perform a performance test on your implementation and upload the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool). At the beginning of the lab (while you are working on your pre-lab tests), a collector script will create one large data frame from your files, this will be your input data set to analyze.
 **Without your uploaded benchmark file, you will not be allowed to start the lab.**
 
@@ -70,7 +70,7 @@ In our case, the observed system is the implemented workflow, our goal is to ana
 
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
-####Exploratory data analysis (EDA)
+#### Exploratory data analysis (EDA)
 This phase consists of activities related to the exploration of the system. It answers the most basic questions related to the [_marginal_ and _joint_ distributions](https://en.wikipedia.org/wiki/Marginal_distribution) of variables, e.g., the marginal distribution of each individual variable and basic relationships between them. Since one- and two-dimensional visualization techniques are excellent (i.e., intuitive, fast, reliable) tools for extracting this information, the exploratory analysis in practice means the plotting of, and inspection into, many graphical plots.
 
 The most frequently used one- and two-dimensional visualization techniques are:

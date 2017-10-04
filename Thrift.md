@@ -7,15 +7,15 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 [Apache Thrift](https://thrift.apache.org/) is an open-source multi-platform RMI framework that:
 
 * provides a standard textual file format `.thrift` for the declarative description of services, including
- * named service interfaces,
- * method signatures provided by each interface,
- * rich data structures describing information usable as method arguments, return values or exceptions
- * numerical identifiers to facilitate the evolution of interfaces over time while retaining compatibility. 
+  * named service interfaces,
+  * method signatures provided by each interface,
+  * rich data structures describing information usable as method arguments, return values or exceptions
+  * numerical identifiers to facilitate the evolution of interfaces over time while retaining compatibility. 
 * provides server-side and client-side libraries on multiple platforms that serve as communication middleware for RMI.
 * code generators for these platforms that derive server stubs and client stubs from the `.thrift` description, so that 
- * the generated thrift protocol data structures behave as native data structures in each supported programming language,
- * method invocation on the client side is as easy and similar to simple local method invocation as possible,
- * producing service code is a matter of filling in business logic in the handler method.
+  * the generated thrift protocol data structures behave as native data structures in each supported programming language,
+  * method invocation on the client side is as easy and similar to simple local method invocation as possible,
+  * producing service code is a matter of filling in business logic in the handler method.
 * is capable of operating under several different setups, such as synchronous and asynchronous network calls or file-based transfer; various protocols; various server-side workload distribution models (thread pools, non-blocking I/O, etc).
 
 

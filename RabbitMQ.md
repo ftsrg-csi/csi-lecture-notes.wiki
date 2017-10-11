@@ -137,7 +137,3 @@ https://goo.gl/ftKnMy
 * Mikor és miért van szükség correlationId-ra? Milyen értékeket célszerű használni?
 * Milyen versenyhelyzet alakulhat ki, ami miatt az ismeretlen correlationID-val rendelkező üzeneteket célszerű eldobni?
 * Mi a Channel lényege? (Mivel takarékoskodik?)
-
-### Megoldás bemutatására jelentkezés (2016.10.17. 12:00-ig kitöltendő!)
-A bemutatás helyszíne: IB414
-### http://doodle.com/poll/qhfus2hr7sn9pp6n

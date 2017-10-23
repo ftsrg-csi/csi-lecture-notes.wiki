@@ -31,7 +31,7 @@ Using a virtualization method and building an image provides consistent environm
 
 1. **Emulation and paravirtualization** is based on some type of hypervisor which is responsible for translating guest OS kernel code to software instructions or directly executes it on the bare-metal hardware. A virtual machine provides a computing environment with dedicated resources, requests for CPU, memory, hard disk, network and other hardware resources that are managed by a virtualization layer. A virtual machine has its own OS and full software stack. Just think about VMware Player, Oracle VirtualBox, DOSBox or any hyper-visors (operating system for running virtual machines) such as VMware ESXi or Hyper-V to name the most popular technologies.
 
-![Platform level virtualization](docker/vm.png =300x)
+![Platform level virtualization](docker/vm.png)
 
 2. **Container-based virtualization**, also known as operating system-level virtualization, enables multiple isolated executions within a single operating system kernel. It has the best possible performance and density, while featuring dynamic resource management. The isolated virtual execution environment provided by this type of virtualization is called a _container_ and can be viewed as a well-defined group of processes. Operating-system-level virtualization *uses the same kernel* as the host operating system as shown on the next Figure. Applications can be installed and can be run in the same way as on a full operating system.
 

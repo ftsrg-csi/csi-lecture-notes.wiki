@@ -20,7 +20,7 @@ During this lab we focus on the multi-component software deployments. Such compo
 
 There are three main approaches:
 - Installing the components on the same or different hosts directly.
-- Packaging the components into application container images and running the containers one one or multiple hosts.
+- Packaging the components into application container images and running the containers on one or multiple hosts.
 - Packaging the components into virtual machine images and running these virtual machines.
 
 During the deployment and also testing phases the reproducible environment is very important. We should ensure that the components are executed in the same environment (software stack) in the development and production environment and during the tests. Deploying a consistent environment is easier said than done. Even if we use configuration management tools like Chef and Puppet, there are always OS updates and other things that change between hosts and environments.

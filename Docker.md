@@ -79,7 +79,7 @@ Instead of copying the tutorials available on the internet, we collected them he
 - [Docker run reference](https://docs.docker.com/engine/reference/run/) (Read at least the Detached vs. foreground, CMD (default command or options), ENV (environment variables), VOLUME (shared filesystems) and EXPOSE (incoming ports) sections)
 - Also you may want to check the [Best practices](https://docs.docker.com/articles/dockerfile_best-practices/) when writing a _Dockerfile_.
 
-Installing Docker needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). It is recommended to download and execute it right away. You can check if you have the latest docker with the `docker version` command (1.12.2 as of October 2016).
+Installing Docker needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). It is recommended to download and execute it right away. You can check if you have the latest docker with the `docker version` command (17.09 as of October 2017).
 
 Docker is also available for Windows and for Mac with the Docker Toolbox. It uses Oracle VirtualBox, Hyper-V on Windows or xhyve on Mac to run a lightweight Linux virtual machine called Docker VM, which is specifically designed to run Docker (indeed, it has higher overhead on Windows) but seamlessly integrates into Windows with a client. For more details look at the [documentation](https://docs.docker.com/installation/windows).
 

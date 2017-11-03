@@ -200,7 +200,7 @@ Just to name a few: FreeBSD jail, LXC (Docker used to build on this technology),
 1. In what language Docker is written?
 1. What is the difference between a container and an image?
 1. List 3 Docker commands and tell what they do!
-1. What is the Dockerfile?
+1. What is a Dockerfile?
 1. What is the purpose of the ADD and EXPOSE commands?
 1. What is Docker Hub?
 1. What is a layer?

@@ -114,7 +114,7 @@ docker run --name dbadmin -e MYSQL_ROOT_PASSWORD=1234 -e PMA_HOST=<INSERT THE IP
 ```
 
 You can reach your WordPress website by typing the IP address 127.0.0.2 to your browser.
-Similarly phpMyAdmin will bee reachable at 127.0.0.3.
+Similarly, phpMyAdmin is reachable at 127.0.0.3.
 
 ## Building infrastructure based on containers: Docker Compose
 

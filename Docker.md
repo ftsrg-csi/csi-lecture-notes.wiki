@@ -67,7 +67,7 @@ A *Docker image* is a read-only template with instructions for creating a Docker
 
 A *Docker container* is a runnable instance of a Docker image. You can run, start, stop, move, or delete a container using Docker API or CLI commands. When you run a container, you can provide configuration metadata such as networking information or environment variables.
 
-An image is defined in a `Dockerfile`. Every image starts from a base image, e.g. from `ubuntu`, a base Ubuntu image. The Docker image is built from the base image using a simple, descriptive set of steps we call instructions, which are stored in a `Dockerfile` (e.g. `RUN` a command, `ADD` a file).
+An image is defined in a `Dockerfile`. Every image starts from a base image, e.g. from `ubuntu`, a base Ubuntu image. The Docker image is built from the base image using a simple, descriptive set of steps we call instructions, which are stored in a `Dockerfile` (e.g. `RUN` a command, `ADD` a file, `ENTRYPOINT` configures a container that will run as an executable).
 
 Images come to life with the `docker run` command, which creates a container by adding a read-write layer on top of the image. This combination of read-only layers topped with a read-write layer is known as a [union file system](https://en.wikipedia.org/wiki/UnionFS). Changes exist only within an individual container instance. When a container is deleted, any changes are lost unless steps are taken to preserve them.
 
@@ -75,7 +75,7 @@ Instead of copying the tutorials available on the internet, we collected them he
 - [Docker overview](https://docs.docker.com/engine/understanding-docker/)
 - [Working with Docker Containers](https://www.digitalocean.com/community/tutorials/working-with-docker-containers)
 - [Build your own image](https://docs.docker.com/engine/getstarted/step_four/)
-- [Dockerfile reference](https://docs.docker.com/engine/reference/builder/#usage) (Read the Usage, Format, FROM, RUN, ADD, CMD, ENTRYPOINT sections)
+- [Dockerfile reference](https://docs.docker.com/engine/reference/builder/#usage) (**Read the Usage, Format, FROM, RUN, ADD, CMD, ENTRYPOINT sections**)
 - [Docker run reference](https://docs.docker.com/engine/reference/run/) (Read at least the Detached vs. foreground, CMD (default command or options), ENV (environment variables), VOLUME (shared filesystems) and EXPOSE (incoming ports) sections)
 - Also you may want to check the [Best practices](https://docs.docker.com/articles/dockerfile_best-practices/) when writing a _Dockerfile_.
 

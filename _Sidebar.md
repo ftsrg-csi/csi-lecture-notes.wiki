@@ -8,8 +8,8 @@
 1. [[Akka]]
 1. [[EDA]]
 1. [[Thrift]]
-1. [[RabbitMQ]]
 1. [[Docker]]
+1. [[RabbitMQ]]
 1. [Codegen](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/Platform-Independent-Modeling-with-Automated-Code-Generation)
 
 ~~[[JMS]]~~

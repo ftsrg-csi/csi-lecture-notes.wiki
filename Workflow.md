@@ -10,10 +10,10 @@ The solution that students submit after the session has to meet the following cr
 
 * The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
 * The workflow engine must provide abstract action nodes, that are responsible for 
-  * receiving input through one or more channels, 
+  * receiving input through one or more input connectors, 
   * correlating input tokens that belong to the same _process instance_ (e.g. scalar products products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
   * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an abstract method, 
-  * delivering the outputs produced by the business logic to given downstream action nodes that process them further
+  * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
 * The implementation of the workflow engine shall be independent from any particular workflows; the running example must only be one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code):
   * _Alternate workflow task_: take a single document as input, tokenize it, and emit the _degree of diversity list_. The latter is defined as a list of positive integers, one for each block of the document (in order), which count the number of _unique_ tokens within the block (so that the same token occurring twice within a block only counts as one). For example, with character-level tokenization, the document `This ball here is better` would be turned into the list `[4, 3, 3, 2, 4]`, as e.g. in case of `better` both repeating letters `t` and `e` are counted only once.
@@ -27,6 +27,7 @@ The solution that students submit after the session has to meet the following cr
 
 * Explain the following concept: type erasure / reification / PECS / covariance / invariance / contravariance / use-site variance / declaration site variance / heap pollution.
 * Give three code snippets that each explain a restriction on generic types in Java.
+* Given an example and a counter-example of a 'pure function'.
 
 On this laboratory session, all questions will be selected from the list above. Answers are accepted both in English and Hungarian. The answers to the questions are provided among the references.
 
@@ -46,3 +47,4 @@ On this laboratory session, all questions will be selected from the list above. 
 * [10] [Project Valhalla](http://openjdk.java.net/projects/valhalla/).
 * [11] Joshua Bloch (2008). Effective Java (2nd Edition). Addison-Wesley.
 * [12] Maurice Naftalin and Philip Wadler (2006). Java Generics and Collections. O'Reilly Media.
+* [13] Wikipedia: [Pure function](https://en.wikipedia.org/wiki/Pure_function).

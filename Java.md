@@ -124,7 +124,7 @@ Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzle
 
 ### A mérés kiértékelése
 
-A mérés után szükséges, hogy bemutassuk a munkafolyamatot futás közben, valamint egy mérési jegyzőkönyv készítése.
+A mérés után szükséges, hogy bemutassuk a munkafolyamatot párhuzamos futás közben, valamint egy mérési jegyzőkönyv készítése. A mérés elfogadásának feltétele egy olyan log bemutatása, ahol egyértelműen látszódik a szálak párhuzamos futása.
 
 A mérési jegyzőkönyvnek tartalmaznia kell a munkafolyamat leírását (képpel), megvalósításának magas szintű, architekturális leírását, valamint a lényeges implementációs részeket kiemelve.
 
@@ -137,8 +137,6 @@ A részletes, pontos referenciák használata szükséges a mérés sikeres telj
 
 * [Java Concurrency Tutorial](http://download.oracle.com/javase/tutorial/essential/concurrency/index.html)
 * [Exploring Java: Chapter 6, Thread](http://oreilly.com/catalog/expjava/excerpt/index.html)
-* [A Visual Guide to Swing Components (Java Look and Feel)](http://da2i.univ-lille1.fr/doc/tutorial-java/ui/features/components.html)
-* [Using Swing Components Tutorial](http://download.oracle.com/javase/tutorial/uiswing/components/index.html)
 * [Java Concurrency in Swing Tutorial](http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html)
 * Javadocs:
     * [BlockingQueue](http://download.oracle.com/javase/6/docs/api/java/util/concurrent/BlockingQueue.html)

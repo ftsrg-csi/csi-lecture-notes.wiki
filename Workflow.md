@@ -8,7 +8,18 @@ To make the workflow engine type safe, the students have to utilize the programm
 
 The solution that students submit after the session has to meet the following criteria.
 
-* The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of action nodes that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. Note that the implementation of the workflow engine should be independent from any particular workflows, including the running example.
+* The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
+* The workflow engine must provide abstract action nodes, that are responsible for 
+  * receiving input through one or more channels, 
+  * correlating input tokens that belong to the same _process instance_ (e.g. scalar products products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
+  * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an abstract method, 
+  * delivering the outputs produced by the business logic to given downstream action nodes that process them further
+* Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
+* The implementation of the workflow engine shall be independent from any particular workflows; the running example must only be one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code):
+  * _Alternate workflow task_: take a single document as input, tokenize it, and emit the _diversity list_. The latter is defined as a list of positive integers, one for each block of the document (in order), which count the number of _unique_ tokens within the block (so that the same token occurring twice within a block only counts as one). For example, with character-level tokenization, the document `This ball here is better` would be turned into the list `[4, 3, 3, 2, 4]`, as e.g. in case of `better` both repeating letters `t` and `e` are counted only once.
+* The business logic methods that parametrize these action nodes  must be _pure functions_ that only take data as input and output; in other words, these methods must themselves be independent of: 
+** the identity ancestor / descendant action nodes that produce / consume the inputs/outputs of the business logic method
+** the way inputs are received or outputs are delivered (which will change in subsequent lab sessions) 
 * The solution has to be multi-threaded: the behavior of each action node has to be executed on a separate thread.
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
 

@@ -9,7 +9,7 @@ To make the workflow engine type safe, the students have to utilize the programm
 The solution that students submit after the session has to meet the following criteria.
 
 * The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
-* The workflow engine must provide abstract action nodes, that are responsible for 
+* The workflow engine must provide abstract action nodes and connectors, that are responsible for 
   * receiving input through one or more input connectors, 
   * correlating input tokens that belong to the same _process instance_ (e.g. scalar products products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
   * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an abstract method, 

@@ -98,62 +98,6 @@ Az egyik leggyakrabban használt Java grafikus toolkit a beépített Swing keret
 
 A rendszer a grafikus felületet egymásba ágyazott komponensek segítségével építi fel, a hierarchia tetején egy ablakot reprezentáló elemmel (`JFrame`, `JDialog` vagy `JApplet`). A komponensek elrendezéséhez layout algoritmusok használhatóak, amelyek a rendelkezésre álló hely függvényében méretezik a beágyazott komponenseket.
 
-### Többszálú grafikus alkalmazások
-
-Annak ellenére, hogy a Java nyelv támogatja a többszálú alkalmazások fejlesztését, a Swing keretrendszer fő kódja alapvetően egyszálú: miután egy Swing komponens létrejött, minden kód, ami közvetlenül a komponens állapotát írja vagy olvassa, egy dedikált eseménykezelő szálon fut (event-dispatching thread) (Van néhány kivétel a szabály alól, ezek a következő leírást tartalmazzák a Javadoc fejkommentben: "This method is thread safe, although most Swing methods are not."). Ennek az az oka, hogy a grafikus felület eseményvezérelt viselkedése nehezen egyeztethető össze a többszálú alkalmazások fejlesztésénél szükséges szinkronizációval.
-
-Ugyanakkor gyakori feladat, hogy az alkalmazásban háttérszálakat kell használni, ugyanis ellenkező esetben a hosszabb feladatok elvégzése az alkalmazás felületének blokkolásával járna. A Java 6-os változatában ennek megkönnyítésére bevezették a `SwingWorker` osztályt, amely egy osztályban gyűjti össze a feladatot ténylegesen elvégző kódot, valamint az eredményt (és állapotot) a felületen megjelenítő kódot.
-
-A `SwingWorker` működése kapcsán három szál jut szóhoz:
-
-1.  Az *aktuális szál*, amelyik ténylegesen meghívja a `SwingWorker`t implementáló osztályunkat. A feladat háttérben indítása az `execute()` függvénnyel lehetséges, ami gyakorlatilag az általunk felüldefiniált `doInBackground()` metódus háttérben történő futtatását oldja meg. A háttérművelet eredménye a `get()` metódussal kérhető le. Az `execute()` és `get()` futtatása nem jár szálváltással, azaz a hívó kód szálján (aktuális szál) futnak.
-
-2.  A *munkaszál* (worker thread), a háttérben végzi a munkát. Az osztályunkban implementált `doInBackground()` metódus fut ezen a szálon, itt végződik el minden időigényes munka.
-
-3.  *Eseménykezelő szál*, amely a megjelenítés frissítését végzi. A `process()` és `done()` metódusok segítségével lehet frissíteni a grafikus felületen megjelenített adatokat. A `process()` metódus akkor fut le, amikor a `doInBackground()` metódusból `publish()` hívás történik, a `done()` a `doInBackground()` lefutása után.
-
-A következő példa megmutatja, hogyan lehet a `SwingWorker` osztályt felhasználni. A `PrimeNumbersTask` egy olyan szálat hoz létre, amely prímszámok listáját adja vissza, méghozzá annyit belőlük, amennyit a konstruktor paramétereként megkap. Mivel a rendszer meghívja a `publish()` metódust minden egyes kiszámolt számmal, így a process metódusban a számolás során folyamatosan frissül a szövegmező tartalma a kiszámolt értékekkel.
-
-```java
-class PrimeNumbersTask extends SwingWorker<List<Integer>, Integer> {
-  int numbersToFind;
-  PrimeNumbersTask(JTextArea textArea, int numbersToFind) {
-    // initialize
-    this.numbersToFind = numbersToFind;
-  }
-  @Override
-  public List<Integer> doInBackground() {
-    List<Integer> numbers = new ArrayList<>();
-    while (!enough && !isCancelled()) {
-      number = nextPrimeNumber();
-      numbers.add(number);
-      publish(number);
-      setProgress(100 * numbers.size() / numbersToFind);
-    }
-    return numbers;
-  }
-  @Override
-  protected void process(List<Integer> chunks) {
-    for (int number : chunks) {
-      textArea.append(number + "\n");
-    }
-   }
-  }
-  public void runTask() throws InterruptedException, ExecutionException {
-    final JProgressBar progressBar = new JProgressBar(0, 100);
-    PrimeNumbersTask task = new PrimeNumbersTask(textArea, 100);
-    task.addPropertyChangeListener(new PropertyChangeListener() {
-      public void propertyChange(PropertyChangeEvent evt) {
-        if ("progress".equals(evt.getPropertyName())) {
-          progressBar.setValue((Integer) evt.getNewValue());
-        }
-      }
-    });
-    task.execute();
-    System.out.println(task.get()); // prints all prime numbers we have got
-  }
-}
-```
 A mérés elvégzése
 =================
 
@@ -168,11 +112,11 @@ Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópon
 
 A szálak implementálása során érdemes a folyamat lépéseinek dokumentálására log üzenetek formájában. Így könnyen felderíthetővé válik, mikor melyik szál melyik lépésben akad meg, illetve hol nem párhuzamosodik a feldolgozás. Mivel a későbbi laborok során ezeket a log üzeneteket feldolgozzuk, az alábbi formátum javasolt:
 ```
-kind + ","  + name + "," + id + ","+ System.nanoTime()
+kind+ ","  + name + "," + id + ","+ System.nanoTime()
 ```
 Ahol
 * Kind: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
-* Name: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri.
+* Name: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri. A név legyen egyedi minden csomópont esetén
 * Id: Annak a feladatnak az azonosítója, amin a szál dolgozik.
 * Használjunk Nanotime-ot, hogy ne legyen 0 hosszú lépésünk.
 

@@ -25,6 +25,16 @@ The solution that students submit after the session has to meet the following cr
 * The solution has to be multi-threaded: the behavior of each action node has to be executed on a separate thread.
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
 
+The accompanying documentation must give a brief overview of 
+* the architecture of the workflow engine, 
+* the key concepts of the provided API for specifying workflows
+* the most important Java classes on the API, and their type parameters. 
+
+It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
+* the original computation task (document simiularity estimation), 
+* as well as the alternate task (diversity degree list).
+
+
 ## Self-evaluation questions
 
 * Explain the following concept: type erasure / reification / PECS / covariance / invariance / contravariance / use-site variance / declaration site variance / heap pollution.

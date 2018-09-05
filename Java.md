@@ -40,11 +40,13 @@ public class PrimeTest {
 
 A szálak közötti adatcsere hasonló módon történik, mint szálakon belül: a `Runnable` objektum attribútumai elérhetőek más szálakból is. Amire figyelni kell, hogy a nyelv teljesítményokokból nem biztosít kizárólagos hozzáférést az attribútumokhoz, kivéve, ha a fejlesztő ezt külön megadja. Ezen megkötés nélkül a különböző szálakon futó utasítássorok átlapolódása miatt *inkonzisztens memóriakép* (memory consistency error) alakulhat ki, vagy *zavarás* (thread interference) következhet be.
 
-Zavaró szálak esetén nem konzisztens módon lehetséges, hogy bizonyos utasítások hatása teljesen figyelmen kívül marad (vagy esetleg tökéletesen működik). Például ha ugyanarra a változóra két szál meghívja a `d++`, ill. `d--` utasításokat, az olvasások és írások átlapolódása miatt lehetséges, hogy a `d` változó értéke változatlan marad (helyes viselkedés), eggyel csökken (növelés "nem hajtódik végre" [Ténylegesen végrehajtódik, csak az eredményt a párhuzamos végrehajtás miatt elveszíti a rendszer.]) vagy eggyel nő (csökkentés "nem hajtódik végre").
+Zavaró szálak esetén nem konzisztens módon lehetséges, hogy bizonyos utasítások hatása teljesen figyelmen kívül marad (vagy esetleg tökéletesen működik). Például ha ugyanarra a változóra két szál meghívja a `d++`, ill. `d--` utasításokat, az olvasások és írások átlapolódása miatt lehetséges, hogy a `d` változó értéke változatlan marad (helyes viselkedés), eggyel csökken (növelés "nem hajtódik végre" - pontosabban ténylegesen végrehajtódik, csak az eredményt a párhuzamos végrehajtás miatt elveszíti a rendszer) vagy eggyel nő (csökkentés "nem hajtódik végre"). A hardver architektúra szóhosszúságánál nagyobb változók esetén az is előfordulhat, hogy egy egyszerű olvasás két lépésben történik, és a változó más állapotban volt az alsó és felső bájtjának kiolvasásakor.
 
-A metódusok szinkronizációja lehetővé tesz egy egyszerű szinkronizációs stratégiát: ha minden írási és olvasási művelet szinkronizált metóduson (`synchronized` kulcsszó) keresztül történik, akkor sem inkonzisztens memóriakép, sem zavarás nem alakulhat ki. Ugyanakkor gondokat okozhat az élőség kapcsán, másrészt teljesítményszempontból sem optimális, sokszor felesleges várakozásokat iktat a rendszerbe.
+Az is előfordulhat, hogy egy szál által módosított érték a másik szálon "nem látszik", mivel a (tipikus esetekre, tehát egyszálú használatra összpontosító) fordítóprogram úgy optimalizálta a metódust, hogy egy korábbi olvasás után CPU regiszterbe kerülő értéket onnan használja újra, nem ismétli meg a változó számára fenntartott memóriaterület beolvasását (ahol látszódna a változó új értéke). Ezen problémák előfordulási lehetőségeit a nyelvre ill. fordítóprogramra  jellemző ún. _memóriamodell_ írja le.
 
-A teljesítményen sokat javít a *szinkronizált utasítások* (synchronized statements) használata, ami sokkal kisebb léptékű, így sokkal kisebb mértékű blokkolás érhető el. Szinkronizált utasítások használata esetén meg kell adni egy zár objektumot is – erre szinkronizált metódusok esetén nem volt szükség, akkor maga az objektum alkotta a zárat. Fontos, hogy ilyen esetekben a rendszer nem garantálja, hogy nem történik zavaró utasítás-átlapolódás.
+A metódusok szinkronizációja lehetővé tesz egy egyszerű szinkronizációs stratégiát: ha minden írási és olvasási művelet szinkronizált metóduson (`synchronized` kulcsszó) keresztül történik, akkor sem inkonzisztens memóriakép, sem zavarás nem alakulhat ki. Ugyanakkor gondokat okozhat az élőség (holtpontmentesség) kapcsán, másrészt teljesítményszempontból sem optimális, sokszor felesleges várakozásokat iktat a rendszerbe.
+
+A teljesítményen sokat javíthat a *szinkronizált utasítások* (synchronized statements) használata, ami sokkal kisebb léptékű, így sokkal kisebb mértékű blokkolás érhető el - cserébe a sűrű zárhasználatnak költsége van. Szinkronizált utasítások használata esetén meg kell adni egy zár objektumot is – erre szinkronizált metódusok esetén nem volt szükség, akkor maga a metódusgazda objektum alkotta a zárat. Fontos, hogy külön zárobjektum esetén a rendszer nem garantálja, hogy nem történik zavaró utasítás-átlapolódás.
 
 A következő kódrészlet egy egyszerű példát mutat arra, hogy mikor lehet hasznos több kisebb zárat használni: mivel az egyes változókhoz tartozó inkrementáló utasításnak semmi köze a másik változóhoz, ezért értelmes függetlenül zárolni őket.
 
@@ -66,11 +68,11 @@ public class MsLunch {
   }
 }
 ```
-További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok elemi írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát, ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak.
+További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok _elemi_ írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, a Java _memóriamodell_ szerint az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát (csak elemi műveletek atomikusak), ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak. Összetettebb műveletekre való igény esetén az `AtomicLong` stb. típusok használata javasolt a `volatile` módosító helyett.
 
 #### Párhuzamos kollekciók és konkurens tervezési minták
 
-Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amibe egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
+Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amiben egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet, érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
 
 A `Future<V>` osztály segítségével időben szétválasztható egy érték kiszámítása és felhasználása úgy, hogy ezeket akár külön szálakból is elvégezhessük. Meghívva a `get()` metódust megkapjuk a kiszámított értéket, de addig blokkolja a hívó szálat amíg a számítást végző szál be nem fejezte munkáját.
 A `CompletableFuture<V>` osztályban a számító szál befejezésére a `complete(V value)` függvény szolgál, azaz a `get` függvény hívása addig vár, amíg a másik szál nem tölti ki a kívánt értéket. Ha egy szálon kívánunk `Future` osztályt használni, arra a `completedFuture(V value)` statikus függvény a legegyszerűbb megoldás, amivel azonnal kitölthetjük az értéket.
@@ -83,7 +85,7 @@ A `ConcurrentMap` objektumok a gyakran használt `Map` objektumok szálbiztos me
 
 #### Egyéb feladatok szálak vezérlése kapcsán
 
-Abban az esetben, ha egy szál nem-blokkoló hívással ellenőrzi, hogy valami esemény bekövetkezett-e (pl. egy másik szál beállított-e egy változót), akkor ez a szál képes lehet a processzort lényegében teljes időben lefoglalni. Hogy ezt elkerüljük, az ilyen szálak futás közben szüneteltetik magukat egy időre. Ehhez a `Thread` osztály statikus `sleep()` metódusát kell használni, amelynek paraméterül azt az időt kell megadni, amíg a szál várakozzon. Több feladatnál akár néhány másodperces várakozás sem okoz lényeges problémát, ugyanakkor jelentősen csökkenti a gép terhelését.
+Abban az esetben, ha egy szál nem-blokkoló hívással ellenőrzi, hogy valami esemény bekövetkezett-e (pl. egy másik szál beállított-e egy változót), akkor ez a szál képes lehet a processzort lényegében teljes időben lefoglalni. Hogy ezt elkerüljük, az ilyen szálak futás közben szüneteltetik magukat egy időre. Ehhez a `Thread` osztály statikus `sleep()` metódusát kell használni, amelynek paraméterül azt az időt kell megadni, amíg a szál várakozzon. Sok gyakorlati esetben akár néhány másodperces várakozás sem okoz lényeges problémát, ugyanakkor jelentősen csökkenti a gép terhelését.
 
 Egy szál akkor fejezi be a futást, ha a hozzá tartozó `Runnable` osztály befejezte a `run()` metódusának végrehajtását. Ha a szál ciklikusan fut, szükséges lehet kívülről leállítani. Ennek javasolt módja a szál megszakítása.
 
@@ -104,7 +106,7 @@ A mérés elvégzése
 Mérési feladatok
 ----------------
 
-Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton végezhetünk apró módosításokat, például összevonhatunk két lépést.)
+Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton lehetőleg ne végezzünk jelentős módosításokat, például ne vonjunk össze lépéseket, mivel a későbbi mérések során is fontos lesz a workflow megadott felépítése.)
 
 ![Shingling data flow](running-example/shingling_data_flow.png)
 
@@ -115,16 +117,16 @@ A szálak implementálása során érdemes a folyamat lépéseinek dokumentálá
 kind+ ","  + name + "," + id + ","+ System.nanoTime()
 ```
 Ahol
-* Kind: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
-* Name: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri. A név legyen egyedi minden csomópont esetén
-* Id: Annak a feladatnak az azonosítója, amin a szál dolgozik.
-* Használjunk Nanotime-ot, hogy ne legyen 0 hosszú lépésünk.
+* `kind`: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
+* `name`: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri. A név legyen egyedi minden csomópont esetén (tehát a három skalárszorzás legyen megkülönböztethető)
+* `id`: Annak a feladatnak az azonosítója, amin a szál dolgozik (tehát pl. hányadik dokumentumpár összehasonlítása folyik).
+* Használjunk `System.nanoTime()`-ot, hogy ne legyen 0 hosszú lépésünk.
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 
 ### A mérés kiértékelése
 
-A mérés után szükséges, hogy bemutassuk a munkafolyamatot párhuzamos futás közben, valamint egy mérési jegyzőkönyv készítése. A mérés elfogadásának feltétele egy olyan log bemutatása, ahol egyértelműen látszódik a szálak párhuzamos futása.
+A mérés után szükséges, hogy bemutassuk a munkafolyamatot párhuzamos futás közben, valamint egy mérési jegyzőkönyv készítése. A mérés elfogadásának feltétele egy (a fentivel egyező vagy hasonló formátumú) olyan log bemutatása, ahol egyértelműen látszódik a szálak átlapolódó futása.
 
 A mérési jegyzőkönyvnek tartalmaznia kell a munkafolyamat leírását (képpel), megvalósításának magas szintű, architekturális leírását, valamint a lényeges implementációs részeket kiemelve.
 

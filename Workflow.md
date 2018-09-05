@@ -1,3 +1,5 @@
+**Authors**: Tóth Tamás, Bergmann Gábor
+
 # Workflow implementation using Generics in Java
 
 During this laboratory course, the students implement the [running example](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/Running-Example)

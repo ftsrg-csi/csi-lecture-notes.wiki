@@ -108,7 +108,7 @@ Mérési feladatok
 
 Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton lehetőleg ne végezzünk jelentős módosításokat, például ne vonjunk össze lépéseket, mivel a későbbi mérések során is fontos lesz a workflow megadott felépítése.)
 
-![Shingling data flow](running-example/shingling_data_flow.png)
+![Shingling data flow](running-example/shingling-data-flow.png)
 
 Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópont külön szálon fut, és a folyamat állapota legyen nyomonkövethető. Elfogadható megoldás egy közös vezérlő szál létrehozása, amelyen keresztül kommunikálnak a munkafolyamat elemei.
 

@@ -2,7 +2,7 @@
 
 # Workflow implementation using Generics in Java
 
-During this laboratory course, the students implement the [running example](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/Running-Example)
+During this laboratory session, the students implement the [running example](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/Running-Example)
 as a configuration of a simple workflow engine that enables the definition of action nodes, and data flow connections between the outputs and inputs of such nodes.
 To make the workflow engine type safe, the students have to utilize the programming facilities of Java Generics.
 

@@ -44,9 +44,26 @@ Akka provides an API for both Scala- and Java-based applications [2]. For this l
 
 Figure 4: The Logo of the Akka toolkit
 
-### Questions
+### Requirements
 
-On this laboratory, all questions will be selected from the list below. Answers are accepted in both English and Hungarian. The answers to the questions are provided in the Akka documentation.
+The solution that students submit after the session has to meet the following criteria.
+
+* The solution should use the Akka framework to implement the workflow.
+* The application should operate following the actor programming model:
+  * Global variables, static methods should be avoided.
+  * The messages passed between actors should be immutable.
+* The solution should stop correctly and avoid hanging the application.
+
+The accompanying documentation must give a brief overview of 
+* a getting start guide,
+* the actors in the actor system and the messages passed between actors,
+* how immutability and concurrency are enforced,
+
+It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
+* the original computation task (document simiularity estimation), 
+* as well as the alternate task (diversity degree list).
+
+### Self-evaluation questionse
 
 1. What is the difference between *concurrency* and *parallelism*?
 2. What is the main idea behind the actor model?
@@ -61,5 +78,5 @@ On this laboratory, all questions will be selected from the list below. Answers 
 * [3] The Reactive Manifesto. <http://www.reactivemanifesto.org/>
 * [4] Wikipedia: Reactive programming. <http://en.wikipedia.org/wiki/Reactive_programming>
 * [5] Herb Sutter. The Free Lunch Is Over -- A Fundamental Turn Toward Concurrency in Software. <http://www.gotw.ca/publications/concurrency-ddj.htm>, March 2005.
-* [6] Carl Hewitt, Peter Bishop, and Richard Steiger. A universal modular actor formalism for artificial intelligence. *In Proceedings of the 3rd International Joint Conference on Artificial Intelligence,* IJCAI'73, pages 235--245, San Francisco, CA, USA, 1973. Morgan Kaufmann Publishers Inc.
+* [6] Carl Hewitt, Peter Bishop, and Richard Steiger. [A universal modular ACTOR formalism for artificial intelligence](https://www.ijcai.org/Proceedings/73/Papers/027B.pdf). IJCAI, 1973.
 * [7] Venkat Subramaniam. Programming Concurrency on the JVM. <http://ljcbookclub.wordpress.com/2012/02/15/programming-concurrency-on-the-jvm/>, February 2012.

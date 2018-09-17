@@ -19,7 +19,7 @@ The solution that students submit after the session has to meet the following cr
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
 * The implementation of the workflow engine shall be independent from any particular workflows; the running example must only be one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code):
   * _Alternate workflow task_: take a single document as input, tokenize it, and emit the _degree of diversity list_. The latter is defined as a list of positive integers, one for each block of the document (in order), which count the number of _unique_ tokens within the block (so that the same token occurring twice within a block only counts as one). For example, with character-level tokenization, the document `This ball here is better` would be turned into the list `[4, 3, 3, 2, 4]`, as e.g. in case of `better` both repeating letters `t` and `e` are counted only once.
-* The business logic methods that parametrize these action nodes  must be _pure functions_ that only take data as input and output; in other words, these methods must themselves be independent of: 
+* The business logic methods that parametrize these action nodes must be _pure functions_ that only take data as input and output; in other words, these methods must themselves be independent of: 
   * the identity ancestor / descendant action nodes that produce / consume the inputs/outputs of the business logic method
   * the way inputs are received or outputs are delivered (which will change in subsequent lab sessions) 
 * The solution has to be multi-threaded: the behavior of each action node has to be executed on a separate thread.
@@ -31,7 +31,7 @@ The accompanying documentation must give a brief overview of
 * the most important Java classes on the API, and their type parameters. 
 
 It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
-* the original computation task (document simiularity estimation), 
+* the original computation task (document similarity estimation), 
 * as well as the alternate task (diversity degree list).
 
 

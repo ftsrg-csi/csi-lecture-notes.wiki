@@ -59,11 +59,11 @@ The accompanying documentation must give a brief overview of
 * the actors in the actor system and the messages passed between actors,
 * how immutability and concurrency are enforced,
 
-It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
-* the original computation task (document simiularity estimation), 
-* as well as the alternate task (diversity degree list).
+It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing _document similarity estimation_ task.
 
-### Self-evaluation questionse
+Optionally, the application should be able to work in a distributed setting, running on separate computing nodes (physical machines, virtual machines, containers, etc.)
+
+### Self-evaluation questions
 
 1. What is the difference between *concurrency* and *parallelism*?
 2. What is the main idea behind the actor model?

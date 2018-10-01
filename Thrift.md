@@ -25,15 +25,20 @@ Integrating services hosted across a network is often facilitated by Remote Proc
 * The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
 * Each task (functional unit) shall be implemented as a separate Thrift method.
 * Tasks should exchange data and control flow exclusively via Thrift API only.
-* Methods shall be organized into two or more Thrift service interfaces.
-* There shall be at least one instance of a Thrift service invoking another Thrift service via Thrift API.
-* The entire functionality shall be exposed through a single entry point method (can be a Thrift method) that can be called from ordinary Java code (e.g. tests).
+* Input and output types of these service methods must be idiomatically constructed Thrift types. Use collection types and type synonyms wherever appropriate.
+* The entire similarity estimation workflow shall be exposed through a single entry point Thrift method that can be called from ordinary Java code (e.g. tests).
+* The implementation of the above mentioned entry point Thrift method shall remotely invoke (via Thrift API) the other Thrift methods implementing the individual tasks.
+* Methods shall be organized into two or more Thrift service interfaces (one service for the main workflow, two or more services for individual steps).
+
 
 **Additional requirements for full marks**:
  * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
 
 **Not required even for full marks**:
  * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading. However, simple server implementations and synchronous client interfaces are considered sufficient for the current lab exercise.
+
+**Notice**:
+ * Starting a Thrift server with TCP/IP transport may bind a given service port on that machine. If the server process is simply killed and restarted (e.g. during mass test executions), the same port may still be bound to the old process, and may be unavailable for the newly started process.
 
 ### Lab Environment
 

@@ -128,7 +128,7 @@ The code generation step can be considered as a stage in a build toolchain. It i
 
 ##### Gradle
 
-In order to use Thrift in a **Gradle-based** Java build, one has to indicate that the `org.jruyi.thrift` plugin is to be used, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Gradle seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH`, and puts the resulting code into `/generated-sources/thrift` of the build output directory. See [plugin site](https://github.com/jruyi/thrift-gradle-plugin) for more information.
+In order to use Thrift in a **Gradle-based** Java build, one has to indicate that the `org.jruyi.thrift` plugin is to be used, and that the generated code will depend on the runtime Thrift Java library. By default, the Thrift plug-in for Gradle seeks `.thrift` files for code generation in the source folder `src/main/thrift`, invokes the Thrift compiler reachable on the `PATH` (environment variable), and puts the resulting code into `/generated-sources/thrift` of the build output directory. See [plugin site](https://github.com/jruyi/thrift-gradle-plugin) for more information.
 
 To support development in Eclipse, make sure that `src/main/thrift` and especially the code generation target folder are included as source folders of the Eclipse project (see _Java Build Path_ in the project preferences dialog).
 
@@ -154,6 +154,8 @@ dependencies {
   testCompile group: 'junit', name: 'junit', version:'4.12'
 }
 ```
+
+A final note: in most OSes, a process receives the value environment variables at startup only. So if you change `PATH`, you might have to restart any programs that depend on it (such as an IDE). 
 
 ##### Maven
 

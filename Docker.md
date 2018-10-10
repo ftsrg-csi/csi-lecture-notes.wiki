@@ -159,7 +159,7 @@ Docker-like frameworks make a microservices architecture easy to deploy and main
 
 # Aim of this laboratory
 
-In previous laboratories, you created a distributed version of the running example using Akka, Thrift and RabbitMQ. In this laboratory, you can choose any of these solutions to start with.
+In previous laboratories, you created a distributed version of the running example using Akka and Thrift. In this laboratory, you can choose any of these solutions to start with.
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 

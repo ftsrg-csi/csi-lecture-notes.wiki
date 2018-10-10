@@ -159,21 +159,21 @@ Docker-like frameworks make a microservices architecture easy to deploy and main
 
 # Aim of this laboratory
 
-In previous laboratories, you created a distributed version of the running example using Akka, Thrift and RabbitMQ.
-In this laboratory, you can choose any of these solutions to start with.
+In previous laboratories, you created a distributed version of the running example using Akka, Thrift and RabbitMQ. In this laboratory, you can choose any of these solutions to start with.
 The aim of the laboratory is to get that code deployable with Docker, hence write a proper Dockerfile.
 You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet#dockerfile).
 
-**To finish the laboratory** you have to write a Dockerfile, write a script that builds and runs the docker image and write a documentation. Don't push the Dockerfile to the public Docker Hub! Try to use as much publicly availably components as you can and just add your services to the images (e.g. don't install the JVM, but use an image with preinstalled JVM).
-Please provide some details on what was the main steps you took in finishing the laboratory, what were the difficulties you had to face and how to build and run your docker image(s).
-Also provide brief comments where needed in the Dockerfile and in the script.
-We will try out your docker images, hence make sure it works perfectly.
+# Requirements
 
-**To get a full grade**, you have to separate your services into at least two containers.
+The solution that students submit after the session has to meet the following criteria:
+ - Provide Dockerfile(s) that can be built and started with your services
+ - Use as much publicly availably components as you can and just add your services to the images  (e.g. don't install the JVM, but use an image with preinstalled JVM).
+ - Your solution should use at least two components (containers) and meet the Microservice Architecture principles.
+ - Comment your Dockerfile(s).
+ - Provide documentation, how to build and run your docker image(s).
+ - Service definitions are also described using docker-compose. This excercise should at least started, if not completed.
 
-**Not required for full grade (1)**: Use [Docker Compose](https://www.docker.com/docker-compose) to manage your containers as one container.
-
-**Not required for full grade (2)**: Make the configuration parameterizable with any input (string, text file) or make it usable by running it in detached mode.
+You can additionally make the configuration parameterizable with any input (string, text file) or make it usable by running it in detached mode for extra points.
 
 # Related technologies
 

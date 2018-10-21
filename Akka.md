@@ -55,9 +55,9 @@ The solution that students submit after the session has to meet the following cr
 * The solution should stop correctly and avoid hanging the application.
 
 The accompanying documentation must give a brief overview of 
-* a getting start guide,
+* a "getting started" guide,
 * the actors in the actor system and the messages passed between actors,
-* how immutability and concurrency are enforced,
+* how immutability and concurrency are enforced.
 
 It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing _document similarity estimation_ task.
 

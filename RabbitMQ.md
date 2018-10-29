@@ -117,8 +117,8 @@ https://goo.gl/ftKnMy
 * Készítse el a DocumentSimilarityEstimator RabbitMQ változatát! Alkalmazásában a feldolgozó csomópontok legyenek a megszokottak, csatornákként viszont minden esetben alkalmazzon RabbitMQ csatornákat!
 * Az alkalmazás kezdetben építse fel a csatornákat, és ```channel.basicPublish``` illetve ```QueueingConsumer```-ekkel kommunikáljon! Az adatok sorosításáról gondoskodjon!
 * A könnyebb fejlesztés és hibakeresés miatt elégséges, ha a külöböző csomópontok több szálon futnak (mint a korábbi 
-Többszálú alkalmazások fejlesztése Java nyelven laboron), nem szükséges külön alkalmazást indítani minden csomópontnak.
-* Alkalmazásában feltételezheti, hogy egy DocumentSimilarityEstimator fut, és nem kell a csatornákon másik géppel osztoznia.
+*Többszálú alkalmazások fejlesztése Java nyelven* laboron), nem szükséges külön alkalmazást indítani minden csomópontnak.
+* Alkalmazásában feltételezheti, hogy egy ```DocumentSimilarityEstimator``` fut, és nem kell a csatornákon másik géppel osztoznia.
 * Az alkalmazás futását szemléltesse a ```FutureTest``` teszttel!
 
 ## Iránymutató az ellenőrző kérdésekhez

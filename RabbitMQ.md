@@ -79,7 +79,7 @@ Megegyezik a termelőnél leírtakkal. Fontos, hogy az üzenetsor neve azonos le
 
 ##### Puffer objektum létrehozása
 ```{Java}
-Consumer consumer = new Consumer(channel);
+Consumer consumer = new DefaultConsumer(channel);
 channel.basicConsume(QUEUE_NAME, true, consumer);
 ```
 Először létrehozzuk a puffer objektumot az adott csatornán. (Consumer) Után hozzárendeljük a puffer objektumot mint üzenetsor fogyasztót aszinkron üzenetküldési célpontként az üzenetsorunkhoz. (basicConsume) Fontos, hogy a csatorna név megfelelő legyen (QUEUE_NAME).

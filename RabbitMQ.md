@@ -79,14 +79,14 @@ Megegyezik a termelőnél leírtakkal. Fontos, hogy az üzenetsor neve azonos le
 
 ##### Puffer objektum létrehozása
 ```{Java}
-QueueingConsumer consumer = new QueueingConsumer(channel);
+Consumer consumer = new Consumer(channel);
 channel.basicConsume(QUEUE_NAME, true, consumer);
 ```
-Először létrehozzuk a puffer objektumot az adott csatornán. (QueueingConsumer) Után hozzárendeljük a puffer objektumot mint üzenetsor fogyasztót aszinkron üzenetküldési célpontként az üzenetsorunkhoz. (basicConsume) Fontos, hogy a csatorna név megfelelő legyen (QUEUE_NAME).
+Először létrehozzuk a puffer objektumot az adott csatornán. (Consumer) Után hozzárendeljük a puffer objektumot mint üzenetsor fogyasztót aszinkron üzenetküldési célpontként az üzenetsorunkhoz. (basicConsume) Fontos, hogy a csatorna név megfelelő legyen (QUEUE_NAME).
 
 ##### Üzenet fogadása
 ```{Java}
-QueueingConsumer.Delivery delivery = consumer.nextDelivery();
+Consumer.Delivery delivery = consumer.nextDelivery();
 String message = new String(delivery.getBody());
 ```
 Az üzenetek szinkron blokkolva fogadásához a puffer objektum nextDelivery metódusa használható. Miután kinyertük az üzenet bájt tömb tartalmát a getBody() metódussal, ezt deszerializálni szükséges a megfelelő objektummá.

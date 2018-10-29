@@ -86,7 +86,7 @@ Először létrehozzuk a puffer objektumot az adott csatornán. (Consumer) Után
 
 ##### Üzenet fogadása
 ```{Java}
-Consumer.Delivery delivery = consumer.nextDelivery();
+Consumer.Delivery delivery = consumer.handleDelivery();
 String message = new String(delivery.getBody());
 ```
 Az üzenetek szinkron blokkolva fogadásához a puffer objektum nextDelivery metódusa használható. Miután kinyertük az üzenet bájt tömb tartalmát a getBody() metódussal, ezt deszerializálni szükséges a megfelelő objektummá.

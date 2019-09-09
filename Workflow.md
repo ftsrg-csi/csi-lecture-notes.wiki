@@ -26,7 +26,7 @@ The solution that students submit after the session has to meet the following cr
   * connectors and the way inputs are received or outputs are delivered by connectors (which will change in subsequent lab sessions)
   * process instance identifiers; message delivery and correlation must be services provided by the workflow engine, and separated from business logic
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
-* In the current lab exercise, the solution has to be **multi-threaded**: the behavior of each action node has to be executed on a separate thread.
+* In the current lab exercise, the solution has to be **multi-threaded**: the behavior of each action node has to be executed on a separate thread. The abstract action node and connectors must be implemented accordingly.
 
 ## Alternative workflow task (diversity degree list).
 

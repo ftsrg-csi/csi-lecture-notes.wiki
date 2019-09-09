@@ -6,33 +6,45 @@ During this laboratory session, the students implement the [running example](htt
 as a configuration of a simple workflow engine that enables the definition of action nodes, and data flow connections between the outputs and inputs of such nodes.
 To make the workflow engine type safe, the students have to utilize the programming facilities of Java Generics.
 
-## Requirements
+## Implementation task
 
 The solution that students submit after the session has to meet the following criteria.
 
-* The solution has to be based on a simple workflow engine implemented by the students: it should enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
-* The workflow engine must provide abstract action nodes and connectors, that are responsible for 
+* The solution has to be based on a simple workflow engine implemented by the students: it must enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
+* A single instance of the workflow engine must support the execution of several instances of a workflow (started with different input values) 
+  * each of these _process instances_ must go through the same steps of computation
+  * the engine must tolerate if the execution of multiple process instances overlap in time, or even overtake each other 
+* The workflow engine must provide abstract action nodes and connectors, where action nodes are responsible for 
   * receiving input through one or more input connectors, 
-  * correlating input tokens that belong to the same _process instance_ (e.g. scalar products products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
+  * correlating input tokens that belong to the same _process instance_ (e.g. scalar products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
   * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an abstract method, 
   * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
-* The implementation of the workflow engine shall be independent from any particular workflows; the running example must only be one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code):
-  * _Alternate workflow task_: take a single document as input, tokenize it, and emit the _degree of diversity list_. The latter is defined as a list of positive integers, one for each block of the document (in order), which count the number of _unique_ tokens within the block (so that the same token occurring twice within a block only counts as one). For example, with character-level tokenization, the document `This ball here is better` would be turned into the list `[4, 3, 3, 2, 4]`, as e.g. in case of `better` both repeating letters `t` and `e` are counted only once.
+* The implementation of the workflow engine shall be independent from any particular workflows; the running example must be merely one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code), which is described below in the section "Alternative workflow task".
 * The business logic methods that parametrize these action nodes must be _pure functions_ that only take data as input and output; in other words, these methods must themselves be independent of: 
-  * the identity ancestor / descendant action nodes that produce / consume the inputs/outputs of the business logic method
-  * the way inputs are received or outputs are delivered (which will change in subsequent lab sessions) 
-* The solution has to be multi-threaded: the behavior of each action node has to be executed on a separate thread.
+  * the identity of any ancestor / descendant action nodes that produce / consume the inputs/outputs of the business logic method
+  * connectors and the way inputs are received or outputs are delivered by connectors (which will change in subsequent lab sessions)
+  * process instance identifiers; message delivery and correlation must be services provided by the workflow engine, and separated from business logic
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
+* In the current lab exercise, the solution has to be **multi-threaded**: the behavior of each action node has to be executed on a separate thread.
 
-The accompanying documentation must give a brief overview of 
+## Alternative workflow task (diversity degree list).
+
+Take a single document as input, tokenize it, and emit the _degree of diversity list_. The latter is defined as a list of positive integers, one for each block of the document (in order), which count the number of _unique_ tokens within the block (so that the same token occurring twice within a block only counts as one). For example, with character-level tokenization, the document `This ball here is better` would be turned into the list `[4, 3, 3, 2, 4]`, as e.g. in case of `better` both repeating letters `t` and `e` are counted only once.
+
+
+## Requirements
+
+Students shall develop a reusable workflow engine that meets the above outline criteria.
+
+The accompanying documentation must give a _brief_ overview of 
 * the architecture of the workflow engine, 
 * the key concepts of the provided API for specifying workflows
 * the most important Java classes on the API, and their type parameters. 
 
 It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
 * the original computation task (document similarity estimation), 
-* as well as the alternate task (diversity degree list).
+* as well as the alternative task (diversity degree list).
 
 
 ## Self-evaluation questions
@@ -41,7 +53,7 @@ It shall demonstrate (by giving an overview and linking to code) the application
 * Give three code snippets that each explain a restriction on generic types in Java.
 * Given an example and a counter-example of a 'pure function'.
 
-On this laboratory session, all questions will be selected from the list above. Answers are accepted both in English and Hungarian. The answers to the questions are provided among the references.
+<! --On this laboratory session, all questions will be selected from the list above. Answers are accepted both in English and Hungarian. The answers to the questions are provided among the references. -->
 
 [More questions and exercises](https://docs.oracle.com/javase/tutorial/java/generics/QandE/generics-questions.html).
 

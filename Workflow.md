@@ -11,7 +11,7 @@ To make the workflow engine type safe, the students have to utilize the programm
 The solution that students submit after the session has to meet the following criteria.
 
 * The solution has to be based on a simple workflow engine implemented by the students: it must enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
-* A single instance of the workflow engine must support the execution of several instances of a workflow (started with different input values) 
+* A single instance of the workflow engine must support the execution of several instances of a workflow (started with different input values and parameters) 
   * each of these _process instances_ must go through the same steps of computation
   * the engine must tolerate if the execution of multiple process instances overlap in time, or even overtake each other 
 * The workflow engine must provide abstract action nodes and connectors, where action nodes are responsible for 
@@ -21,10 +21,11 @@ The solution that students submit after the session has to meet the following cr
   * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
 * The implementation of the workflow engine shall be independent from any particular workflows; the running example must be merely one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code), which is described below in the section "Alternative workflow task".
-* The business logic methods that parametrize these action nodes must be _pure functions_ that only take data as input and output; in other words, these methods must themselves be independent of: 
+* The business logic methods that parametrize these action nodes must be _pure functions_ that only take business data as input and output. Message delivery and correlation must be services provided by the workflow engine, and separated from business logic. In other words, business logic methods must themselves be independent of: 
   * the identity of any ancestor / descendant action nodes that produce / consume the inputs/outputs of the business logic method
   * connectors and the way inputs are received or outputs are delivered by connectors (which will change in subsequent lab sessions)
-  * process instance identifiers; message delivery and correlation must be services provided by the workflow engine, and separated from business logic
+  * process instance identifiers and overlapping process instances
+  * in multi-input workflow nodes, the order in which the incoming messages carrying the input arguments actually arrive from the input connectors
 * The type safety of the solution has to be enforced by the compiler: the solution should not contain type casts that can be avoided by the use of generics.
 * In the current lab exercise, the solution has to be **multi-threaded**: the behavior of each action node has to be executed on a separate thread. The abstract action node and connectors must be implemented accordingly.
 

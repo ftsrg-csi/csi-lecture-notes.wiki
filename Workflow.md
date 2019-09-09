@@ -54,8 +54,6 @@ It shall demonstrate (by giving an overview and linking to code) the application
 * Give three code snippets that each explain a restriction on generic types in Java.
 * Given an example and a counter-example of a 'pure function'.
 
-<! --On this laboratory session, all questions will be selected from the list above. Answers are accepted both in English and Hungarian. The answers to the questions are provided among the references. -->
-
 [More questions and exercises](https://docs.oracle.com/javase/tutorial/java/generics/QandE/generics-questions.html).
 
 ## References

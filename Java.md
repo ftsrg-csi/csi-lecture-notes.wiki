@@ -1,6 +1,8 @@
 **Authors:** Izsó Benedek, Zoltán Ujhelyi, Gábor Szárnyas, Nagy András Szabolcs, Semeráth Oszkár
 
-### Többszálú alkalmazások fejlesztése Java nyelven
+# Háttérismeretek
+
+## Többszálú alkalmazások fejlesztése Java nyelven
 
 Napjainkban az alkalmazások jelentős része több feladat párhuzamos végrehajtására képes. Ennek oka részben az így elérhető jobb teljesítmény, másrészt így lehet biztosítani, hogy az alkalmazások grafikus felhasználói felülete akkor is reagáljon a felhasználónak, amikor egy hosszabb feladatot hajt végre.
 
@@ -8,7 +10,7 @@ A párhuzamos végrehajtás támogatására a különböző operációs rendszer
 
 Az egyes processzek alapvetően önállóak, memóriaterületük és állapotuk független a többitől, ezért a processzek közötti váltás viszonylag drága művelet. Processzek közötti információmegosztásra csak dedikált interprocessz kommunikációs mechanizmusok használhatóak. Alkalmazáson belüli párhuzamosításra ezért gyakran szálakat használunk, amelyek megosztják egymás között a memória címtartományukat, ezáltal lehetővé téve a gyorsabb kommunikációt.
 
-### Szálak Java környezetben
+## Szálak Java környezetben
 
 Java nyelven a szálak készítésére egy egyszerű API használható: a külön szálon futtatandó kódot egy `Runnable` interfészen belül kell megírni, ennek egy példányát kell átadni az új `Thread` példánynak. (Szükség esetén lehetőség van a `Thread` osztályból leszármaztatva közvetlenül egy saját szál implementációt létrehozni. Ugyanakkor logikailag tisztább a `Runnable` használata -- nem módosítani akarjuk a `Thread` osztály viselkedését --, valamint könnyebb újrahasznosítást tesz lehetővé, pl. használható az `Executor` keretrendszerben is.)
 
@@ -36,7 +38,7 @@ public class PrimeTest {
 }
 ```
 
-#### Adatcsere szálak között
+### Adatcsere szálak között
 
 A szálak közötti adatcsere hasonló módon történik, mint szálakon belül: a `Runnable` objektum attribútumai elérhetőek más szálakból is. Amire figyelni kell, hogy a nyelv teljesítményokokból nem biztosít kizárólagos hozzáférést az attribútumokhoz, kivéve, ha a fejlesztő ezt külön megadja. Ezen megkötés nélkül a különböző szálakon futó utasítássorok átlapolódása miatt *inkonzisztens memóriakép* (memory consistency error) alakulhat ki, vagy *zavarás* (thread interference) következhet be.
 
@@ -71,7 +73,7 @@ public class MsLunch {
 
 További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok _elemi_ írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, a Java _memóriamodell_ szerint az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát (csak elemi műveletek atomikusak), ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak. Összetettebb műveletekre való igény esetén az `AtomicLong` stb. típusok használata javasolt a `volatile` módosító helyett.
 
-#### Párhuzamos kollekciók és konkurens tervezési minták
+### Párhuzamos kollekciók és konkurens tervezési minták
 
 Összetett többszálú alkalmazások készítése Javaban (és a többi imperatív nyelvben is) komoly kihívást jelent, ugyanis a szálak szinkronizációja és a konzisztens memóriakép megtartása a fejlesztő felelőssége. Ez egy nehezen áttekinthető tervezési feladat, amiben egyrészt könnyű koncepcionális hibát véteni, másrészt rendkívül nehéz egy hibát megtalálni. Emiatt ahol lehet, érdemes meglévő könyvtárakat felhasználni. A `java.util.concurrent` package több hasznos osztályt is tartalmaz, melyek közül bemutatunk néhányat.
 
@@ -84,7 +86,7 @@ A `BlockingQueue` objektumok olyan sort definiálnak, amely teli sorhoz adásná
 
 A `ConcurrentMap` objektumok a gyakran használt `Map` objektumok szálbiztos megfelelőik: mivel az írási és olvasási műveletek között garantálják az előbb-történt reláció teljesülését.
 
-#### Egyéb feladatok szálak vezérlése kapcsán
+### Egyéb feladatok szálak vezérlése kapcsán
 
 Abban az esetben, ha egy szál nem-blokkoló hívással ellenőrzi, hogy valami esemény bekövetkezett-e (pl. egy másik szál beállított-e egy változót), akkor ez a szál képes lehet a processzort lényegében teljes időben lefoglalni. Hogy ezt elkerüljük, az ilyen szálak futás közben szüneteltetik magukat egy időre. Ehhez a `Thread` osztály statikus `sleep()` metódusát kell használni, amelynek paraméterül azt az időt kell megadni, amíg a szál várakozzon. Sok gyakorlati esetben akár néhány másodperces várakozás sem okoz lényeges problémát, ugyanakkor jelentősen csökkenti a gép terhelését.
 
@@ -120,7 +122,7 @@ Ahol
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 
-### A mérés kiértékelése
+## A mérés kiértékelése
 
 A mérés után szükséges, hogy bemutassuk a munkafolyamatot párhuzamos futás közben, valamint egy mérési jegyzőkönyv készítése. A mérés elfogadásának feltétele egy (a fentivel egyező vagy hasonló formátumú) olyan log bemutatása, ahol egyértelműen látszódik a szálak átlapolódó futása.
 
@@ -129,7 +131,7 @@ A mérési jegyzőkönyvnek tartalmaznia kell a munkafolyamat leírását (képp
 Az értékelés részben a kódminőség, részben a jegyzőkönyv alapján történik. A kódminőséghez hozzátartozik a megfelelő hibakezelés (a kivételek kiírása a normál kimenetre nem számít hibakezelésnek), a forráskód olvashatóság (beleértve tördelést is – ajánlott az automatikus
 kódtördelés használata).
 
-### További segédanyagok
+## További segédanyagok
 
 A részletes, pontos referenciák használata szükséges a mérés sikeres teljesítéséhez:
 

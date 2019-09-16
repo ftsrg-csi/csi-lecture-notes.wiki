@@ -25,15 +25,6 @@ Gradle's main competitors are [Apache Ant](http://ant.apache.org/), [Apache Mave
 
 During this course, we will use GitHub for version control and [the commercial version of Travis CI](https://travis-ci.com/) for continuous integration. Note that the commercial version if available at `travis-ci.com` instead of `travis-ci.org`.
 
-### Eclipse integration
-
-Eclipse supports Maven through the [m2e](http://www.eclipse.org/m2e/) plugin. Some tips:
-
-* Eclipse Modeling does not have m2e by default, but you can install it from the Luna/Mars/... update site. If you are using EMF, this is the recommended approach -- m2e is much quicker and easier to install than the EMF and plug-in development components.
-* Do not use the `maven-archetype-quickstart` archetype:
-  * It adds an outdated version of JUnit (3.8) to the project.
-  * It does not create the `src/main/resources` and `src/test/resources` directories.
-
 ### Further reading
 
 * Martin Fowler on [Continuous Integration](http://www.martinfowler.com/articles/continuousIntegration.html)

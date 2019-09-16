@@ -10,14 +10,14 @@ To make the workflow engine type safe, the students have to utilize the programm
 
 The solution that students submit after the session has to meet the following criteria.
 
-* The solution has to be based on a simple workflow engine implemented by the students: it must enable the instantiation of _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
+* The solution has to be based on a simple workflow engine implemented by the students: it must enable the instantiation of (abstract) _action nodes_ that execute predefined tasks, and the creation of connectors that pass data from the output of one node to the input of another node. 
 * A single instance of the workflow engine must support the execution of several instances of a workflow (started with different input values and parameters) 
   * each of these _process instances_ must go through the same steps of computation
   * the engine must tolerate if the execution of multiple process instances overlap in time, or even overtake each other 
 * The workflow engine must provide abstract action nodes and connectors, where action nodes are responsible for 
-  * receiving input through one or more input connectors, 
+  * receiving input through one or more input connectors (like scalar product), potentially with different types
   * correlating input tokens that belong to the same _process instance_ (e.g. scalar products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
-  * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an abstract method, 
+  * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an _abstract method_, 
   * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
 * The implementation of the workflow engine shall be independent from any particular workflows; the running example must be merely one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code), which is described below in the section "Alternative workflow task".

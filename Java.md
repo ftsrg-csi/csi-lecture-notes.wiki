@@ -96,11 +96,9 @@ Egy másik szálat úgy lehet megszakítani, hogy a megfelelő `Thread` objektum
 
 Amennyiben szükséges, a `Thread` objektum `join()` metódusát meghívva várakozni lehet addig, amíg a megfelelő szál futása be nem fejeződik. Ez szinkronizálásban segít; kilépéskor pedig az összes szálra meghívva a metódust meggyőződhetünk róla, hogy minden szál befejeződött (és felszabadította a lefoglalt erőforrásait).
 
-A mérés elvégzése
-=================
+# A mérés elvégzése
 
-Mérési feladatok
-----------------
+## Mérési feladatok
 
 Érdemes az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (persze lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton lehetőleg ne végezzünk jelentős módosításokat, például ne vonjunk össze lépéseket, mivel a későbbi mérések során is fontos lesz a workflow megadott felépítése.)
 
@@ -143,9 +141,9 @@ A részletes, pontos referenciák használata szükséges a mérés sikeres telj
     * [SwingWorker](http://download.oracle.com/javase/6/docs/api/javax/swing/SwingWorker.html)
     * [Thread](http://download.oracle.com/javase/6/docs/api/java/lang/Thread.html)
     * [ConcurrentMap](http://download.oracle.com/javase/6/docs/api/java/util/concurrent/ConcurrentMap.html)
+* Ajánlott a [Concurrency: It’s Harder (and Easier) Than You Think](https://vimeo.com/130390892) előadás megtekintése.
 
-Ellenőrző kérdések
-==================
+## Ellenőrző kérdések
 
 1.  Mire való a `synchronized` kulcsszó?
 2.  Mi a lényeges különbség a szinkronizált metódusok és blokkok használata között?

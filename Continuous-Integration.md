@@ -10,17 +10,9 @@ Building a software consists of [various steps](https://en.wikipedia.org/wiki/Bu
 
 As building a large software product is a complex task, all popular programming languages have build automation tools. One of the most well-known build tools is [GNU Make](https://www.gnu.org/software/make/), a flexible application primarily used for compiling C/C++ code. (However, Make is flexible enough for building any source code, including [LaTeX documents](https://github.com/FTSRG/thesis-template-latex/blob/master/src/Makefile).)
 
-### Maven
+### Gradle
 
-During the course, we will use [Gradle](https://gradle.org/), a build automation tool.
-
-Maven embraces the paradigm of [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration), which means that typical build processes can be defined with a small amount of code.
-
-#### Learning resources
-
-For learning the advanced features of Maven, there is an excellent book titled [Maven by Example](http://books.sonatype.com/mvnex-book/reference/).
-
-If you wish to build Eclipse plug-ins, use the [Tycho](https://eclipse.org/tycho/) Maven plug-in. We compiled some guidelines in our [Maven and Eclipse cheat sheet](https://github.com/FTSRG/cheat-sheets/wiki/Maven-and-Eclipse).
+During the course, we will use [Gradle](https://gradle.org/), a build automation tool. Gradle has a detailed [user manual](https://docs.gradle.org/current/userguide/userguide.html) but you'll only need the most basic features for this lab.
 
 #### Alternatives
 

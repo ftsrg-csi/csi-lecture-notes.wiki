@@ -68,6 +68,7 @@ public class MsLunch {
   }
 }
 ```
+
 További egyszerű szinkronizációs lehetőséget biztosít az attribútumok megjelölése `volatile` kulcsszóval. Az így megjelölt attribútumok _elemi_ írási és olvasási műveletei garantáltan atomiak (nem szakíthatóak meg), ezen felül a műveletek között előbb-történt reláció áll fenn (szálak közt is). Más szóval, a Java _memóriamodell_ szerint az így megjelölt változók változásai azonnal látszódnak a többi szál számára is. A módszer nem garantálja az átlapolódás teljes hiányát (csak elemi műveletek atomikusak), ugyanakkor lényegesen egyszerűsíti a konzisztens memóriakép előállítását. Többek között olyan változókat lehet érdemes megjelölni a kulcsszóval, amelyek szálak közti jelzésre szolgálnak. Összetettebb műveletekre való igény esetén az `AtomicLong` stb. típusok használata javasolt a `volatile` módosító helyett.
 
 #### Párhuzamos kollekciók és konkurens tervezési minták
@@ -91,14 +92,7 @@ Egy szál akkor fejezi be a futást, ha a hozzá tartozó `Runnable` osztály be
 
 Egy másik szálat úgy lehet megszakítani, hogy a megfelelő `Thread` objektum `interrupt()` metódusát meghívjuk (ez nem statikus). A szálnak erre figyelnie kell: bizonyos metódusok, mint pl. a `Thread.sleep()` megszakítás esetén `InterruptedException` kivételt dob. Amennyiben nem hív meg a szál ilyen metódust, akkor a `Thread.interrupted()` statikus metódus segítségével lehet megvizsgálni, hogy érkezett-e megszakítás. Noha tetszőleges kódot lehet írni ezen megszakítások kezelésére, tipikusan a szál leállítása az elvárt viselkedés.
 
-Amennyiben szükséges, a `Thread` objektum `join()` metódusát meghívva várakozni lehet addig, amíg a megfelelő szál futása be nem fejeződik. Ez szinkronizálásban segít; kilépéskor pedig az összes szálra meghívva a metódust meggyőződhetünk róla, hogy minden szál befejeződött (és
-felszabadította a lefoglalt erőforrásait).
-
-### Grafikus felhasználói felületek fejlesztése Java nyelven
-
-Az egyik leggyakrabban használt Java grafikus toolkit a beépített Swing keretrendszer. A rendszer rugalmas megoldást jelent a különböző platformok grafikus felületének megalkotásához.
-
-A rendszer a grafikus felületet egymásba ágyazott komponensek segítségével építi fel, a hierarchia tetején egy ablakot reprezentáló elemmel (`JFrame`, `JDialog` vagy `JApplet`). A komponensek elrendezéséhez layout algoritmusok használhatóak, amelyek a rendelkezésre álló hely függvényében méretezik a beágyazott komponenseket.
+Amennyiben szükséges, a `Thread` objektum `join()` metódusát meghívva várakozni lehet addig, amíg a megfelelő szál futása be nem fejeződik. Ez szinkronizálásban segít; kilépéskor pedig az összes szálra meghívva a metódust meggyőződhetünk róla, hogy minden szál befejeződött (és felszabadította a lefoglalt erőforrásait).
 
 A mérés elvégzése
 =================
@@ -106,21 +100,23 @@ A mérés elvégzése
 Mérési feladatok
 ----------------
 
-Szintén érdemes lehet az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (noha lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton lehetőleg ne végezzünk jelentős módosításokat, például ne vonjunk össze lépéseket, mivel a későbbi mérések során is fontos lesz a workflow megadott felépítése.)
+Érdemes az üzleti logikát megvalósító Java osztályokat előzetesen elkészíteni (persze lehetséges csak a mérés során elkészíteni): a munkafolyamat minden csomópontjához tartozzon egy osztály, ami a bemenő objektumon elvégzi a megfelelő műveletet, és visszaadja az új objektumot (akár új típussal) a kimenetre. A mérés kódját Java 8 nyelven kell implementálni. A munkafolyamat feldolgozó csomópontjai alatt az alábbi ábra lekerekített téglalapjait értjük, azaz a mérés során egy olyan folyamatot kell megvalósítani, ami 8 szálon fut. (A folyamaton lehetőleg ne végezzünk jelentős módosításokat, például ne vonjunk össze lépéseket, mivel a későbbi mérések során is fontos lesz a workflow megadott felépítése.)
 
 ![Shingling data flow](running-example/shingling-data-flow.png)
 
 Ezt követi a kommunikációért felelős szálak megalkotása. Minden csomópont külön szálon fut, és a folyamat állapota legyen nyomonkövethető. Elfogadható megoldás egy közös vezérlő szál létrehozása, amelyen keresztül kommunikálnak a munkafolyamat elemei.
 
 A szálak implementálása során érdemes a folyamat lépéseinek dokumentálására log üzenetek formájában. Így könnyen felderíthetővé válik, mikor melyik szál melyik lépésben akad meg, illetve hol nem párhuzamosodik a feldolgozás. Mivel a későbbi laborok során ezeket a log üzeneteket feldolgozzuk, az alábbi formátum javasolt:
+
+```java
+type + ","  + name + "," + id + "," + System.nanoTime()
 ```
-kind+ ","  + name + "," + id + ","+ System.nanoTime()
-```
+
 Ahol
-* `kind`: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor ```QUEUE```, számítás kezdetekor ```START```, végeztével ```STOP``` szöveget írjuk ki.
+* `type`: Az esemény fajtája: A feldolgozó csomópont sorába történő bekerülés eseményekor `QUEUE`, számítás kezdetekor `START`, végeztével `STOP` szöveget írjuk ki.
 * `name`: Nevezzük el minden feldolgozó csomópontunkat, és írjuk ki a nevét amikor esemény éri. A név legyen egyedi minden csomópont esetén (tehát a három skalárszorzás legyen megkülönböztethető)
 * `id`: Annak a feladatnak az azonosítója, amin a szál dolgozik (tehát pl. hányadik dokumentumpár összehasonlítása folyik).
-* Használjunk `System.nanoTime()`-ot, hogy ne legyen 0 hosszú lépésünk.
+* Használjunk `System.nanoTime()`-ot, hogy ne legyen 0 hosszú lépésünk. Éles alkalmazásoknál az időmérésre célszerű valamilyen jobb absztrakciót használni, pl. a Google Guava könyvtár [`Stopwatch` osztályát](https://guava.dev/releases/19.0/api/docs/com/google/common/base/Stopwatch.html).
 
 Ezekből az elemekből szükséges felépíteni az előzetesen modellezett üzleti folyamatot. Érdemes lehet a tesztelhetőség érdekében az implementációt részlegesen elkészíteni (például az első két csomópont), és a tapasztalatok alapján építeni tovább a folyamatot.
 

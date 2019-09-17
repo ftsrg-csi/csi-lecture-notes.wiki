@@ -1,4 +1,4 @@
-**Authors**: Tóth Tamás, Bergmann Gábor
+**Authors**: Tóth Tamás, Bergmann Gábor, Semeráth Oszkár
 
 # Workflow implementation using Generics in Java
 
@@ -15,11 +15,14 @@ The solution that students submit after the session has to meet the following cr
   * each of these _process instances_ must go through the same steps of computation
   * the engine must tolerate if the execution of multiple process instances overlap in time, or even overtake each other 
 * The workflow engine must provide abstract action nodes and connectors, where action nodes are responsible for 
-  * receiving input through one or more input connectors (like scalar product), potentially with different types
+  * receiving input through one or more input connectors (see e.g. scalar product)
+    * it is sufficient to support up to 3 input connectors, not necessary to implement abstract workflow nodes that perform computations with 4 or more inputs
+    * however, workflow nodes with multiple input connectors must not assume that all inputs have the same type; they must allow for each input connector to have a different type
+      > For instance, though not part of the running example, the workflow engine must be able to represent a workflow node that takes a tokenized document as one input and a single token as another, and return a tokenized document that is filtered to only those blocks that contain the given token at least once.
   * correlating input tokens that belong to the same _process instance_ (e.g. scalar products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
-> Therefore, if there are two process instances (1 and 2) with two inputs (_a1_ and _b1_ for process 1, and _a2_ and _b2_ for process 2), take care not to mix input _a1_ with _b2_, as there is no guarantee that _b1_ arrives before _b2_.
+    > For instance, if there are two process instances (1 and 2) with two inputs (_a1_ and _b1_ for process 1, and _a2_ and _b2_ for process 2), take care not to mix input _a1_ with _b2_, as there is no guarantee that _b1_ arrives before _b2_.
   * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an _abstract method_, 
-  * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes. Ensure the type safety of the connectors using Java Generics, so two nodes could be connected only if the second node accepts the output of the first node.
+  * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes. Ensure the type safety of the connectors using Java Generics, so two nodes could be connected only if the second node accepts the output of the first node. The workflow engine must allow the output of a node to be forwarded to multiple downstream nodes, which might not even perform the same kind of computation.
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.
 * The implementation of the workflow engine shall be independent from any particular workflows; the running example must be merely one possible configuration. Such configurations are determined by specifying which action node instance consumes the output of which other action node, and by providing the business logic of each action node. To demonstrate that the same workflow engine can be configured for different purposes, students must utilize it to execute a different workflow as well (even reusing some of the business logic code), which is described below in the section "Alternative workflow task".
 * The business logic methods that parametrize these action nodes must be _pure functions_ that only take business data as input and output. Message delivery and correlation must be services provided by the workflow engine, and separated from business logic. In other words, business logic methods must themselves be independent of: 

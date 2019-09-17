@@ -17,6 +17,7 @@ The solution that students submit after the session has to meet the following cr
 * The workflow engine must provide abstract action nodes and connectors, where action nodes are responsible for 
   * receiving input through one or more input connectors (like scalar product), potentially with different types
   * correlating input tokens that belong to the same _process instance_ (e.g. scalar products computed from the same pair of documents) even if they arrive out of order, using e.g. a process instance identifier
+> Therefore, if there are two process instances (1 and 2) with two inputs (_a1_ and _b1_ for process 1, and _a2_ and _b2_ for process 2), take care not to mix input _a1_ with _b2_, as there is no guarantee that _b1_ arrives before _b2_.
   * executing the business logic, which is provided to the workflow node implementation as a _pure function_, either in the form of a _function object_ or an _abstract method_, 
   * delivering the outputs produced by the business logic to given output connectors that propagate them further to downstream action nodes
 * Students may choose to provide more than one abstract action node class, depending on the number of inputs / outputs, or whether the action node denotes the initial or final node of the entire process.

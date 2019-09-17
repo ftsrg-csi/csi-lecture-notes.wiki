@@ -47,7 +47,9 @@ The accompanying documentation must give a _brief_ overview of
 It shall demonstrate (by giving an overview and linking to code) the application of the API for succinctly implementing both 
 * the original computation task (document similarity estimation), 
 * as well as the alternative task (diversity degree list).
-
+additionally, it shall present
+* how the type safety of nodes and channels are implemented
+* how the synchronization in nodes with multiple input is implemented
 
 ## Self-evaluation questions
 

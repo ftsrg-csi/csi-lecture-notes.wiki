@@ -12,9 +12,9 @@ Reactive programming is a trending programming paradigm. In contrast to most tra
 
 The main motivation behind for using novel programming paradigms (or often rediscovering existing ones) is the fact that while Moore's law still holds true, the single-core speed of current microprocessors has come to a plateau. To overcome this limitation, they provide more processing cores (Figure 1).
 
-![](akka/transistor-count.png)
+![](akka/42-years-processor-trend.png)
 
-Figure 1: Intel CPU introductions (graph updated August 2009) [5].
+Figure 1: 42 years of microprocessor trend data [5].
 
 #### The Actor Model
 
@@ -77,6 +77,6 @@ Optionally, the application should be able to work in a distributed setting, run
 * [2] Akka Documentation. <http://akka.io/docs/>
 * [3] The Reactive Manifesto. <http://www.reactivemanifesto.org/>
 * [4] Wikipedia: Reactive programming. <http://en.wikipedia.org/wiki/Reactive_programming>
-* [5] Herb Sutter. The Free Lunch Is Over -- A Fundamental Turn Toward Concurrency in Software. <http://www.gotw.ca/publications/concurrency-ddj.htm>, March 2005.
+* [5] Karl Rupp, 42 Years of Microprocessor Trend Data. <https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/>    
 * [6] Carl Hewitt, Peter Bishop, and Richard Steiger. [A universal modular ACTOR formalism for artificial intelligence](https://www.ijcai.org/Proceedings/73/Papers/027B.pdf). IJCAI, 1973.
 * [7] Venkat Subramaniam. Programming Concurrency on the JVM. <http://ljcbookclub.wordpress.com/2012/02/15/programming-concurrency-on-the-jvm/>, February 2012.

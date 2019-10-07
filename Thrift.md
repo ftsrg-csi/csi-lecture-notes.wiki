@@ -1,6 +1,4 @@
-## Overview
-
-### Introduction to Apache Thrift
+## Introduction to Apache Thrift
 
 Integrating services hosted across a network is often facilitated by Remote Procedure Call or Remote Method Invocation ([RPC / RMI](https://en.wikipedia.org/wiki/Remote_procedure_call)) middleware frameworks. Such frameworks take care of lower-level networking duties, serializing data structures across the wire, and employing a performant and reliable messaging protocol. Thus the part of client and server-side application code that actually needs to be written on a case-by-case basis can focus on application business logic instead, and implement it almost with the ease of a native procedure call within a single program. 
 
@@ -18,31 +16,6 @@ Integrating services hosted across a network is often facilitated by Remote Proc
   * producing service code is a matter of filling in business logic in the handler method.
 * is capable of operating under several different setups, such as synchronous and asynchronous network calls or file-based transfer; various protocols; various server-side workload distribution models (thread pools, non-blocking I/O, etc).
 
-
-### Lab Exercise
-
-**Minimum requirements**:
-* The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
-* Each task (functional unit) shall be implemented as a separate Thrift method.
-* Tasks should exchange data and control flow exclusively via Thrift API only.
-* Input and output types of these service methods must be idiomatically constructed Thrift types. Use collection types and type synonyms wherever appropriate.
-* The entire similarity estimation workflow shall be exposed through a single entry point Thrift method that can be called from ordinary Java code (e.g. tests).
-* The implementation of the above mentioned entry point Thrift method shall remotely invoke (via Thrift API) the other Thrift methods implementing the individual tasks.
-* Methods shall be organized into two or more Thrift service interfaces (one service for the main workflow, two or more services for individual steps).
-
-
-**Additional requirements for full marks**:
- * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
-
-**Not required even for full marks**:
- * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading. However, simple server implementations and synchronous client interfaces are considered sufficient for the current lab exercise.
-
-**Notice**:
- * Starting a Thrift server with TCP/IP transport may bind a given service port on that machine. If the server process is simply killed and restarted (e.g. during mass test executions), the same port may still be bound to the old process, and may be unavailable for the newly started process.
-
-### Lab Environment
-
-The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Gradle (+ Travis CI) is provided for building your code.
 
 ## Features of Apache Thrift
 
@@ -132,7 +105,7 @@ In order to use Thrift in a **Gradle-based** Java build, one has to indicate tha
 
 To support development in Eclipse, make sure that `src/main/thrift` and especially the code generation target folder are included as source folders of the Eclipse project (see _Java Build Path_ in the project preferences dialog).
 
-The following `build.gradle` snippet is a working setup for developing and building Java Thrift projects:
+The following `build.gradle` snippet is a working setup for developing and building Java 8 Thrift projects:
 
 ```
 plugins {
@@ -154,6 +127,8 @@ dependencies {
   testCompile group: 'junit', name: 'junit', version:'4.12'
 }
 ```
+
+For Java 11, use plugin version `0.4.1` instead.
 
 A final note: in most OSes, a process receives the value environment variables at startup only. So if you change `PATH`, you might have to restart any programs that depend on it (such as an IDE). 
 
@@ -263,17 +238,21 @@ For a "hello world" example with Thrift and Maven, see [this blog post](http://w
 #### Usage in Python
 
 Since full marks are only given to solutions that involve a non-JVM service, the Python bindings for Thrift are briefly discussed here. There are two main options:
-* Using the **thrift** package, which is compatible with Python 2 only (as of this writing). Analogously to Java, C++, etc., Python code has to be generated from the `.thrift` IDL file using the command line `thrift` compiler. The generated code will in turn depend on the `thrift` runtime library.
+* Using the **thrift** package, ~~which is compatible with Python 2 only (as of this writing)~~. Analogously to Java, C++, etc., Python code has to be generated from the `.thrift` IDL file using the command line `thrift` compiler. The generated code will in turn depend on the `thrift` runtime library.
 * Using the **thriftpy** package (see [website](https://thriftpy.readthedocs.io)), which is compatible with both Python 2 and Python 3. In a "pythonesque" fashion, `thriftpy` avoids the code generation phase completely. Instead, the appropriate Python classes are dynamically created when the `.thrift` IDL file is parsed at runtime. 
 
 The `thrift` runtime library for Python 2 can be installed by `pip install thrift`. The `thriftpy` library can be installed on Python 2 by `pip install thriftpy`, and on Python 3 by `pip3 install thriftpy`. These install commands are usable once the appropriate version of the Python package manager (PIP) is installed on the machine; DEB/RPM package name on most Linux distributions is `python-pip` respectively `python3-pip`.
 
 ## Some related technologies
  * Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/), a precursor to Thrift
- * [Flat Buffers](https://google.github.io/flatbuffers/) 
- * [Cap’n Proto](https://capnproto.org/)
+ * Serialization technologies: 
+    * [Flat Buffers](https://google.github.io/flatbuffers/) 
+    * [Cap’n Proto](https://capnproto.org/)
+ * For public (as opposed to internal) service APIs, see [OpenAPI](https://swagger.io/docs/specification/about/) (formerly Swagger)
 
-## Self-evaluation questions
+## Coursework
+
+### Self-evaluation questions
 
  * What is the purpose of RPC/RMI frameworks?
  * What elements/features does Thrift have to provide separately for each supported platform?
@@ -290,3 +269,29 @@ The `thrift` runtime library for Python 2 can be installed by `pip install thrif
  * What is the purpose of the TProtocol layer? Name at least two different protocol layer alternatives supported by Thrift.
  * What components are necessary to assemble a Thrift server? Are they provided by the Thrift library, generated from the IDL, or written manually case by case?
  * How does the Thrift server process a request, and which component is responsible for which step? Draw a process model! You can use UML Activity Diagram or any similar process modeling language.
+
+### Lab Exercise
+
+**Minimum requirements**:
+* The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
+* Each task (functional unit) shall be implemented as a separate Thrift method, _in a separate Thrift **service interface**_. (In a subsequent lab session, we will deploy these Thrift services onto separate machines/containers).
+* Tasks should exchange data and control flow exclusively via Thrift API only; there must be no global variables or shared state. Make sure that each task service can be run from separate Java processes (although it is OK to run them from a single process during unit testing). Again, this is mandatory because in a subsequent lab session, the services will in fact run on separate machines!
+* Input and output types of these service methods must be idiomatically constructed Thrift types. Use collection types and type synonyms wherever appropriate.
+* The entire similarity estimation workflow shall be exposed through a single additional entry point Thrift method that can be called from ordinary Java code (e.g. tests).
+* The implementation of the above mentioned entry point Thrift method shall remotely invoke (via Thrift API) the other Thrift methods implementing the individual tasks.
+
+
+
+**Additional requirements for full marks**:
+ * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
+
+**Not required even for full marks**:
+ * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading. However, simple server implementations and synchronous client interfaces are considered sufficient for the current lab exercise.
+
+**Notice**:
+ * Starting a Thrift server with TCP/IP transport may bind a given service port on that machine. If the server process is simply killed and restarted (e.g. during mass test executions), the same port may still be bound to the old process, and may be unavailable for the newly started process.
+
+
+### Lab Environment
+
+The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Gradle (+ Travis CI) is provided for building your code.

@@ -1,4 +1,4 @@
-:warning: *This syllabus has not yet been updated for the 2019 Autumn semester.*
+:warning: **This syllabus has not yet been updated for the 2019 Autumn semester.**
 
 Virtualization and deployment in software development
 

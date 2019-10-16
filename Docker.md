@@ -1,5 +1,3 @@
-:warning: **This syllabus has not yet been updated for the 2019 Autumn semester.**
-
 Virtualization and deployment in software development
 
 Author: András Szabolcs Nagy, Zoltán Szatmári
@@ -76,18 +74,18 @@ Images come to life with the `docker run` command, which creates a container by 
 Instead of copying the tutorials available on the internet, we collected them here and propose the required sections to read. In order to prepare for the lab, we advise you to read the following additional material:
 - [Docker overview](https://docs.docker.com/engine/understanding-docker/)
 - [Working with Docker Containers](https://www.digitalocean.com/community/tutorials/working-with-docker-containers)
-- [Build your own image](https://docs.docker.com/engine/getstarted/step_four/)
+- [Build your own image](https://stackify.com/docker-build-a-beginners-guide-to-building-docker-images/)
 - [Dockerfile reference](https://docs.docker.com/engine/reference/builder/#usage) (**Read the Usage, Format, FROM, RUN, ADD, CMD, ENTRYPOINT sections**)
 - [Docker run reference](https://docs.docker.com/engine/reference/run/) (Read at least the Detached vs. foreground, CMD (default command or options), ENV (environment variables), VOLUME (shared filesystems) and EXPOSE (incoming ports) sections)
 - Also you may want to check the [Best practices](https://docs.docker.com/articles/dockerfile_best-practices/) when writing a _Dockerfile_.
 
 Installing Docker needs a few commands but there is an [official script](https://get.docker.com) which takes care of everything (upgrades docker if already installed). It is recommended to download and execute it right away. You can check if you have the latest docker with the `docker version` command (17.09 as of October 2017).
 
-Docker is also available for Windows and for Mac with the Docker Toolbox. It uses Oracle VirtualBox, Hyper-V on Windows or xhyve on Mac to run a lightweight Linux virtual machine called Docker VM, which is specifically designed to run Docker (indeed, it has higher overhead on Windows) but seamlessly integrates into Windows with a client. For more details look at the [documentation](https://docs.docker.com/installation/windows).
+Docker is also available for Windows and for Mac. It uses Hyper-V on Windows or xhyve on Mac to run a lightweight Linux virtual machine called Docker VM, which is specifically designed to run Docker (indeed, it has higher overhead on Windows) but seamlessly integrates into Windows with a client. For more details look at the [documentation](https://docs.docker.com/installation/windows).
 
 ## Summary in bulletpoints
 
-* Docker runs as a daemon in the background.
+* Docker runs as a daemon in the background and uses the Linux kernel capabilities.
 * Every command starts with the `docker` keyword.
 * An image is a blueprint for starting a container.
 * Multiple containers can run from the same image at the same time.
@@ -126,7 +124,7 @@ Using the `docker-compose.yml` file you can define the services (containers to s
 
 For more details, please read the following guides:
 - [Get started with Docker Compose](https://docs.docker.com/compose/gettingstarted/#step-6-experiment-with-some-other-commands)
-- [Compose file version 2 reference](https://docs.docker.com/compose/compose-file/compose-file-v2/) (image, environment, volumes, volume_driver, ports sections)
+- [Compose file version 3 reference](https://docs.docker.com/compose/compose-file/) (image, environment, volumes, volume_driver, ports sections)
 
 # Why use these technologies
 
@@ -168,7 +166,7 @@ You may put a good use of this [Docker cheat sheet](https://github.com/wsargent/
 # Requirements
 
 The solution that students submit after the session has to meet the following criteria:
- - Provide Dockerfile(s) that can be built and started with your services
+ - Provide Dockerfile(s) that can be used to build docker images for your components
  - Use as much publicly availably components as you can and just add your services to the images  (e.g. don't install the JVM, but use an image with preinstalled JVM).
  - Your solution should use at least two components (containers) and meet the Microservice Architecture principles.
  - Comment your Dockerfile(s).

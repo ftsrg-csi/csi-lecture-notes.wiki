@@ -6,69 +6,101 @@
 
 ## How to read this document
 
-This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful Python packages (e.g., Pandas, SKLearn and matplotlib), Jupyter Notebook for creating self-contained data analysis reports and the basics of linear regression.
+This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful Python packages (e.g., Pandas, SKLearn and Bokeh), Jupyter Notebook for creating self-contained data analysis reports and the basics of linear regression.
 
 ## Requirements
 
-The solution that students submit after the session has to meet the following criteria:
+**The solution that students submit after the session has to meet the following criteria:**
 * The solution is documented in the Jupyter Notebook.
 * Each plot has the following minimal documentation (where not trivial):
   * Axis names, scales and metrics
   * How the data was acquired? (if the data transformation is not trivial)
-* Each plot answer a dedicated question and is interpreted in 1-2 sentences.
+* Each plot answers a dedicated question and is interpreted in 1-2 sentences.
 * Each exercise is at least started, if not completed. 
 
 ## Practice
 
-**Before the laboratory**, you have to perform a performance test on your implementation and upload the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/validator/benchmark_files/2018). At the beginning of the lab a collector script will create one large data set from your files (`MERGED.csv`), this will be your input data set to analyze. **Without your uploaded benchmark file, you will not be allowed to start the lab.**
+**Before the laboratory**, you have to perform a performance test on your implementation and upload the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/validator/benchmark_files/2019). At the beginning of the lab a collector script will create one large data set from your files (`MERGED.csv`), this will be your input data set to analyze. **Without your uploaded benchmark file, you will not be allowed to start the lab.**
 
-The input files (parts from two Jane Austen novel with varying size) are [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/texts).
+## "Uploading" the file:
+* Fork the [BenchmarkPool](https://github.com/FTSRG-CSI/BenchmarkDataPool) repository.
+* Clone the forked repository.
+* Place the `<team_name>.csv` file into the `validator/benchmark_files/2019` directory.
+* Add, commit and push the changes to your fork.
+* Open a pull request on GitHub, and wait for your changes to be merged.
 
-You should run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible.
+**The deadline to open the pull request is 2019.10.27. 12:00 UTC+2 (Sunday noon)!**
 
-The format of the output is theoretically the same what you used for logging, besides presenting the name of the team as a fifth column. Explicitly:
+## Measurements
 
-* it has to contain 5 columns, namely `kind`, `name`, `id`, `time`, `team`;
-* `kind` is either `Start` or `End`;
-* `name` is the name of the processing node and one of the strings `Tokenize`, `Collect`, `ComputeScalar`, `ComputeCosine`;
-* `id` is the the name of the document (`Sense1`, `Pride6`, etc.) or document pair (`Sense1_Pride6`, `Sense6_Pride1`, etc.) the node is working on. **For the document pairs, please follow the syntax above.**
+The input files (parts from two Jane Austen novel with varying sizes) are [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/texts).
+
+You should run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible. **Use the Akka-based solution for comparison!**
+
+The format of the output is theoretically the same as what you used for logging, besides presenting the name of the team and measurement ID as extra columns. So, it has to contain 6 columns, in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
+* `type` is either `QUEUE`, `START` or `END`
+* `name` is the unique name of the processing node in your workflow, like `Tokenize1`, `ComputeScalar3`, etc.
+* `input_id` is the name of the document (`Sense1`, `Pride6`, etc.) or document pair (`Sense1_Pride6`, `Sense6_Pride1`, etc.) the node is working on. **For the document pairs, please follow the syntax above.**
 * `time` is the output of your `System.nanoTime()` call;
 * `team` is the name of your team.
+* `meas_id` is the document pair names on which you perform the current measurement, e.g., `Pride1_Sense1`, `Pride1_Sense2`, etc. **Enumerate the 36 combinations in this format (`PrideX_SenseY`), so it's consistent across teams!**
 
-**Make sure that the `(kind,name,id)` triple forms a unique ID in your CSV!**
+**Every row in your CSV must be unique if you properly set the above attributes!**
 
-[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/validateAndMerge.py) which will validate your CSV log file and merge each submission together into a single large CSV. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error. An example CSV file lays [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/example_input.csv).
+Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contain words in order of magnitude of 10.000.) In this case please leave the time column empty (note the last row in the output examples) but keep the configuration information in each other column.
+
+_It is possible that your logging format implementation differs from the above format. In this case, don't change the implementation, but perform some basic log transformation (like find & replace) on your initial log file._
+
+If you have any questions or comments about the input format feel free to reach me.
+
+## Validating your CSV
+
+[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/validateAndMerge.py) which will validate your CSV log file and merge each submission together into a single large CSV. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error. Example CSV files can be found [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/).
 
 **If this script fails on your submission then you will not be allowed to start the laboratory.**
 
-Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contains words in order of magnitude of 10.000.) In this case please leave the time column empty (note last row in the output example) but keep the configuration information in each other column.
+Requirements to run the script:
+* Pyhton 3.X
+* The following Python packages (installed through your favorite package manager):
+  * glob2
+  * pandas
+  * numpy
 
-If you have any questions or comments about the input format feel free to reach me.
+Once you place your CSV in the `validator/benchmark_files/2019` directory, run the following command from the `validator` directory:
+```
+python ./validateAndMerge.py ./benchmark_files/2019
+```
+
+## Project structure
+Create an `eda` root directory in your team repository, which will contain every artifact needed to reproduce your results (and serve as the working directory for the notebook docker container):
+* The `MERGED.csv` data file
+* The Jupyter notebook file
+* (The docker-compose file for starting the Jupyter Notebook server)
 
 ----
 
 ## The technology stack
 
 ### Programming
-The primary coding language of this laboratory is Python. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of Python syntax is highly recommended before the laboratory session. If you have never used the language, please consider to gain some experience. Many good _getting started_ tutorials are available, an excellent one is [this](https://www.w3schools.com/python/python_intro.asp) by w3schools.
+The primary coding language of this laboratory is Python. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of Python syntax is highly recommended before the laboratory session. If you have never used the language, please consider gaining some experience. Many good _getting started_ tutorials are available, an excellent one is [this](https://www.w3schools.com/python/python_intro.asp) by w3schools.
 
-The gathered data will be stored in Pandas dataframes, a great library for table-like data manipulation. A short (10 minutes) introduction of Pandas is available [here](https://pandas.pydata.org/pandas-docs/stable/10min.html#min).
+The gathered data will be stored in Pandas data frames, a great library for table-like data manipulation. A short (10 minutes) introduction of Pandas is available [here](https://pandas.pydata.org/pandas-docs/stable/10min.html#min).
 
 ### Visualization
-As you will see, visualization is a key component in analytics. Any type of visualization is allowed in the lab, however, the de facto visualization framework of Python is `matplotlib`. A comprehensive guide for matplotlib can be found [here](https://realpython.com/python-matplotlib-guide/).
-
-`Plotly` is an other alternative plotting framework, which produces interactive and professional looking plots, but it is considered harder to use than `matplotlib`. An introduction to Plotly can be found [here](https://plot.ly/python/offline/).
-
-**For the adventurous students**, [here](https://towardsdatascience.com/interactive-visualizations-in-jupyter-notebook-3be02ab2b8cd) is an introduction to using interactive plots and widgets. 
+As you will see, visualization is a key component in analytics. Any type of visualization is allowed in the lab, however, the recommended library to use is `bokeh`. A quick-start guide for `bokeh` can be found [here](https://docs.bokeh.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart). It introduces the high-level concepts of `bokeh` and provides some examples for basic visualization. `bokeh` makes it easy to create highly customized multi-figure plots with a few lines of code. During the seminar, you'll use the `output_notebook()` mode of `bokeh`, since you're working in the Jupyter Notebook environment.
 
 ### Reporting
 For documenting the tasks, students have to create a Jupyter Notebook, which allows mixing (Python) code and (Markdown) documentation (similarly to R Markdown). An introduction to Jupyter Notebook can be found [here](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook). 
 
-The easiest way to get started is to use the appropriate [Docker image](https://hub.docker.com/r/jupyter/scipy-notebook/) to start a Jupyter Notebook server, and simply connect to it through your favorite browser:
+## Starting the Jupyter Notebook server
 
-`docker run -i -p 8888:8888 -v "$(pwd):/home/jovyan/notebooks" jupyter/scipy-notebook`
+The easiest way to get started is to use the appropriate [Docker image](https://hub.docker.com/r/jupyter/scipy-notebook/) to start a Jupyter Notebook server, and simply connect to it through your favorite browser. The advantage of using such prebuilt environments is that they usually contain a LOT of preinstalled [libraries/packages](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-scipy-notebook), so we don't have to manage these in our own machine
 
-Note, that after running this command, the current working directory will be attached to the running container as the `/home/jovyan/notebooks` directory, so the notebooks saved in that directory will be automatically available on the host. After executing the command something similar should appear on the output:
+Execute the following command from your `eda`directory:
+
+`docker run -i -p 8888:8888 -v "./:/home/jovyan/notebooks" jupyter/scipy-notebook`
+
+Note, that after running this command, the current working directory (`eda`) will be attached to the running container as the `/home/jovyan/notebooks` directory, so the notebooks saved in that directory will be automatically available on the host. After executing the command something similar should appear on the output:
 
 ```
 Executing the command: jupyter notebook
@@ -89,10 +121,29 @@ Executing the command: jupyter notebook
 
 Accordingly, the server can be reached at `http://127.0.0.1:8888/?token=00989fb56061981545b2caee52a3ea13faf05da78146d5ca` 
 
+Another way to launch the server is to create a `docker-compose.yaml` file in the `eda` directory with the following content:
+
+```yaml
+version: '3.0'
+
+services:
+  jupyter:
+    image: jupyter/scipy-notebook
+    ports:
+      - 8888:8888
+    volumes:
+      - ./:/home/jovyan/notebooks
+```
+
+Then simply execute the following command from the `eda` directory:
+```
+docker-compose up
+```
+
 ----
 
 ## Data Analysis Basics
-The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In an ideal case, at the end of the project we have a deeper insight of how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
+The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In an ideal case, at the end of the project, we have a deeper insight into how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
 
 In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (both data structures and algorithms).
 
@@ -162,9 +213,9 @@ Wide format:
 
 The long format allows the exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculating e.g. the sum of the times or for the analysis of only one attribute.
 
-As a conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
+As conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
 
-Fortunately, Pandas dataframes provide a so-called [pivot](https://chrisalbon.com/python/data_wrangling/pandas_long_to_wide/) operation to transform long data format to wide format.
+Fortunately, Pandas data frames provide a so-called [pivot](https://chrisalbon.com/python/data_wrangling/pandas_long_to_wide/) operation to transform long data format to wide format.
 
 ---
 ## Regression
@@ -178,13 +229,13 @@ Then, what does regression do? It computes:
 * the goodness of fitting -- a numeric value indicating how well the function works.
 
 ### Details
-The example above is simple enough to give an idea what we can expect while using the `lm` function. Below, there is a brief summary about the basic definitions of linear regression. 
+The example above is simple enough to give an idea of what we can expect while using the `fit` function of SKLearn. Below, there is a brief summary about the basic definitions of linear regression. 
 
 Assuming linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed coefficients `a` and `b`, we can calculate a target `f(x_i)` value for each `x_i` data point.
 
 * **Residual** -- the difference between estimated `f(x)` and actual `y` value for a single `x_i` data point.
 * **LSE** -- Least Square Error is computed as the sum of residual squares: `LSE = sum(y - f(x))^2)`
-* **R-square values** -- it is a good indicator how strong the established relationship is: it determines _how the variance of the target variable can be explained by the variance of input variables_. In case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
+* **R-square values** -- it is a good indicator of how strong the established relationship is: it determines _how the variance of the target variable can be explained by the variance of input variables_. In the case of linear regression, it is simply the (Pearson's) correlation coefficient between Y and the vector containing the predicted values.
 
 **Acceptance rules of thumb:** the linear model is considered good, if
 * the R-square value is high enough and
@@ -193,22 +244,30 @@ Assuming linear relationship between two numeric variables `X` and `Y`, we are s
 A nice overview of using either the SKLearn or Statsmodels library for linear regression problems can be found [here](https://towardsdatascience.com/simple-and-multiple-linear-regression-in-python-c928425168f9) 
 
 ## Exercises
-1. Your earned 1 point with generating an appropriate input for your analysis. Yay. (1p)
 1. Write a script which will transform your .csv into a data frame containing only processing times of nodes in `ms` and not the output of the `System.nanoTime()` call. (1p)
-1. Analyze _your own_ processing times first! How does the processing time of the individual task types scale according to the input sizes (note, that the size of the input texts increase exponentially)? (1p)
-1. How determined are the processing times among different rounds of running? (Note that you will run the Tokenize process e.g. on Sense1 6 times) (1p)
-1. How do the executed steps of the workflow contribute to the total execution time? How does this change when increasing the input size? Can you guess the performance bottleneck of your solution based on these data? (3p)
+1. Analyze _your own_ processing times first! How does the processing time of the individual task types scale according to the input sizes (note, that the size of the input texts increases exponentially)? (2p)
+1. How determined are the processing times among different rounds of running? (Note that you will run the Tokenize process e.g. on Sense1 6 times) (2p)
+1. How do the executed steps of the workflow contribute to the total execution time? How does this change when increasing the input size? Can you guess the performance bottleneck of your solution based on these data? (2p)
 1. Read in the large .csv file containing the results of other teams and compare your times with those of other teams. (2p)
 1. Document your results in a Jupyter Notebook file and upload it to your repository. (1p)
 
 The team with the best visualization gets 1 bonus point.
 
+## Remarks
+
+1. Bokeh visuals work with `ColumnDataSource`s (CDS) and views derived from them. You can bind a CDS to a pandas data frame (DF). It is your choice whether you do the necessary data filtering on the DF first, then bind to the CDS, or bind the original DF to the CDS and derive additional view from the CDS. _Note: sharing a CDS among multiple visuals is an easy way to use cross-selection/filtering on the plots._
+1. General remark for every exercise: use the "pythonic" and pandas ways to perform your data transformations. You probably don't need a for-loop to iterate over the DF, pandas has built-in functions for most scenarios. This will make your code more efficient and more readable!
+1. For exercise 1: Since you will work with the wide format DF throughout the seminar, this step is crucial. If you suspect that your solution might be wrong, ask for help!
+1. For exercise 2:
+  1. Since your processing nodes have unique IDs, you need to derive the type of the node from its name (which should be easy if you followed the suggested logging format).
+  1. The input text sizes are not included in your log by default. But you can process the files easily (defining some measure of size), assemble a DF from it, which can be merged with your original data.
+1. For exercise 4: There could be overlaps between the processing nodes, so be careful about defining the "total" execution time.
+1. For exercise 5: Comparing the performance of different solutions needs a target metric that will serve as the basis of comparison. It is up to you to select this metric. Different metrics could result in different winners :)
+
 ## References
 * [Python](https://www.w3schools.com/python/python_intro.asp)
 * [Pandas](https://pandas.pydata.org/pandas-docs/stable/10min.html#min)
-* [Matplotlib](https://realpython.com/python-matplotlib-guide/)
-* [Plotly](https://plot.ly/python/offline/) (optional)
-* [Interactive visualization](https://towardsdatascience.com/interactive-visualizations-in-jupyter-notebook-3be02ab2b8cd) (very optional)
+* [Bokeh](https://docs.bokeh.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart)
 * [Jupyter Notebook](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook)
 * [Pandas pivot](https://chrisalbon.com/python/data_wrangling/pandas_long_to_wide/)
 * [Linear regression in Python](https://towardsdatascience.com/simple-and-multiple-linear-regression-in-python-c928425168f9)

@@ -1,5 +1,3 @@
-:warning: **This syllabus has not yet been updated for the 2019 Autumn semester.**
-
 # Data Analysis Techniques for Performance Evaluation
 
 **Authors:** Ágnes Salánki, Attila Klenik

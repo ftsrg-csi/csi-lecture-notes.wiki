@@ -96,7 +96,7 @@ The easiest way to get started is to use the appropriate [Docker image](https://
 
 Execute the following command from your `eda`directory:
 
-`docker run -i -p 8888:8888 -v "./:/home/jovyan/notebooks" jupyter/scipy-notebook`
+`docker run -i -p 8888:8888 -v "$(pwd)":/home/jovyan/notebooks jupyter/scipy-notebook`
 
 Note, that after running this command, the current working directory (`eda`) will be attached to the running container as the `/home/jovyan/notebooks` directory, so the notebooks saved in that directory will be automatically available on the host. After executing the command something similar should appear on the output:
 

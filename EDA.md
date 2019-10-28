@@ -257,8 +257,8 @@ The team with the best visualization gets 1 bonus point.
 1. General remark for every exercise: use the "pythonic" and pandas ways to perform your data transformations. You probably don't need a for-loop to iterate over the DF, pandas has built-in functions for most scenarios. This will make your code more efficient and more readable!
 1. For exercise 1: Since you will work with the wide format DF throughout the seminar, this step is crucial. If you suspect that your solution might be wrong, ask for help!
 1. For exercise 2:
-  1. Since your processing nodes have unique IDs, you need to derive the type of the node from its name (which should be easy if you followed the suggested logging format).
-  1. The input text sizes are not included in your log by default. But you can process the files easily (defining some measure of size), assemble a DF from it, which can be merged with your original data.
+    1. Since your processing nodes have unique IDs, you need to derive the type of the node from its name (which should be easy if you followed the suggested logging format).
+    1. The input text sizes are not included in your log by default. But you can process the files easily (defining some measure of size), assemble a DF from it, which can be merged with your original data.
 1. For exercise 4: There could be overlaps between the processing nodes, so be careful about defining the "total" execution time.
 1. For exercise 5: Comparing the performance of different solutions needs a target metric that will serve as the basis of comparison. It is up to you to select this metric. Different metrics could result in different winners :)
 

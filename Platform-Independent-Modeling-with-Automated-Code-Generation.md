@@ -1,5 +1,3 @@
-:warning: **This syllabus has not yet been updated for the 2019 Autumn semester.**
-
 **Author:** Oszkár Semeráth
 
 The goal of this laboratory session is to gain practical experience with *domain-specific modeling* and *template based code generation* technologies. In this syllabus the demonstrating scenario is simple dataflow modeling, from which workflow implementation code is generated.

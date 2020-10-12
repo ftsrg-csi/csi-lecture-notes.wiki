@@ -274,16 +274,20 @@ The `thrift` runtime library for Python 2 can be installed by `pip install thrif
 
 **Minimum requirements**:
 * The goal of the laboratory exercise is to implement the [running example problem](https://github.com/FTSRG-CSI-2015/csi-lecture-notes/wiki/Running-Example) as a collection of communicating Thrift services. 
-* Each task (functional unit) shall be implemented as a separate Thrift method, _in a separate Thrift **service interface**_. (In a subsequent lab session, we will deploy these Thrift services onto separate machines/containers).
+* Mandatory solution architecture:
+    * Each task (functional unit) shall be implemented as a separate Thrift method, _in a separate Thrift **service interface**_. (In a subsequent lab session, we will deploy these Thrift services onto separate machines/containers).
+    * The entire similarity estimation workflow shall be exposed through a single additional _entry point_ Thrift method that can be called from ordinary Java code (e.g. tests).
+    * The implementation of the above mentioned entry point Thrift method shall remotely invoke (via Thrift API) the other Thrift methods implementing the individual tasks.
 * Tasks should exchange data and control flow exclusively via Thrift API only; there must be no global variables or shared state. Make sure that each task service can be run from separate Java processes (although it is OK to run them from a single process during unit testing). Again, this is mandatory because in a subsequent lab session, the services will in fact run on separate machines!
+* Make sure that once the Thrift service implementations are started up, they can serve multiple problem instances before requiring a restart.
 * Input and output types of these service methods must be idiomatically constructed Thrift types. Use collection types and type synonyms wherever appropriate.
-* The entire similarity estimation workflow shall be exposed through a single additional entry point Thrift method that can be called from ordinary Java code (e.g. tests).
-* The implementation of the above mentioned entry point Thrift method shall remotely invoke (via Thrift API) the other Thrift methods implementing the individual tasks.
+
 
 
 
 **Additional requirements for full marks**:
  * To highlight the cross-platform capabilities of Thrift, one of the tasks of the computational problem should be implemented in a non-JVM language (e.g. Python, C++, etc.), while the rest should be Java services. 
+ * Make sure unit tests pass locally, as well as on the Travis CI build server. For the latter, you may have to figure out an extra step to tell Travis that the Ubuntu package `thrift-compiler` shall be pre-installed on your build server instance. A hint on how to achieve this can be found in this very document, see the setion on Gradle build support.
 
 **Not required even for full marks**:
  * Ideally, a reasonable amount of effort would be devoted to ensure that the implementation is able to serve a large number of requests at the same time. In particular, care should be taken when choosing the appropriate configurations of client-side invocation (non-blocking mode) and server-side threading. However, simple server implementations and synchronous client interfaces are considered sufficient for the current lab exercise.
@@ -294,4 +298,4 @@ The `thrift` runtime library for Python 2 can be installed by `pip install thrif
 
 ### Lab Environment
 
-The lab is equipped with virtual machines that have Thrift 0.9 installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Gradle (+ Travis CI) is provided for building your code.
+The lab is equipped with virtual machines that have Thrift installed. The Eclipse IDE is set up with the [thrift4eclipse](http://thrift4eclipse.sourceforge.net/) plug-in to assist in creating Thrift IDL files, while Gradle (+ Travis CI) is provided for building your code.

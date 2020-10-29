@@ -44,49 +44,54 @@ You must "upload" your CSV through a pull request:
 
 ## Measurements
 
-The input files (parts from two Jane Austen novel with varying sizes) are [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/input/texts).
+The input files (parts from two Jane Austen novel with varying sizes) are in the [`input/texts`](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/input/texts) directory of the `BenchmarkDataPool` repository.
 
-You should run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other to assure the computation times to be as precise as possible. **Use the Akka-based solution for comparison!**
+You must run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other (i.e., one after another, sequentially) to assure the computation times to be as precise as possible. 
+
+> **Use the Akka-based solution for comparison!**
 
 The format of the output is theoretically the same as what you used for logging, besides presenting the name of the team and measurement ID as extra columns. So, it has to contain 6 columns, in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
-* `type` is either `QUEUE`, `START` or `END`
-* `name` is the unique name of the processing node in your workflow, like `Tokenize1`, `ComputeScalar3`, etc.
-* `input_id` is the name of the document (`Sense1`, `Pride6`, etc.) or document pair (`Sense1_Pride6`, `Sense6_Pride1`, etc.) the node is working on. **For the document pairs, please follow the syntax above.**
-* `time` is the output of your `System.nanoTime()` call;
-* `team` is the name of your team.
-* `meas_id` is the document pair names on which you perform the current measurement, e.g., `Pride1_Sense1`, `Pride1_Sense2`, etc. **Enumerate the 36 combinations in this format (`PrideX_SenseY`), so it's consistent across teams!**
+* `type` is either `QUEUE`, `START` or `STOP`
+* `name` is the unique name of the processing node in your workflow: `Tokenize[1-2]`, `Collect[1-2]`, `ComputeScalar[1-3]`, `ComputeCosine`.
+* `input_id` is the name of the document the node is working on. It must be `Sense[1-6]` or `Pride[1-6]` for single-input nodes, and `Pride[1-6]_Sense[1-6]` for multi-input nodes.  **You must follow the above naming convention for the document pairs (for comparison reasons across multiple teams)!**
+* `time` is the output of your `System.nanoTime()` call
+* `team` is the name of your team (same for every row in your CSV)
+* `meas_id` is the input document pair names on which you perform the current measurement: `Pride[1-6]_Sense[1-6]`. **Enumerate the 36 combinations in this format (`PrideX_SenseY`), so it's consistent across teams!**
 
 **Every row in your CSV must be unique if you properly set the above attributes!**
 
-Based on our experiences, it is possible that your solution is not fast enough to produce the results for each pair of documents. (Note that Sense6 and Pride6 contain words in order of magnitude of 10.000.) In this case please leave the time column empty (note the last row in the output examples) but keep the configuration information in each other column.
+Note, that you have 8 processing nodes in your workflow: 2 `Tokenize`, 2 `Collect Shingles`, 3 `Compute Scalar Product`, and 1 `Compute Cosine Similarity`. Each node produces 3 CSV entries (queue, start, stop). So you will have 24 CSV entries for a document pair. **In total, you must have 864 CSV entries for the 36 measurements, plus the header row.**
 
-_It is possible that your logging format implementation differs from the above format. In this case, don't change the implementation, but perform some basic log transformation (like find & replace) on your initial log file._
+> Sense6 and Pride6 contain words in order of magnitude of 10,000. If your solution is not fast enough to produce the results for each pair of documents, please leave the time column empty, but keep the data in every other column.
 
-If you have any questions or comments about the input format feel free to reach me.
+> _It is possible that your logging format implementation differs from the above format. In this case, don't change the implementation, but perform some basic log transformation (like find & replace) on your resulting log file._
 
-## Validating your CSV
+If you have any questions about the input format, feel free to reach out to Attila Klenik.
 
-[This is the script](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/validateAndMerge.py) which will validate your CSV log file and merge each submission together into a single large CSV. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error. Example CSV files can be found [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/blob/master/validator/benchmark_files/).
+### Validating your CSV
+
+[A script](https://github.com/ftsrg-csi/BenchmarkDataPool/blob/master/scripts/validate_and_merge.py) will validate your CSV file and merge each submission together into a single large CSV. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error. Example CSV files can be found [in this directory](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/scripts).
 
 **If this script fails on your submission then you will not be allowed to start the laboratory.**
 
 Requirements to run the script:
-* Pyhton 3.X
+* Python 3.X
 * The following Python packages (installed through your favorite package manager):
   * glob2
   * pandas
   * numpy
 
-Once you place your CSV in the `validator/benchmark_files/2019` directory, run the following command from the `validator` directory:
+Once you placed your CSV in the `csvs` directory, run the following command from the root of the `BenchmarkDataPool` directory:
 ```
-python ./validateAndMerge.py ./benchmark_files/2019
+python ./scripts/validate_and_merge.py ./csvs/
 ```
 
-## Project structure
-Create an `eda` root directory in your team repository, which will contain every artifact needed to reproduce your results (and serve as the working directory for the notebook docker container):
-* The `MERGED.csv` data file
-* The Jupyter notebook file
-* (The docker-compose file for starting the Jupyter Notebook server)
+You should see something like the following output (i.e., without any error):
+```
+Processing file: ./scripts/team-1.csv
+Processing file: ./scripts/team-2.csv
+Valid CSVs merged to ./MERGED.csv
+```
 
 ----
 

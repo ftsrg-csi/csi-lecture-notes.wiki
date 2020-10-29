@@ -4,30 +4,43 @@
 
 ## How to read this document
 
-This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of some useful Python packages (e.g., Pandas, SKLearn and Bokeh), Jupyter Notebook for creating self-contained data analysis reports and the basics of linear regression.
+This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of: some useful Python packages (e.g., Pandas, SKLearn, and Plotly); Jupyter Notebook for creating self-contained data analysis reports; and the basics of linear regression. 
 
-## Requirements
+> _It is strongly recommended that you follow up on the referenced tutorials and guides at the end of this syllabus (especially if you are not familiar with a technology)._
 
-**The solution that students submit after the session has to meet the following criteria:**
-* The solution is documented in the Jupyter Notebook.
-* Each plot has the following minimal documentation (where not trivial):
-  * Axis names, scales and metrics
-  * How the data was acquired? (if the data transformation is not trivial)
-* Each plot answers a dedicated question and is interpreted in 1-2 sentences.
-* Each exercise is at least started, if not completed. 
+## General Requirements
 
-## Practice
+**Your solution has to meet the following criteria (any deviation must be justified):**
+1. The solution must be implemented and documented in a single Jupyter Notebook file.
+2. Each task must start with its description taken from this syllabus (so the notebook is self-contained).
+3. Each plot must be preceded with a short description, containing:
+    1. The question the plot answers (or the statement the plot "proves").
+    2. How you acquired the input data for the plot (if it's not trivial, like simply a column of the original data frame).
+4. Each plot must contain (on the figure) the following minimal information:
+    1. Axis names (including the unit of the axis, and possibly a log-scale indicator).
+    2. Meaningful legend item names, if multiple data set is plotted in the same figure.
+5. Each plot must be followed by a conclusion in 1-3 sentences, interpreting (meaningfully) what we see on the plot, and how that answers the question.
+6. Each exercise must be at least started, if not completed. 
 
-**Before the laboratory**, you have to perform a performance test on your implementation and upload the results in a well-formed .csv file [here](https://github.com/FTSRG-CSI/BenchmarkDataPool/tree/master/validator/benchmark_files/2019). At the beginning of the lab a collector script will create one large data set from your files (`MERGED.csv`), this will be your input data set to analyze. **Without your uploaded benchmark file, you will not be allowed to start the lab.**
+## Technical Requirements
 
-## "Uploading" the file:
-* Fork the [BenchmarkPool](https://github.com/FTSRG-CSI/BenchmarkDataPool) repository.
-* Clone the forked repository.
-* Place the `<team_name>.csv` file into the `validator/benchmark_files/2019` directory.
-* Add, commit and push the changes to your fork.
-* Open a pull request on GitHub, and wait for your changes to be merged.
+### Before the laboratory 
+You must [measure the performance](#measurements) of your implementation and "upload" the results in a well-formed .csv file to the [BenchmarkDataPool repository](https://github.com/ftsrg-csi/BenchmarkDataPool). Just before the lab, a collector script will create one `MERGED.csv` data set from every team's file. This will be your input data to analyze. 
 
-**The deadline to open the pull request is 2019.10.27. 12:00 UTC+2 (Sunday noon)!**
+> **Without your uploaded benchmark file, you will not be allowed to start the lab.**
+
+You must "upload" your CSV through a pull request:
+1. Fork the [BenchmarkPool](https://github.com/FTSRG-CSI/BenchmarkDataPool) repository.
+2. Clone the forked repository.
+3. Place the `<team_name>.csv` file into the root `csvs` directory.
+4. Add, commit, and push the changes to your fork.
+5. Open a pull request on GitHub, and wait for your changes to be merged.
+
+> **The deadline to open the pull request is 2020.11.01. 12:00 UTC+1 (Sunday noon)!**
+
+### After the laboratory
+1. You must add/commit/push your solution (a single Jupyter Notebook file) in your own repository, in the `docs` directory: `docs/7-eda.ipynb`
+2. You must tag your last commit (containing your solution) as `lab7`.
 
 ## Measurements
 

@@ -50,7 +50,7 @@ You must run a comparison on **word granularity** with a **shingle size of 2** f
 
 > **Use the Akka-based solution for comparison!**
 
-The format of the output is theoretically the same as what you used for logging, besides presenting the name of the team and measurement ID as extra columns. So, it has to contain 6 columns, in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
+The format of the output is theoretically the same as what you used for logging, plus including the name of your team and a measurement ID as extra columns. So, your CSV has to contain 6 columns, in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
 * `type` is either `QUEUE`, `START` or `STOP`
 * `name` is the unique name of the processing node in your workflow: `Tokenize[1-2]`, `Collect[1-2]`, `ComputeScalar[1-3]`, `ComputeCosine`.
 * `input_id` is the name of the document the node is working on. It must be `Sense[1-6]` or `Pride[1-6]` for single-input nodes, and `Pride[1-6]_Sense[1-6]` for multi-input nodes.  **You must follow the above naming convention for the document pairs (for comparison reasons across multiple teams)!**
@@ -103,20 +103,26 @@ The primary coding language of this laboratory is Python. In order to spend the 
 The gathered data will be stored in Pandas data frames, a great library for table-like data manipulation. A short (10 minutes) introduction of Pandas is available [here](https://pandas.pydata.org/pandas-docs/stable/10min.html#min).
 
 ### Visualization
-As you will see, visualization is a key component in analytics. Any type of visualization is allowed in the lab, however, the recommended library to use is `bokeh`. A quick-start guide for `bokeh` can be found [here](https://docs.bokeh.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart). It introduces the high-level concepts of `bokeh` and provides some examples for basic visualization. `bokeh` makes it easy to create highly customized multi-figure plots with a few lines of code. During the seminar, you'll use the `output_notebook()` mode of `bokeh`, since you're working in the Jupyter Notebook environment.
+Visualization is a key component in exploratory data analysis. Any type of visualization is allowed in the lab, however, the recommended library to use is `plotly`. Plotly provides an easy-to-use API to produce various types of interactive plots. You can start exploring the different plots in [this page](https://plotly.com/python/basic-charts/). The left sidebar points to many other, more complicated plot types.
 
 ### Reporting
 For documenting the tasks, students have to create a Jupyter Notebook, which allows mixing (Python) code and (Markdown) documentation (similarly to R Markdown). An introduction to Jupyter Notebook can be found [here](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook). 
 
-## Starting the Jupyter Notebook server
+## Using a Jupyter Notebook
 
-The easiest way to get started is to use the appropriate [Docker image](https://hub.docker.com/r/jupyter/scipy-notebook/) to start a Jupyter Notebook server, and simply connect to it through your favorite browser. The advantage of using such prebuilt environments is that they usually contain a LOT of preinstalled [libraries/packages](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-scipy-notebook), so we don't have to manage these in our own machine
+Two lightweight alternatives are available to work with notebooks:
+1. Start your own local server using Docker.
+2. Use Google Colab through a browser (requires a Google account).
 
-Execute the following command from your `eda`directory:
+### Starting a Jupyter Notebook server through Docker
+
+The easiest way to get started is to use the appropriate [Docker image](https://hub.docker.com/r/jupyter/scipy-notebook/) to start a local Jupyter Notebook server, and simply connect to it through your favorite browser. The advantage of using such prebuilt environments is that they usually contain a LOT of preinstalled [libraries/packages](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-scipy-notebook), so we don't have to manage these in our own machine.
+
+Execute the following command from your `docs` directory:
 
 `docker run -i -p 8888:8888 -v "$(pwd)":/home/jovyan/notebooks jupyter/scipy-notebook`
 
-Note, that after running this command, the current working directory (`eda`) will be attached to the running container as the `/home/jovyan/notebooks` directory, so the notebooks saved in that directory will be automatically available on the host. After executing the command something similar should appear on the output:
+Note, that after running this command, the current working directory (`docs`) will be attached to the running container as the `/home/jovyan/notebooks` directory, so the notebooks saved in that directory will be automatically available on the host. After executing the command something similar should appear on the output:
 
 ```
 Executing the command: jupyter notebook
@@ -137,7 +143,7 @@ Executing the command: jupyter notebook
 
 Accordingly, the server can be reached at `http://127.0.0.1:8888/?token=00989fb56061981545b2caee52a3ea13faf05da78146d5ca` 
 
-Another way to launch the server is to create a `docker-compose.yaml` file in the `eda` directory with the following content:
+Another way to launch the server is to create a `docker-compose.yaml` file in the `docs` directory with the following content:
 
 ```yaml
 version: '3.0'
@@ -151,12 +157,17 @@ services:
       - ./:/home/jovyan/notebooks
 ```
 
-Then simply execute the following command from the `eda` directory:
+Then simply execute the following command from the `docs` directory:
 ```
 docker-compose up
 ```
 
 ----
+
+### Using Google Colab
+Google Colab is an easy way to work with a notebook in the usual collaborative style, like Google Docs. For our purposes, it works identically to a local Jupyter Notebook server. 
+
+> If you use Colab, don't forget to download the notebook at the end, and add it to your own repository!
 
 ## Data Analysis Basics
 The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In an ideal case, at the end of the project, we have a deeper insight into how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
@@ -190,7 +201,9 @@ Data representation can be _long_ or _wide_.
 * Long data frames have as few as possible columns, minimally three: the ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
-**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for tokenization and one for shingle collection). The results can be stored in both long and wide way.
+**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for tokenization and one for shingle collection). The results can be stored in both a long and wide way.
+
+> The below data set schemas are only examples and don't necessarily match the schemas used during the lab.
 
 General Data:
 ```
@@ -227,11 +240,16 @@ Wide format:
 2           B              1.3                       1.6              1.2                       1.4             1.6                        1.2
 ```
 
-The long format allows the exploration of processing time values together, the wide format is ideal for computing an aggregate value over processing times (e.g., the median of times). Somewhere in between, the processing.times.experiment is good for calculating e.g. the sum of the times or for the analysis of only one attribute.
+The long format allows the exploration of processing time values together (independently of tasks), the wide format is ideal for computing an aggregate value over certain task processing times (e.g., the median of tokenizing).
 
-As conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
+In conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
 
-Fortunately, Pandas data frames provide a so-called [pivot](https://chrisalbon.com/python/data_wrangling/pandas_long_to_wide/) operation to transform long data format to wide format.
+Fortunately, Pandas data frames provide a so-called [pivot](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pivot.html) operation to transform long data format into the wide format.
+
+For our case, pivoting needs three variables categories:
+* index variables: the variables in the long data that will make up the unique key of each row in the wide data (i.e., a single task/node observation of a given team for a given measurement)
+* column variable: the variable in the long data, whose values will be converted to columns in the wide data
+* value variable: the variable in the long data, whose values will be the values of the newly created columns.
 
 ---
 ## Regression
@@ -260,30 +278,37 @@ Assuming linear relationship between two numeric variables `X` and `Y`, we are s
 A nice overview of using either the SKLearn or Statsmodels library for linear regression problems can be found [here](https://towardsdatascience.com/simple-and-multiple-linear-regression-in-python-c928425168f9) 
 
 ## Exercises
-1. Write a script which will transform your .csv into a data frame containing only processing times of nodes in `ms` and not the output of the `System.nanoTime()` call. (1p)
-1. Analyze _your own_ processing times first! How does the processing time of the individual task types scale according to the input sizes (note, that the size of the input texts increases exponentially)? (2p)
-1. How determined are the processing times among different rounds of running? (Note that you will run the Tokenize process e.g. on Sense1 6 times) (2p)
-1. How do the executed steps of the workflow contribute to the total execution time? How does this change when increasing the input size? Can you guess the performance bottleneck of your solution based on these data? (2p)
-1. Read in the large .csv file containing the results of other teams and compare your times with those of other teams. (2p)
-1. Document your results in a Jupyter Notebook file and upload it to your repository. (1p)
 
-The team with the best visualization gets 1 bonus point.
+Throughout the lab, you must work with the `MERGED.csv` that contains the results of every team.
+Pandas can load the CSV directly from Github, so you always have access to the newest version:
 
-## Remarks
+```
+import pandas as pd
+long_df = pd.read_csv('https://github.com/ftsrg-csi/BenchmarkDataPool/blob/master/MERGED.csv', low_memory=False)
+```
 
-1. Bokeh visuals work with `ColumnDataSource`s (CDS) and views derived from them. You can bind a CDS to a pandas data frame (DF). It is your choice whether you do the necessary data filtering on the DF first, then bind to the CDS, or bind the original DF to the CDS and derive additional view from the CDS. _Note: sharing a CDS among multiple visuals is an easy way to use cross-selection/filtering on the plots._
-1. General remark for every exercise: use the "pythonic" and pandas ways to perform your data transformations. You probably don't need a for-loop to iterate over the DF, pandas has built-in functions for most scenarios. This will make your code more efficient and more readable!
-1. For exercise 1: Since you will work with the wide format DF throughout the seminar, this step is crucial. If you suspect that your solution might be wrong, ask for help!
+1. Transform your long-format input CSV into a **wide-format** data frame containing only queueing and processing times of nodes in `ms` and not the output of the `System.nanoTime()` call. (1p)
+2. Analyze **your own** processing times first! How does the processing time of the individual **task types** scale according to the input sizes (note, that the size of the input texts increases exponentially)? (2p)
+3. How volatile are the processing times of the tasks across different measurements? (Note that you will run the Tokenize process e.g. on Sense1 6 times) (2p)
+4. How do the executed steps of the workflow contribute to the total execution time? How does this change when increasing the input size? Can you guess the performance bottleneck of your solution based on these data? (4p)
+5. Compare your execution times with those of other teams. (1p)
+6. **Extra task**: fit a linear model that tries to predict the execution time of the workflow (target variable), based on the size of its input (input variable). (2p)
+
+## Hints
+
+1. General remark for every exercise: use the "pythonic" and pandas ways to perform your data transformations. You probably don't need a for-loop to iterate over the DF, pandas has built-in functions for most scenarios. This will make your code more efficient and more readable! 👀 
+1. For exercise 1: Since you will work with the wide-format DF throughout the seminar, this step is crucial. If you suspect that your solution might be wrong, ask for help ❗ ❗ 
 1. For exercise 2:
     1. Since your processing nodes have unique IDs, you need to derive the type of the node from its name (which should be easy if you followed the suggested logging format).
-    1. The input text sizes are not included in your log by default. But you can process the files easily (defining some measure of size), assemble a DF from it, which can be merged with your original data.
-1. For exercise 4: There could be overlaps between the processing nodes, so be careful about defining the "total" execution time.
-1. For exercise 5: Comparing the performance of different solutions needs a target metric that will serve as the basis of comparison. It is up to you to select this metric. Different metrics could result in different winners :)
+    1. The input text sizes are not included in your log by default. But you can process the files easily (defining some measure of size), assemble a DF from it, which can be merged with your original data. 📈 
+1. For exercise 4: There are probably overlaps between the parallelly executed processing nodes, so be careful about defining the "total" execution time and identifying the bottleneck. 🤔 
+1. For exercise 5: Comparing the performance of different solutions needs a target metric that will serve as the basis of comparison. It is up to you to select this metric. Different metrics could result in different winners 👑 🥇 
+1. For exercise 6: You will need to derive an end-to-end execution time for a measurement, which is scattered across multiple rows/tasks. Group-by might help ℹ️ 
 
 ## References
 * [Python](https://www.w3schools.com/python/python_intro.asp)
 * [Pandas](https://pandas.pydata.org/pandas-docs/stable/10min.html#min)
-* [Bokeh](https://docs.bokeh.org/en/latest/docs/user_guide/quickstart.html#userguide-quickstart)
+* [Plotly](https://plotly.com/python/basic-charts/)
 * [Jupyter Notebook](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook)
-* [Pandas pivot](https://chrisalbon.com/python/data_wrangling/pandas_long_to_wide/)
+* [Pandas pivot](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pivot.html)
 * [Linear regression in Python](https://towardsdatascience.com/simple-and-multiple-linear-regression-in-python-c928425168f9)

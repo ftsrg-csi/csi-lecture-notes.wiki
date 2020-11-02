@@ -280,11 +280,11 @@ A nice overview of using either the SKLearn or Statsmodels library for linear re
 ## Exercises
 
 Throughout the lab, you must work with the `MERGED.csv` that contains the results of every team.
-Pandas can load the CSV directly from Github, so you always have access to the newest version:
+Pandas can load the CSV directly from Github (but you must link to the raw file content), so you always have access to the newest version:
 
 ```
 import pandas as pd
-long_df = pd.read_csv('https://github.com/ftsrg-csi/BenchmarkDataPool/blob/master/MERGED.csv', low_memory=False)
+long_df = pd.read_csv('https://raw.githubusercontent.com/ftsrg-csi/BenchmarkDataPool/master/MERGED.csv', low_memory=False)
 ```
 
 1. Transform your long-format input CSV into a **wide-format** data frame containing only queueing and processing times of nodes in `ms` and not the output of the `System.nanoTime()` call. (1p)

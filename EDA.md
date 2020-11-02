@@ -244,7 +244,7 @@ The long format allows the exploration of processing time values together (indep
 
 In conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
 
-Fortunately, Pandas data frames provide a so-called [pivot](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pivot.html) operation to transform long data format into the wide format.
+Fortunately, Pandas data frames provide a so-called [pivot_table](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table) operation to transform long data format into the wide format.
 
 For our case, pivoting needs three variables categories:
 * index variables: the variables in the long data that will make up the unique key of each row in the wide data (i.e., a single task/node observation of a given team for a given measurement)

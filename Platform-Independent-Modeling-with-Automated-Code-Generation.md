@@ -1,6 +1,6 @@
 **Author:** Oszkár Semeráth
 
-The goal of this laboratory session is to gain practical experience with *domain-specific modeling* and *template based code generation* technologies. In this syllabus the demonstrating scenario is simple dataflow modeling, from which workflow implementation code is generated.
+The goal of this laboratory session is to gain practical experience with *domain-specific modeling* and *template based code generation* technologies. In this syllabus the demonstrating scenario is simple dataflow (activity) modeling, from which workflow implementation code is generated.
 
 ## How to prepare for this laboratory session
 1. Read this syllabus
@@ -9,7 +9,7 @@ The goal of this laboratory session is to gain practical experience with *domain
 1. Make sure that at least one of your previous solutions (e.g. Workflow engine with Java Generics / RabbitMQ / Thrift / etc.) is operational and ready for use
 
 ## Data-flow diagrams
-The notation of *Data-flow diagrams* (DFDs) are widely used for designing parallel, concurrent or asynchronous systems. It served as the inspiration for more advanced modeling notions such as UML Activity Diagrams.
+The notation of *Data-flow diagrams* (DFDs, basically the same as activity diagrams) are widely used for designing parallel, concurrent or asynchronous systems. It served as the inspiration for more advanced modeling notions such as UML Activity Diagrams.
 An example DFD specification of the Document Similarity Estimation algorithm is visible below.
 
 ![Data-flow Diagram of the Document Similarity Estimation](code-generation/DFD.png)
@@ -46,7 +46,7 @@ package ...
 import ...
 import ...
 
-public class Worker_A extends WorkerNode{
+public abstract class Worker_A extends WorkerNode{
   /**
   * Input nodes
   */
@@ -54,11 +54,10 @@ public class Worker_A extends WorkerNode{
   BlockingQueue<Type2> input2;
 
   /**
-  * transformation
+  * override to provide actual business logic
   */
-  public OutputType transform(Type1 input1, Type2 input2) {
-    //implementation of the method
-  }
+  public abstract OutputType transform(Type1 input1, Type2 input2);
+
 }
 ```
 
@@ -74,31 +73,31 @@ The developer is able to specify the transformation using template based code ge
 EMF is a modeling framework for developing domain-specific languages. In this laboratory, we assume that you are familiar with creating EMF metamodels. Otherwise, consult our [tutorial](https://github.com/FTSRG/lecture-notes/wiki/2018_emf). 
 
 ## Template-based code generation in Xtend
-[Xtend](https://www.eclipse.org/xtend/) is a Java dialect with direct language support for template based code generation. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files; more precisely, it will evaluate to a character sequence that can be saved into a source code file. What differentiates it from String literals is the possibility of escaping: Java expressions between the guillemot characters (```« »```) are evaluated at run-time, converted to string and concatenated to the output. Thus, for example, a computation node called "Tokenize", when run through the template ```Worker«worker.name»```, will generate the ```WorkerTokenize``` string. In context, the following Xtend method will generate a character sequence (that happens to be a fragment of Java code).
+[Xtend](https://www.eclipse.org/xtend/) is a Java dialect with direct language support for template based code generation; it is the recommended implementation technology for the code generator in this lab session. In the example below, the template generates a new class for each node in the DFD. The text between the quotation marks  ```''' '''``` will create the source code in the generated files; more precisely, it will evaluate to a character sequence that can be saved into a source code file. What differentiates it from String literals is the possibility of escaping: Java expressions between the guillemot characters (```« »```) are evaluated at run-time, converted to string and concatenated to the output. Thus, for example, a computation node called "Tokenize", when run through the template ```Worker«worker.name»```, will generate the ```WorkerTokenize``` string. In context, the following Xtend method will generate a character sequence (that happens to be a fragment of Java code).
 
 ```java
 def genCode(WorkerNode worker) '''
-public class Worker«worker.name» extends WorkerNode {
+public class Worker«worker.name» extends BaseWorkerNode {
   // TODO xxx
 }
 '''
 ```
 
-There are several construct in Xtend to create complex templates:
+There are several even more powerful constructs in Xtend to create complex templates:
 * Conditionally included parts can be specified in ```«IF condition» xxx «ENDIF»``` structures
-* Lists can be generated with loop expressions ```«FOR i : Collection SEPARATOR ", "» xxx «ENDFOR»```
+* Lists can be generated with loop expressions ```«FOR element : collection SEPARATOR ", "» xxx(«element.x») «ENDFOR»```
 
 For the complete documentation, please read the [short section](http://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates) of Xtend documentation devoted to template expressions.
 
 
 ## Lab Exercises - Minimum Requirements
 1. Create a platform independent (PIM) domain-specific language for defining simple data-flow diagrams. For this step, use EMF. The PIM language must:
-    * be able to declare data types to be used, **without** defining the internal structure of the data type
+    * be able to declare (semantic names of) data types to be used, **without** defining the internal structure of the data type
     * be able to declare computation node definitions with named input pins, **without** defining  the internal business logic of the node
     * be able to assign types to computation node input pins and outputs
     * be able to define a workflow with input pins and output, that uses node definitions (possibly with multiple individual usages of a single computation node definition) and specifies channels to establish communication between computation node and workflow-level inputs/outputs
 1. Create a PSM/generator model language that cross-references elements of the PIM language, in order to specify how DFDs shall be mapped to a selected implementation platform of your choice (from one of the previous lab sessions; choosing the Java-based generic workflow engine is recommended but not mandatory). For instance, the generator model must link the data types used in the DFD to actual, pre-defined types of the implementation platform (e.g. Java classes for the generic workflow engine, or predefined structs in case of Thrift). 
-1. Create a template-based code generator program in Xtend that transforms a DFD to code that runs on the selected platform, parameterized by the PSM. Make sure that the generated artifacts are usable with as little manual coding as possible.
+1. Create a template-based code generator program in Xtend that transforms a DFD to code that runs on the selected platform, parameterized by the PSM. Important: make sure that the generated artifacts are usable with as little manual coding as possible. Only specify manually information that is not expressed in the model, i.e. business logic of each node.
 1. In order to demonstrate the independence of the approach from any computation task, create instance models for two case studies (one PIM and PSM model each), namely the running example text similarity estimating process, as well as the [alternative "degree of diversity" computation workflow](https://github.com/FTSRG-CSI/csi-lecture-notes/wiki/Workflow).
 1. Generate the platform-specific workflow implementation code for both computation tasks. Manually implement the necessary non-generated extensions (datatypes, business logic), as well as glue code to fit the test harness.
 1. Demonstrate that the obtained solutions to both tasks are operational. Run the similarity estimation tests to demonstrate that they work correctly.

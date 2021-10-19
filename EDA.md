@@ -4,7 +4,7 @@
 
 ## How to read this document
 
-This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of: some useful Python packages (e.g., Pandas, SKLearn, and Plotly); Jupyter Notebook for creating self-contained data analysis reports; and the basics of linear regression. 
+This short syllabus summarizes the basics of a typical data analysis workflow, provides a very high-level overview of: some useful Python packages (e.g., Pandas, SKLearn, Plotly, Bamboolib); Jupyter Notebook for creating self-contained data analysis reports; and the basics of linear regression. 
 
 > _It is strongly recommended that you follow up on the referenced tutorials and guides at the end of this syllabus (especially if you are not familiar with a technology)._
 
@@ -16,11 +16,12 @@ This short syllabus summarizes the basics of a typical data analysis workflow, p
 3. Each plot must be preceded with a short description, containing:
     1. The question the plot answers (or the statement the plot "proves").
     2. How you acquired the input data for the plot (if it's not trivial, like simply a column of the original data frame).
+        * You don't need to explain the code line-by-line, just explain what it does in plain English (e.g., "We grouped the data by processing node type, and took the average of the task durations for each node type").
 4. Each plot must contain (on the figure) the following minimal information:
     1. Axis names (including the unit of the axis, and possibly a log-scale indicator).
     2. Meaningful legend item names, if multiple data set is plotted in the same figure.
 5. Each plot must be followed by a conclusion in 1-3 sentences, interpreting (meaningfully) what we see on the plot, and how that answers the question.
-6. Each exercise must be at least started, if not completed. 
+6. Each exercise must be at least started, if not completed. **If you skip an exercise completely, then your entire lab solution will be rejected.**
 
 ## Technical Requirements
 
@@ -36,7 +37,7 @@ You must "upload" your CSV through a pull request:
 4. Add, commit, and push the changes to your fork.
 5. Open a pull request on GitHub, and wait for your changes to be merged.
 
-> **The deadline to open the pull request is 2020.11.01. 12:00 UTC+1 (Sunday noon)!**
+> **The deadline to open the pull request is 2021.10.24. 12:00 UTC+1 (Sunday noon)!**
 
 ### After the laboratory
 1. You must add/commit/push your solution (a single Jupyter Notebook file) in your own repository, in the `docs` directory: `docs/7-eda.ipynb`
@@ -44,15 +45,15 @@ You must "upload" your CSV through a pull request:
 
 ## Measurements
 
-The input files (parts from two Jane Austen novel with varying sizes) are in the [`input/texts`](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/input/texts) directory of the `BenchmarkDataPool` repository.
+The input files (parts from two Jane Austen novels with varying sizes) are in the [`input/texts`](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/input/texts) directory of the `BenchmarkDataPool` repository.
 
-You must run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other (i.e., one after another, sequentially) to assure the computation times to be as precise as possible. 
+You must run a comparison on **word granularity** with a **shingle size of 2** for each `Sense` (Sense and Sensibility) and `Pride` (Pride and Prejudice) text pair, meaning 36 (6x6) comparisons at the end (`Pride1.txt` and `Sense1.txt`, `Pride1.txt` and `Sense2.txt`, etc.). Please run each comparison independently from each other (i.e., one after another, sequentially) to assure the computation times to be as precise as possible. The processed logs of **all** 36 runs must go into the single `<team_name>.csv` file.
 
-> **Use the Akka-based solution for comparison!**
+> **Use the Java Generics-based solution for comparison!**
 
-The format of the output is theoretically the same as what you used for logging, plus including the name of your team and a measurement ID as extra columns. So, your CSV has to contain 6 columns, in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
+The format of the output is theoretically the same as what you used for logging, plus including the name of your team and a measurement ID as extra columns. So, your CSV has to contain 6 columns, separated by colons (`,`), in this order: `type`, `name`, `input_id`, `time`, `team`, `meas_id`.
 * `type` is either `QUEUE`, `START` or `STOP`
-* `name` is the unique name of the processing node in your workflow: `Tokenize[1-2]`, `Collect[1-2]`, `ComputeScalar[1-3]`, `ComputeCosine`.
+* `name` is the unique name of the processing node in your workflow, adhering to one of the following formats: `Tokenize[1-2]`, `Collect[1-2]`, `ComputeScalar[1-3]`, `ComputeCosine`.
 * `input_id` is the name of the document the node is working on. It must be `Sense[1-6]` or `Pride[1-6]` for single-input nodes, and `Pride[1-6]_Sense[1-6]` for multi-input nodes.  **You must follow the above naming convention for the document pairs (for comparison reasons across multiple teams)!**
 * `time` is the output of your `System.nanoTime()` call
 * `team` is the name of your team (same for every row in your CSV)
@@ -70,7 +71,7 @@ If you have any questions about the input format, feel free to reach out to Atti
 
 ### Validating your CSV
 
-[A script](https://github.com/ftsrg-csi/BenchmarkDataPool/blob/master/scripts/validate_and_merge.py) will validate your CSV file and merge each submission together into a single large CSV. If you feel uncertain about your submission, you should test it with the script above until it does not return with an error. Example CSV files can be found [in this directory](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/scripts).
+[A script](https://github.com/ftsrg-csi/BenchmarkDataPool/blob/master/scripts/validate.py) will validate your CSV file. If you feel uncertain about your submission, you should test it with the script above until it returns without an error. Example CSV files can be found [in this directory](https://github.com/ftsrg-csi/BenchmarkDataPool/tree/master/scripts).
 
 **If this script fails on your submission then you will not be allowed to start the laboratory.**
 
@@ -83,14 +84,13 @@ Requirements to run the script:
 
 Once you placed your CSV in the `csvs` directory, run the following command from the root of the `BenchmarkDataPool` directory:
 ```
-python ./scripts/validate_and_merge.py ./csvs/
+python ./scripts/validate.py ./csvs/
 ```
 
 You should see something like the following output (i.e., without any error):
 ```
-Processing file: ./scripts/team-1.csv
-Processing file: ./scripts/team-2.csv
-Valid CSVs merged to ./MERGED.csv
+Processing file: ./csvs/team-1.csv
+Processing file: ./csvs/team-2.csv
 ```
 
 ----
@@ -100,10 +100,19 @@ Valid CSVs merged to ./MERGED.csv
 ### Programming
 The primary coding language of this laboratory is Python. In order to spend the laboratory time with meaningful analysis tasks, obtaining a basic understanding of Python syntax is highly recommended before the laboratory session. If you have never used the language, please consider gaining some experience. Many good _getting started_ tutorials are available, an excellent one is [this](https://www.w3schools.com/python/python_intro.asp) by w3schools.
 
-The gathered data will be stored in Pandas data frames, a great library for table-like data manipulation. A short (10 minutes) introduction of Pandas is available [here](https://pandas.pydata.org/pandas-docs/stable/10min.html#min).
+The gathered data will be stored in Pandas data frames, a great library for table-like data manipulation. A short (10 minutes) introduction of Pandas is available [here](https://pandas.pydata.org/pandas-docs/stable/10min.html#min). The Pandas library provides elegant (i.e., short, readable) and fast solutions for table manipulations. If you need to write code that iterates through rows, then there's probably a better solution.
 
 ### Visualization
-Visualization is a key component in exploratory data analysis. Any type of visualization is allowed in the lab, however, the recommended library to use is `plotly`. Plotly provides an easy-to-use API to produce various types of interactive plots. You can start exploring the different plots in [this page](https://plotly.com/python/basic-charts/). The left sidebar points to many other, more complicated plot types.
+Visualization is a key component in exploratory data analysis. Any type of visualization is allowed in the lab, however, the recommended library to use is Plotly. Plotly provides an easy-to-use API to produce various types of interactive plots. You can start exploring the different plots on [this page](https://plotly.com/python/basic-charts/). The left sidebar points to many other, more complicated plot types.
+
+### Easy data exploration, manipulation, and visualization
+The Pandas and Plotly libraries can be a little intimidating at first. Luckily, the [Bamboolib](https://bamboolib.8080labs.com/) library provides an intuitive GUI for Pandas data frames, allowing point-and-click transformations and visualizations. Moreover, the performed actions are also exported as code snippets, so there is no hidden magic. Bamboolib is the recommended approach for newcomers.
+
+Install it with the following code snippet in your first notebook cell:
+```
+!pip install --upgrade bamboolib --user
+!python -m bamboolib install_nbextensions
+```
 
 ### Reporting
 For documenting the tasks, students have to create a Jupyter Notebook, which allows mixing (Python) code and (Markdown) documentation (similarly to R Markdown). An introduction to Jupyter Notebook can be found [here](https://www.datacamp.com/community/tutorials/tutorial-jupyter-notebook). 
@@ -112,7 +121,7 @@ For documenting the tasks, students have to create a Jupyter Notebook, which all
 
 Two lightweight alternatives are available to work with notebooks:
 1. Start your own local server using Docker.
-2. Use Google Colab through a browser (requires a Google account).
+2. Use Google Colab through a browser (requires a Google account, and _does not support Bamboolib_).
 
 ### Starting a Jupyter Notebook server through Docker
 
@@ -165,14 +174,14 @@ docker-compose up
 ----
 
 ### Using Google Colab
-Google Colab is an easy way to work with a notebook in the usual collaborative style, like Google Docs. For our purposes, it works identically to a local Jupyter Notebook server. 
+Google Colab is an easy way to work with a notebook in the usual collaborative style, like Google Docs. For our purposes, it works identically to a local Jupyter Notebook server (except for the Bamboolib support). 
 
 > If you use Colab, don't forget to download the notebook at the end, and add it to your own repository!
 
 ## Data Analysis Basics
-The goal of data analysis projects is extracting data-based information about an observed system or phenomenon. In an ideal case, at the end of the project, we have a deeper insight into how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
+The goal of data analysis projects is to extract data-based information about an observed system or phenomenon. In an ideal case, at the end of the project, we have a deeper insight into how our system works (what is happening?) and have some hypotheses about the cause-effect relationships (why is it happening this way?).
 
-In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks and document suggestions for code improvement (both data structures and algorithms).
+In our case, the observed system is the implemented workflow, our goal is to analyze its performance, find the possible bottlenecks, and document suggestions for code improvement (both data structures and algorithms).
 
 The analysis usually consists of two steps: exploratory and confirmatory phases.
 
@@ -190,7 +199,7 @@ The most frequently used one- and two-dimensional visualization techniques are:
 
 ### Confirmatory data analysis (CDA)
 
-At the end of the EDA phase, we already have some ideas, so-called hypotheses about the basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA  phase. Primary tools here are the statistical tests (z-test, chi-square test, etc.).
+At the end of the EDA phase, we already have some ideas, so-called hypotheses about the basic phenomenon in the system. E.g., _the distribution family of the processing time is a two-modal Gaussian_. However, to prove (or publish) these, ad-hoc ideas are not enough, we need _statistically significant_ results. This is the main task of the CDA phase. The primary tools here are the statistical tests (z-test, chi-square test, etc.).
 
 This laboratory focuses on the exploratory phase, thus, concepts of statistical testing are not covered here.
 
@@ -201,52 +210,39 @@ Data representation can be _long_ or _wide_.
 * Long data frames have as few as possible columns, minimally three: the ID of the object, a feature name (what we have measured, observed, etc.) and the value itself.
 * Wide data frames have one ID column and the features appear in separate columns.
 
-**Running example:** we have run three experiments on two different documents, each of them producing two processing times (e.g., one for tokenization and one for shingle collection). The results can be stored in both a long and wide way.
+**Running example:** let's run some of the measurements for this laboratory.
 
-> The below data set schemas are only examples and don't necessarily match the schemas used during the lab.
-
-General Data:
+The implemented logging mechanism produces data in the _long format_:
 ```
-  Document.ID Experiment Tokenize.Times ShingleCollecting.Times
-1           A          1            0.5                     0.6
-2           A          2            0.6                     0.5
-3           A          3            0.7                     0.8
-4           B          1            1.3                     1.6
-5           B          2            1.2                     1.4
-6           B          3            1.6                     1.2
-```
-
-Long format:
-```
-   Document.ID Experiment                variable value
-1            A          1          Tokenize.Times   0.5
-2            A          2          Tokenize.Times   0.6
-3            A          3          Tokenize.Times   0.7
-4            B          1          Tokenize.Times   1.3
-5            B          2          Tokenize.Times   1.2
-6            B          3          Tokenize.Times   1.6
-7            A          1 ShingleCollecting.Times   0.6
-8            A          2 ShingleCollecting.Times   0.5
-9            A          3 ShingleCollecting.Times   0.8
-10           B          1 ShingleCollecting.Times   1.6
-11           B          2 ShingleCollecting.Times   1.4
-12           B          3 ShingleCollecting.Times   1.2
+	type	name		input_id	time			team	meas_id
+---------------------------------------------------------------------------------------------
+0	QUEUE	Tokenize1	Pride6		2297449445928422.0	Team-1	Pride6_Sense2
+1	START	Tokenize1	Pride6		2297449447188090.0	Team-1	Pride6_Sense2
+2	QUEUE	Tokenize2	Sense2		2297449447927074.0	Team-1	Pride6_Sense2
+3	START	Tokenize2	Sense2		2297449449799404.0	Team-1	Pride6_Sense2
+4	STOP	Tokenize2	Sense2		2297449485702116.0	Team-1	Pride6_Sense2
+5	STOP	Tokenize1	Pride6		2297449605556119.0	Team-1	Pride6_Sense2
 ```
 
-Wide format:
+Here, our _complex object ID_ is the `(team,meas_id,name,input_id)` tuple (`input_id` could be omitted, since `meas_id` and `name` determines it); the feature name is in column `type`; and the corresponding observered value is the `time`.
+
+The equivalent data in wide format:
 ```
-  Document.ID 1_Tokenize.Times 1_ShingleCollecting.Times 2_Tokenize.Times 2_ShingleCollecting.Times 3_Tokenize.Times 3_ShingleCollecting.Times
-1           A              0.5                       0.6              0.6                       0.5             0.7                        0.8
-2           B              1.3                       1.6              1.2                       1.4             1.6                        1.2
+	team	meas_id		name		input_id	QUEUE			START			STOP
+----------------------------------------------------------------------------------------------------------------------------------
+0	Team-1	Pride6_Sense2	Tokenize1	Pride6  	2297449445928422.0	2297449447188090.0	2297449605556119.0
+1	Team-1	Pride6_Sense2	Tokenize2	Sense2		2297449447927074.0      2297449449799404.0      2297449485702116.0
 ```
 
-The long format allows the exploration of processing time values together (independently of tasks), the wide format is ideal for computing an aggregate value over certain task processing times (e.g., the median of tokenizing).
+The wide format "promotes" every event of a task to a dedicated column.
 
-In conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.
+> The long format is easy to produce in the form of logs, for example, resulting in small, flexible, and fixed-sized data schemas. However, it is difficult to work with, since data corresponding to a given task is scattered among multiple rows. Wide formats arrange the data around the objects of interest, allowing easy derivation of further attributes (e.g., `processing_time = stop - start`; `queueing_time = start - queue`).
+
+**In conclusion: there is no "ideal" data format, it should be adopted to the characteristics of the task and the variables to be emphasized.**
 
 Fortunately, Pandas data frames provide a so-called [pivot_table](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table) operation to transform long data format into the wide format.
 
-For our case, pivoting needs three variables categories:
+For our case, pivoting needs three variable categories:
 * index variables: the variables in the long data that will make up the unique key of each row in the wide data (i.e., a single task/node observation of a given team for a given measurement)
 * column variable: the variable in the long data, whose values will be converted to columns in the wide data
 * value variable: the variable in the long data, whose values will be the values of the newly created columns.
@@ -265,7 +261,7 @@ Then, what does regression do? It computes:
 ### Details
 The example above is simple enough to give an idea of what we can expect while using the `fit` function of SKLearn. Below, there is a brief summary about the basic definitions of linear regression. 
 
-Assuming linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed coefficients `a` and `b`, we can calculate a target `f(x_i)` value for each `x_i` data point.
+Assuming a linear relationship between two numeric variables `X` and `Y`, we are searching for the best `(a, b)` parametrization of the line `Y = aX + b`. `X` and `Y` are variables with `(x_i, y_i)` data points in pairs. After we computed coefficients `a` and `b`, we can calculate a target `f(x_i)` value for each `x_i` data point.
 
 * **Residual** -- the difference between estimated `f(x)` and actual `y` value for a single `x_i` data point.
 * **LSE** -- Least Square Error is computed as the sum of residual squares: `LSE = sum(y - f(x))^2)`
@@ -288,11 +284,11 @@ long_df = pd.read_csv('https://raw.githubusercontent.com/ftsrg-csi/BenchmarkData
 ```
 
 1. Transform your long-format input CSV into a **wide-format** data frame containing only queueing and processing times of nodes in `ms` and not the output of the `System.nanoTime()` call. (1p)
-2. Analyze **your own** processing times first! How does the processing time of the individual **task types** scale according to the input sizes (note, that the size of the input texts increases exponentially)? (2p)
-3. How volatile are the processing times of the tasks across different measurements? (Note that you will run the Tokenize process e.g. on Sense1 6 times) (2p)
-4. How do the executed steps of the workflow contribute to the total execution time? How does this change when increasing the input size? Can you guess the performance bottleneck of your solution based on these data? (4p)
+2. Analyze **your own** processing times first! How does the processing time of the individual **task types** (e.g., Tokenize, Collect, ...) scale according to the input sizes (note, that the size of the input texts increases exponentially)? (2p)
+3. How volatile are the processing times of the tasks when run with the same inputs in different measurement rounds? (Note that you will run the Tokenize process on Sense1 6 times, for example) (2p)
+4. How do the executed steps of the workflow contribute to the total execution time? How does the input size influences it? Can you guess the performance bottleneck of your solution based on these data? (4p)
 5. Compare your execution times with those of other teams. (1p)
-6. **Extra task**: fit a linear model that tries to predict the execution time of the workflow (target variable), based on the size of its input (input variable). (2p)
+6. **Extra task**: fit a linear model that tries to predict the execution time of the workflow (target variable), based on the size of its input (input variable). Fit the model **without** the measurements having either Sense6 or Pride6 (so, big) inputs. Check how your model predicts the execution time for the big inputs. (2p)
 
 ## Hints
 

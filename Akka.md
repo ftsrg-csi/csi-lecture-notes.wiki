@@ -74,9 +74,10 @@ Optionally, the application should be able to work in a distributed setting, run
 ### References
 
 * [1] Akka. <http://akka.io/>
-* [2] Akka Documentation. <http://akka.io/docs/>
-* [3] The Reactive Manifesto. <http://www.reactivemanifesto.org/>
-* [4] Wikipedia: Reactive programming. <http://en.wikipedia.org/wiki/Reactive_programming>
-* [5] Karl Rupp, 42 Years of Microprocessor Trend Data. <https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/>    
-* [6] Carl Hewitt, Peter Bishop, and Richard Steiger. [A universal modular ACTOR formalism for artificial intelligence](https://www.ijcai.org/Proceedings/73/Papers/027B.pdf). IJCAI, 1973.
-* [7] Venkat Subramaniam. Programming Concurrency on the JVM. <http://ljcbookclub.wordpress.com/2012/02/15/programming-concurrency-on-the-jvm/>, February 2012.
+* [2] Akka introduction to actors. https://doc.akka.io/docs/akka/current/typed/index.html
+* [3] Akka Documentation. <http://akka.io/docs/>
+* [4] The Reactive Manifesto. <http://www.reactivemanifesto.org/>
+* [5] Wikipedia: Reactive programming. <http://en.wikipedia.org/wiki/Reactive_programming>
+* [6] Karl Rupp, 42 Years of Microprocessor Trend Data. <https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/>    
+* [7] Carl Hewitt, Peter Bishop, and Richard Steiger. [A universal modular ACTOR formalism for artificial intelligence](https://www.ijcai.org/Proceedings/73/Papers/027B.pdf). IJCAI, 1973.
+* [8] Venkat Subramaniam. Programming Concurrency on the JVM. <http://ljcbookclub.wordpress.com/2012/02/15/programming-concurrency-on-the-jvm/>, February 2012.

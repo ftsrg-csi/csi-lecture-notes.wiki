@@ -75,7 +75,7 @@ Optionally, the application should be able to work in a distributed setting, run
 
 * [1] Akka. <http://akka.io/>
 * [2] Akka introduction to actors. https://doc.akka.io/docs/akka/current/typed/index.html
-* [3] Akka Documentation. <http://akka.io/docs/>
+* [3] Akka clusters. https://doc.akka.io/docs/akka/current/typed/cluster.html
 * [4] The Reactive Manifesto. <http://www.reactivemanifesto.org/>
 * [5] Wikipedia: Reactive programming. <http://en.wikipedia.org/wiki/Reactive_programming>
 * [6] Karl Rupp, 42 Years of Microprocessor Trend Data. <https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/>    

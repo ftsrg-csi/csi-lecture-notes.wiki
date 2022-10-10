@@ -147,7 +147,10 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 			<groupId>org.apache.thrift.tools</groupId>
 			<artifactId>maven-thrift-plugin</artifactId>
 			<version>0.1.11</version>
-
+			<configuration>
+				<thriftSourceRoot>${basedir}/src/main/resources/thrift</thriftSourceRoot> 
+				<generator>java</generator>
+			</configuration>
 			<executions>
 				<execution>
 					<id>thrift-sources</id>

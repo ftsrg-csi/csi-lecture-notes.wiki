@@ -123,8 +123,9 @@ targetCompatibility = 1.8
 repositories { mavenCentral() }
 dependencies {
   compile group: 'com.google.guava', name: 'guava', version: '19.0'
-  compile group: 'org.apache.thrift', name: 'libthrift', version: '0.9.3'
-  testCompile group: 'junit', name: 'junit', version:'4.12'
+  compile group: 'org.apache.thrift', name: 'libthrift', version: '0.15.0'
+  compile group: 'org.slf4j', name: 'slf4j-log4j12', version: '1.7.29'
+  testCompile group: 'junit', name: 'junit', version: '4.12'
 }
 ```
 

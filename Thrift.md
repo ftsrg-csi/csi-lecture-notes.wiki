@@ -216,17 +216,17 @@ The following `pom.xml` snippet is a working Maven/m2e setup for developing and 
 	<dependency>
 		<groupId>org.apache.thrift</groupId>
 		<artifactId>libthrift</artifactId>
-		<version>0.9.1</version>
+		<version>0.15.0</version>
 	</dependency>
 	<dependency>
 		<groupId>org.slf4j</groupId>
 		<artifactId>slf4j-log4j12</artifactId>
-		<version>1.5.8</version>
+		<version>1.7.29</version>
 	</dependency>
 	<dependency>
 	    <groupId>com.google.guava</groupId>
 	    <artifactId>guava</artifactId>
-	    <version>18.0</version>
+	    <version>19.0</version>
 	</dependency>
 	<dependency>
 		<groupId>junit</groupId>
